@@ -1,0 +1,9 @@
+﻿<Application x:Class="UPDRS.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+
+        <BitmapImage x:Key="Brush_SentorLogo" UriSource="Images\sentor_logo.png"/>
+        
+    </Application.Resources>
+</Application>

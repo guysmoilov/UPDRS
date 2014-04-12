@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Application.Resources>
 
-        <BitmapImage x:Key="Brush_SentorLogo" UriSource="Images\sentor_logo.png"/>
+        <BitmapImage x:Key="Img_SentorLogo" UriSource="Images\sentor_logo.png"/>
         
     </Application.Resources>
 </Application>

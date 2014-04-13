@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using UPDRS.Model;
 using UPDRS.ViewModel;
 
 namespace UPDRS
@@ -28,9 +30,44 @@ namespace UPDRS
 
         #endregion
 
-        public MainWindow()
+        public MainWindow(AllUsersViewModel allUsersVM, UserViewModel newUserVM)
         {
+            AllUsersVM = allUsersVM;
+            NewUserVM = newUserVM;
             InitializeComponent();
+        }
+
+        public UPDRS.DAL.UpdrsContext Context { get; set; }
+
+        public ObservableCollection<UPDRS.Model.User> AllUsers { get; set; }
+        public UPDRS.Model.User SelectedUser { get; set; }
+
+        public MainWindow(UPDRS.DAL.UpdrsContext context)
+        {
+            Context = context;
+            AllUsers = context.Users.Local;
+            SelectedUser = new Model.User() { BirthDate = DateTime.Today };
+
+            InitializeComponent();
+        }
+
+        private void Login_Button_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedUser.ID == 0)
+            {
+                Context.Users.Add(SelectedUser);
+                Context.SaveChanges();
+            }
+
+            // TODO: Launch main window
+        }
+
+        private void User_Selected(object sender, SelectionChangedEventArgs e)
+        {
+            SelectedUser = e.AddedItems[0] as User;
+            UserNameBox.GetBindingExpression(TextBox.TextProperty).UpdateTarget();
+            UserDateBox.GetBindingExpression(DatePicker.DisplayDateProperty).UpdateTarget();
+            UserDateBox.GetBindingExpression(DatePicker.TextProperty).UpdateTarget();
         }
     }
 }

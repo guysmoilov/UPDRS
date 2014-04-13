@@ -5,6 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using UPDRS.ViewModel;
 
 namespace UPDRS
 {
@@ -17,14 +18,22 @@ namespace UPDRS
         {
             base.OnStartup(e);
 
-            //AppDomain.CurrentDomain.SetData("DataDirectory", Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) + @"\College\UPDRS\DB");
-            //var test = AppDomain.CurrentDomain.GetData("DataDirectory");
-
-            //AppDomain.CurrentDomain.SetData("")
+            // This is so entity framework finds UPDRS.mdf
+            AppDomain.CurrentDomain.SetData("DataDirectory", System.IO.Directory.GetCurrentDirectory());
             
+            // Create view model objects for main window
             var con = new UPDRS.DAL.UpdrsContext();
+            var AllUsersVM = new AllUsersViewModel(con);
+            var userVM = new UserViewModel(con) { Name = "Sasi" };
+            AllUsersVM.UsersContext.Users.Add(new Model.User() { Name = "hummus" });
 
-            new MainWindow().Show();
+            // Create and show main window
+            //var main = new MainWindow(AllUsersVM, userVM);
+            //main.AllUsersVM = AllUsersVM;
+            //main.NewUserVM = userVM;
+            var main = new MainWindow(con);
+
+            main.Show();
         }
     }
 }

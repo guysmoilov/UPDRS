@@ -28,10 +28,10 @@ namespace UPDRS
             AllUsersVM.UsersContext.Users.Add(new Model.User() { Name = "hummus" });
 
             // Create and show main window
-            //var main = new MainWindow(AllUsersVM, userVM);
+            //var main = new LoginWindow(AllUsersVM, userVM);
             //main.AllUsersVM = AllUsersVM;
             //main.NewUserVM = userVM;
-            var main = new MainWindow(con);
+            var main = new LoginWindow(con);
 
             main.Show();
         }

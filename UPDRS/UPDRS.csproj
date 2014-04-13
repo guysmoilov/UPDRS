@@ -77,7 +77,7 @@
     </ApplicationDefinition>
     <Compile Include="ViewModel\AllUsersViewModel.cs" />
     <Compile Include="ViewModel\UserViewModel.cs" />
-    <Page Include="MainWindow.xaml">
+    <Page Include="LoginWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -87,8 +87,8 @@
     </Compile>
     <Compile Include="DAL\UpdrsContext.cs" />
     <Compile Include="DAL\UpdrsContextInitializer.cs" />
-    <Compile Include="MainWindow.xaml.cs">
-      <DependentUpon>MainWindow.xaml</DependentUpon>
+    <Compile Include="LoginWindow.xaml.cs">
+      <DependentUpon>LoginWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>

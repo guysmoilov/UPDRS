@@ -15,6 +15,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using UPDRS.Model;
 using UPDRS.ViewModel;
+using System.Data.Entity;
 
 namespace UPDRS
 {
@@ -23,30 +24,17 @@ namespace UPDRS
     /// </summary>
     public partial class LoginWindow : Window
     {
-        #region ViewModels
-
-        public virtual AllUsersViewModel AllUsersVM { get; set; }
-        public virtual UserViewModel NewUserVM { get; set; }
-
-        #endregion
-
-        public LoginWindow(AllUsersViewModel allUsersVM, UserViewModel newUserVM)
-        {
-            AllUsersVM = allUsersVM;
-            NewUserVM = newUserVM;
-            InitializeComponent();
-        }
-
-        public UPDRS.DAL.UpdrsContext Context { get; set; }
-
         public ObservableCollection<UPDRS.Model.User> AllUsers { get; set; }
         public UPDRS.Model.User SelectedUser { get; set; }
 
-        public LoginWindow(UPDRS.DAL.UpdrsContext context)
+        public LoginWindow()
         {
-            Context = context;
-            AllUsers = context.Users.Local;
-            SelectedUser = new Model.User() { BirthDate = DateTime.Today };
+            using (var context = new UPDRS.DAL.UpdrsContext())
+            {
+                context.Users.Load();
+                AllUsers = context.Users.Local;
+                SelectedUser = new Model.User() { BirthDate = DateTime.Today };
+            }
 
             InitializeComponent();
         }
@@ -55,18 +43,22 @@ namespace UPDRS
         {
             if (SelectedUser.ID == 0)
             {
-                Context.Users.Add(SelectedUser);
-                Context.SaveChanges();
+                using (var context = new UPDRS.DAL.UpdrsContext())
+                {
+                    context.Users.Add(SelectedUser);
+                    context.SaveChanges();
+                }
             }
 
             // Launch main window
-            new MainWindow() { Context = this.Context, ActiveUser = this.SelectedUser }.Show();
+            new MainWindow() { ActiveUser = this.SelectedUser }.Show();
             this.Close();
         }
 
         private void User_Selected(object sender, SelectionChangedEventArgs e)
         {
             var user = e.AddedItems[0] as User;
+            SelectedUser = user;
             UserNameBox.GetBindingExpression(TextBox.TextProperty).UpdateTarget();
             UserDateBox.GetBindingExpression(DatePicker.DisplayDateProperty).UpdateTarget();
             UserDateBox.GetBindingExpression(DatePicker.TextProperty).UpdateTarget();

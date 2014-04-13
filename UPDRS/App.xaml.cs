@@ -20,18 +20,8 @@ namespace UPDRS
 
             // This is so entity framework finds UPDRS.mdf
             AppDomain.CurrentDomain.SetData("DataDirectory", System.IO.Directory.GetCurrentDirectory());
-            
-            // Create view model objects for main window
-            var con = new UPDRS.DAL.UpdrsContext();
-            var AllUsersVM = new AllUsersViewModel(con);
-            var userVM = new UserViewModel(con);
 
-            // Create and show main window
-            //var main = new LoginWindow(AllUsersVM, userVM);
-            //main.AllUsersVM = AllUsersVM;
-            //main.NewUserVM = userVM;
-            var main = new LoginWindow(con);
-
+            var main = new LoginWindow();
             main.Show();
         }
     }

@@ -24,8 +24,7 @@ namespace UPDRS
             // Create view model objects for main window
             var con = new UPDRS.DAL.UpdrsContext();
             var AllUsersVM = new AllUsersViewModel(con);
-            var userVM = new UserViewModel(con) { Name = "Sasi" };
-            AllUsersVM.UsersContext.Users.Add(new Model.User() { Name = "hummus" });
+            var userVM = new UserViewModel(con);
 
             // Create and show main window
             //var main = new LoginWindow(AllUsersVM, userVM);

@@ -59,7 +59,9 @@ namespace UPDRS
                 Context.SaveChanges();
             }
 
-            // TODO: Launch main window
+            // Launch main window
+            new MainWindow() { Context = this.Context, ActiveUser = this.SelectedUser }.Show();
+            this.Close();
         }
 
         private void User_Selected(object sender, SelectionChangedEventArgs e)

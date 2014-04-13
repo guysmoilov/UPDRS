@@ -51,7 +51,7 @@ namespace UPDRS
             }
 
             // Launch main window
-            new MainWindow() { ActiveUser = this.SelectedUser }.Show();
+            new MainWindow(this.SelectedUser).Show();
             this.Close();
         }
 
@@ -60,7 +60,7 @@ namespace UPDRS
             var user = e.AddedItems[0] as User;
 
             // Launch main window
-            new MainWindow() { ActiveUser = user }.Show();
+            new MainWindow(user).Show();
             this.Close();
         }
     }

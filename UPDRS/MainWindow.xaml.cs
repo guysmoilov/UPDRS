@@ -27,5 +27,12 @@ namespace UPDRS
         {
             InitializeComponent();
         }
+
+        public MainWindow(UPDRS.Model.User user)
+        {
+            ActiveUser = user;
+
+            InitializeComponent();
+        }
     }
 }

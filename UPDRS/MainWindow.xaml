@@ -2,7 +2,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="MainWindow" Height="450" Width="800" ResizeMode="NoResize" 
-        WindowStartupLocation="CenterScreen" Background="LightGray">
+        WindowStartupLocation="CenterScreen" Background="LightGray"
+        DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Window.Resources>
         
         <BlurEffect x:Key="Effect_Blur" Radius="1.5"/>
@@ -43,6 +44,9 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
+        <Label Content="{Binding Path=ActiveUser.Name}" ContentStringFormat="Hello, {0}" 
+               Grid.Row="0" Grid.Column="2" HorizontalAlignment="Left"/>
+        
         <Label Content="NEW EXAM" Grid.Row="1" Grid.Column="0"/>
         <Label Content="VIEW RESULTS" Grid.Row="2" Grid.Column="0" />
         <Label Content="HELP" Grid.Row="3" Grid.Column="0" />

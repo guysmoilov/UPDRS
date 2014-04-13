@@ -96,6 +96,9 @@
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="NewExamSetWindow.xaml.cs">
+      <DependentUpon>NewExamSetWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="ViewModel\AllUsersViewModel.cs" />
     <Compile Include="ViewModel\UserViewModel.cs" />
     <Page Include="LoginWindow.xaml">
@@ -113,6 +116,10 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="MainWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="NewExamSetWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -49,14 +49,14 @@
                Grid.Row="0" Grid.Column="2" HorizontalAlignment="Left"/>
         
         <Label Content="NEW EXAM" Grid.Row="1" Grid.Column="0"/>
-        <Label Content="VIEW RESULTS" Grid.Row="2" Grid.Column="0" />
+        <Label Content="VIEW RESULTS" Grid.Row="2" Grid.Column="0"/>
         <Label Content="HELP" Grid.Row="3" Grid.Column="0" />
         <Label Content="LOGOUT" Grid.Row="4" Grid.Column="0" />
         <Label Content="EXIT" Grid.Row="5" Grid.Column="0" />
 
-        <Button Grid.Row="1" Grid.Column="1"/>
-        <Button Grid.Row="2" Grid.Column="1"/>
-        <Button Grid.Row="3" Grid.Column="1"/>
+        <Button Grid.Row="1" Grid.Column="1" Name="NewExamButton" Click="NewExamButton_Click"/>
+        <Button Grid.Row="2" Grid.Column="1" Name="ViewResultsButton" Click="ViewResultsButton_Click"/>
+        <Button Grid.Row="3" Grid.Column="1" Name="HelpButton"/>
         <Button Grid.Row="4" Grid.Column="1" Name="LogoutButton" Click="LogoutButton_Click"/>
         <Button Grid.Row="5" Grid.Column="1" Name="ExitButton" Click="ExitButton_Click"/>
         

@@ -45,5 +45,17 @@ namespace UPDRS
             new LoginWindow().Show();
             this.Close();
         }
+
+        private void NewExamButton_Click(object sender, RoutedEventArgs e)
+        {
+            new NewExamSetWindow(ActiveUser).Show();
+            this.Close();
+        }
+
+        private void ViewResultsButton_Click(object sender, RoutedEventArgs e)
+        {
+            //TODO: go to results view window
+            throw new NotImplementedException();
+        }
     }
 }

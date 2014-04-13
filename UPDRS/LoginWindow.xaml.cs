@@ -58,10 +58,10 @@ namespace UPDRS
         private void User_Selected(object sender, SelectionChangedEventArgs e)
         {
             var user = e.AddedItems[0] as User;
-            SelectedUser = user;
-            UserNameBox.GetBindingExpression(TextBox.TextProperty).UpdateTarget();
-            UserDateBox.GetBindingExpression(DatePicker.DisplayDateProperty).UpdateTarget();
-            UserDateBox.GetBindingExpression(DatePicker.TextProperty).UpdateTarget();
+
+            // Launch main window
+            new MainWindow() { ActiveUser = user }.Show();
+            this.Close();
         }
     }
 }

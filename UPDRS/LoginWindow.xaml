@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:model="clr-namespace:UPDRS.Model"
         xmlns:system="clr-namespace:System;assembly=mscorlib"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
         Title="Sentor - Login" Height="450" Width="800" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
         DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Window.Resources>
@@ -48,9 +49,9 @@
                      Text="{Binding Path=SelectedUser.Name}"/>
 
             <Label Grid.Row="1" Grid.Column="0" Content="Birth Date:" Margin="0,5"/>
-            <DatePicker Name="UserDateBox" Grid.Row="1" Grid.Column="1" IsTodayHighlighted="False" Margin="0,5"
-                        DisplayDate="{Binding Path=SelectedUser.BirthDate}" Text="{Binding Path=SelectedUser.BirthDate}"
-                        DisplayDateStart="01/01/1900" DisplayDateEnd="{DynamicResource {x:Static system:DateTime.Today}}"/>
+            <xctk:DateTimePicker Name="UserDateBox" Grid.Row="1" Grid.Column="1" Margin="0,5"
+                                 Value="{Binding Path=SelectedUser.BirthDate}" TimeFormat="Custom" 
+                                 TimeFormatString="dd-MM-yyyy" Format="ShortDate"/>
 
         </Grid>
 

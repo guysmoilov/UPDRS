@@ -54,7 +54,11 @@
                            FontWeight="SemiBold" FontSize="18" FontFamily="Trebuchet MS" Foreground="{StaticResource Color_DefaultForeground}"
                                Text="{Binding Path=DisplayExamHeader, FallbackValue=Exam Header}" />
                     <Image HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" Margin="0,7,20,7"
-                           Source="{StaticResource Img_KinectLogo}" Name="SensorImage"/>
+                           Source="{StaticResource Img_KinectLogo}" Name="KinectLogo"
+                           Visibility="{Binding Path=KinectLogoVisibility, FallbackValue=Collapsed}"/>
+                    <Image HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" Margin="0,10,20,10"
+                           Source="{StaticResource Img_LeapLogo}" Name="LeapLogo"
+                           Visibility="{Binding Path=LeapLogoVisibility, FallbackValue=Collapsed}"/>
                 </Grid>
                 
                 <TextBlock HorizontalAlignment="Center" TextAlignment="Center" Padding="0,30" TextWrapping="Wrap" 

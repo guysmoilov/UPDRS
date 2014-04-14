@@ -5,6 +5,7 @@
 
         <BitmapImage x:Key="Img_SentorLogo" UriSource="Images\sentor_logo.png"/>
         <BitmapImage x:Key="Img_KinectLogo" UriSource="Images\kinect_logo.png"/>
+        <BitmapImage x:Key="Img_LeapLogo" UriSource="Images\leap_motion_logo.png"/>
 
         <SolidColorBrush x:Key="Color_DefaultForeground" Color="#FF3D3D3E"/>
         

@@ -24,6 +24,8 @@ namespace UPDRS
 
         public string DislpayExamHeader { get; set; }
         public string DisplayExamDescription { get; set; }
+        public Visibility KinectLogoVisibility { get; set; }
+        public Visibility LeapLogoVisibility { get; set; }
 
         public NewExamSetWindow(User user)
         {

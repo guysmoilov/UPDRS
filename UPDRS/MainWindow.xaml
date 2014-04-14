@@ -16,17 +16,6 @@
             <Setter Property="Effect" Value="{StaticResource Effect_Blur}"/>
         </Style>
         
-        <Style TargetType="Button">
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate>
-                        <Ellipse Fill="Gray" Stretch="Uniform" Margin="5" Effect="{StaticResource Effect_Blur}"/>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        
     </Window.Resources>
     
     <Grid>

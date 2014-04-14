@@ -14,8 +14,11 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         
-        <Button Name="HomeButton" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Home"/>
-        <Button Name="StartButton" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Start"/>
+        <Button Name="HomeButton" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Home"
+                Width="100" Height="100">
+        </Button>
+        <Button Name="StartButton" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Start"
+                Width="100" Height="100"/>
         
     </Grid>
 </Window>

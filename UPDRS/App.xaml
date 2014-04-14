@@ -5,5 +5,19 @@
 
         <BitmapImage x:Key="Img_SentorLogo" UriSource="Images\sentor_logo.png"/>
         
+        <Style TargetType="Button" x:Name="Style_RoundButton">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Ellipse Fill="Gray" Stretch="Uniform"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
     </Application.Resources>
 </Application>

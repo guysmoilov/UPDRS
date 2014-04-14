@@ -1,0 +1,39 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace UPDRS.Exams
+{
+    public class ExamFactory
+    {
+        public virtual List<ExamBase> GetAllExams()
+        {
+            var exams = new List<ExamBase>();
+
+            foreach (var item in Enum.GetValues(typeof(Model.ExamType)))
+            {
+                exams.Add(this.GetExam((Model.ExamType)item));
+            }
+
+            return exams;
+        }
+
+        public virtual ExamBase GetExam(Model.ExamType type)
+        {
+            ExamBase exam;
+
+            switch (type)
+            {
+                case UPDRS.Model.ExamType.KinectSitStand:
+                    exam = new KinectSitStandExam();
+                    break;
+                default:
+                    throw new ArgumentException("Unrecognized exam type: " + type);
+            }
+
+            return exam;
+        }
+    }
+}

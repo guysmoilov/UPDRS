@@ -4,12 +4,14 @@
     <Application.Resources>
 
         <BitmapImage x:Key="Img_SentorLogo" UriSource="Images\sentor_logo.png"/>
+        <BitmapImage x:Key="Img_KinectLogo" UriSource="Images\kinect_logo.png"/>
         
-        <Style TargetType="Button" x:Name="Style_RoundButton">
+        <Style TargetType="{x:Type Button}" x:Name="Style_RoundButton">
             <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="Button">
+                    <ControlTemplate TargetType="{x:Type Button}">
                         <Grid>
                             <Ellipse Fill="Gray" Stretch="Uniform"/>
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>

@@ -183,6 +183,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DependentUpon>Updrs.mdf</DependentUpon>
     </Content>
+    <Resource Include="Images\kinect_logo.png" />
     <Resource Include="Images\sentor_login_bg.png" />
     <Resource Include="Images\sentor_logo.png" />
     <Resource Include="Images\sentor_login_button.png" />

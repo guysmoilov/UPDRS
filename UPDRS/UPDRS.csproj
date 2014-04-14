@@ -93,6 +93,12 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Exams\ExamBase.cs" />
+    <Compile Include="Exams\ExamFactory.cs" />
+    <Compile Include="Exams\KinectSitStandExam.cs" />
+    <Compile Include="Exams\LeapMotionExam.cs" />
+    <Compile Include="Exams\KinectExam.cs" />
+    <Compile Include="Exams\Sensors.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
     </Compile>
@@ -189,6 +195,7 @@
     <Resource Include="Images\sentor_logo.png" />
     <Resource Include="Images\sentor_login_button.png" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

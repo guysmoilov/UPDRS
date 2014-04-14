@@ -50,20 +50,16 @@
                     <Grid.Background>
                         <SolidColorBrush Color="White" Opacity="0.5"/>
                     </Grid.Background>
-                    <TextBlock TextAlignment="Left" Text="Exam Header" Padding="20,5,10,5"
-                           FontWeight="SemiBold" FontSize="18" FontFamily="Trebuchet MS" Foreground="{StaticResource Color_DefaultForeground}">
-                    </TextBlock>
+                    <TextBlock TextAlignment="Left" Padding="20,5,10,5"
+                           FontWeight="SemiBold" FontSize="18" FontFamily="Trebuchet MS" Foreground="{StaticResource Color_DefaultForeground}"
+                               Text="{Binding Path=DisplayExamHeader, FallbackValue=Exam Header}" />
                     <Image HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" Margin="0,7,20,7"
                            Source="{StaticResource Img_KinectLogo}" Name="SensorImage"/>
                 </Grid>
                 
                 <TextBlock HorizontalAlignment="Center" TextAlignment="Center" Padding="0,30" TextWrapping="Wrap" 
-                           FontFamily="Trebuchet MS" FontSize="16" LineHeight="30" Foreground="{StaticResource Color_DefaultForeground}">
-                    <TextBlock.Text>
-                        Exam description. Text should overflow.
-                    </TextBlock.Text>
-                </TextBlock>
-                
+                           FontFamily="Trebuchet MS" FontSize="16" LineHeight="30" Foreground="{StaticResource Color_DefaultForeground}"
+                           Text="{Binding Path=DisplayExamDescription, FallbackValue=Exam description. text should overflow}"/>
             </StackPanel>
 
             <Button Content="Down" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" Height="35" Width="50">

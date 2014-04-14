@@ -22,6 +22,9 @@ namespace UPDRS
     {
         public User ActiveUser { get; set; }
 
+        public string DislpayExamHeader { get; set; }
+        public string DisplayExamDescription { get; set; }
+
         public NewExamSetWindow(User user)
         {
             ActiveUser = user;

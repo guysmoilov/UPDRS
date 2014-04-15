@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace UPDRS.Exams
 {
-    public class KinectExam : ExamBase
+    public abstract class KinectExam : ExamBase
     {
         public KinectExam() : base()
         {

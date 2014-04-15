@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace UPDRS.Exams
 {
-    public class LeapMotionExam : ExamBase
+    public abstract class LeapMotionExam : ExamBase
     {
         public LeapMotionExam() : base()
         {

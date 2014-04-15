@@ -31,7 +31,8 @@
                 <RowDefinition Height="75"/>
             </Grid.RowDefinitions>
 
-            <Button Content="Up" Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center" Height="35" Width="50">
+            <Button Content="Up" Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center" Height="35" Width="50"
+                    Name="UpArrowButton" Click="UpArrowButton_Click">
                 <Button.Template>
                     <ControlTemplate>
                         <Polygon Fill="{StaticResource Color_DefaultForeground}" HorizontalAlignment="Center">
@@ -52,7 +53,7 @@
                     </Grid.Background>
                     <TextBlock TextAlignment="Left" Padding="20,5,10,5"
                            FontWeight="SemiBold" FontSize="18" FontFamily="Trebuchet MS" Foreground="{StaticResource Color_DefaultForeground}"
-                               Text="{Binding Path=DisplayExamHeader, FallbackValue=Exam Header}" />
+                               Text="{Binding Path=DislpayExamHeader, FallbackValue=Exam Header}" />
                     <Image HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" Margin="0,7,20,7"
                            Source="{StaticResource Img_KinectLogo}" Name="KinectLogo"
                            Visibility="{Binding Path=KinectLogoVisibility, FallbackValue=Collapsed}"/>
@@ -66,7 +67,8 @@
                            Text="{Binding Path=DisplayExamDescription, FallbackValue=Exam description. text should overflow}"/>
             </StackPanel>
 
-            <Button Content="Down" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" Height="35" Width="50">
+            <Button Content="Down" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" Height="35" Width="50"
+                    Name="DownArrowButton" Click="DownArrowButton_Click">
                 <Button.Template>
                     <ControlTemplate>
                         <Polygon Fill="{StaticResource Color_DefaultForeground}" HorizontalAlignment="Center">

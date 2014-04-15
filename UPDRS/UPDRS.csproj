@@ -98,6 +98,7 @@
     <Compile Include="Exams\KinectSitStandExam.cs" />
     <Compile Include="Exams\LeapMotionExam.cs" />
     <Compile Include="Exams\KinectExam.cs" />
+    <Compile Include="Exams\LeapPinchFingersExam.cs" />
     <Compile Include="Exams\Sensors.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>

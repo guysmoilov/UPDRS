@@ -95,6 +95,12 @@
     </ApplicationDefinition>
     <Compile Include="Exams\ExamBase.cs" />
     <Compile Include="Exams\ExamFactory.cs" />
+    <Compile Include="Exams\ExamWindows\KinectExamWindow.xaml.cs">
+      <DependentUpon>KinectExamWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Exams\ExamWindows\LeapExamWindow.xaml.cs">
+      <DependentUpon>LeapExamWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Exams\KinectSitStandExam.cs" />
     <Compile Include="Exams\LeapMotionExam.cs" />
     <Compile Include="Exams\KinectExam.cs" />
@@ -108,6 +114,14 @@
     </Compile>
     <Compile Include="ViewModel\AllUsersViewModel.cs" />
     <Compile Include="ViewModel\UserViewModel.cs" />
+    <Page Include="Exams\ExamWindows\KinectExamWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Exams\ExamWindows\LeapExamWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="LoginWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

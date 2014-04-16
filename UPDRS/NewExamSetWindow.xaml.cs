@@ -194,7 +194,35 @@ namespace UPDRS
 
         private void StartButton_Click(object sender, RoutedEventArgs e)
         {
-            // TODO: Create new exam set, attach to user, start launching exam windows
+            // Create new exam set, attach to user, start launching exam windows
+            using (var context = new UPDRS.DAL.UpdrsContext())
+            {
+                var examset = new ExamSet();
+                examset.User = ActiveUser;
+                examset.ExamTime = DateTime.Now;
+
+                context.ExamSets.Add(examset);
+                context.SaveChanges();
+            }
+
+            this.Hide();
+
+            for (int i = 0; i < ExamList.Count; i++)
+            {
+                if (SelectedExams[i])
+                {
+                    // Create a window using factory
+                    var examWindow = new ExamFactory().GetExamWindow(ExamList[i]);
+
+                    examWindow.ShowDialog();
+
+                    // TODO: Save exam results to DB
+                }
+            }
+
+            // After exam set is done, return to main window
+            new MainWindow(ActiveUser).Show();
+            this.Close();
         }
     }
 }

@@ -38,5 +38,24 @@ namespace UPDRS.Exams
 
             return exam;
         }
+
+        public virtual System.Windows.Window GetExamWindow(ExamBase exam)
+        {
+            switch (exam.Sensor)
+            {
+                case Sensor.None:
+                    throw new NotImplementedException("No questionnaire window defined yet");
+                    break;
+                case Sensor.Kinect:
+                    return new KinectExamWindow();
+                    break;
+                case Sensor.LeapMotion:
+                    return new LeapExamWindow();
+                    break;
+                default:
+                    throw new ArgumentException("Unkown sensor type: " + exam.Sensor);
+                    break;
+            }
+        }
     }
 }

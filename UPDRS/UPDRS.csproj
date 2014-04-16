@@ -197,13 +197,6 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="App_Data\Updrs.mdf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="App_Data\Updrs_log.ldf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      <DependentUpon>Updrs.mdf</DependentUpon>
-    </Content>
     <Resource Include="Images\green_checkmark.png" />
     <Resource Include="Images\leap_motion_logo.png" />
     <Resource Include="Images\kinect_logo.png" />

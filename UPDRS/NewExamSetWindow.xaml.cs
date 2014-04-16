@@ -24,6 +24,7 @@ namespace UPDRS
     {
         public User ActiveUser { get; set; }
         public List<ExamBase> ExamList { get; set; }
+        public List<bool> SelectedExams { get; set; }
         public int DisplayExamIndex { get; set; }
 
         protected string _displayExamHeader;
@@ -50,6 +51,20 @@ namespace UPDRS
             set
             {
                 _displayExamDescription = value;
+                NotifyPropertyChanged();
+            }
+        }
+
+        protected Visibility _displayExamSelected;
+        public Visibility DisplayExamSelected
+        {
+            get 
+            { 
+                return _displayExamSelected; 
+            }
+            set 
+            { 
+                _displayExamSelected = value;
                 NotifyPropertyChanged();
             }
         }
@@ -85,7 +100,12 @@ namespace UPDRS
         public NewExamSetWindow(User user)
         {
             ActiveUser = user;
+
+            // Init exam list
             ExamList = new ExamFactory().GetAllExams();
+            SelectedExams = new List<bool>();
+            ExamList.ForEach(e => SelectedExams.Add(false));
+            DisplayExamSelected = Visibility.Hidden;
             DisplayExamIndex = 0;
             SetDisplayExamInfo(ExamList[DisplayExamIndex]);
 
@@ -97,21 +117,33 @@ namespace UPDRS
             DislpayExamHeader = exam.Header;
             DisplayExamDescription = exam.Description;
 
-            KinectLogoVisibility = System.Windows.Visibility.Collapsed;
-            LeapLogoVisibility = System.Windows.Visibility.Collapsed;
+            KinectLogoVisibility = Visibility.Collapsed;
+            LeapLogoVisibility = Visibility.Collapsed;
 
             switch (exam.Sensor)
             {
                 case Sensor.None:
                     break;
                 case Sensor.Kinect:
-                    KinectLogoVisibility = System.Windows.Visibility.Visible;
+                    KinectLogoVisibility = Visibility.Visible;
                     break;
                 case Sensor.LeapMotion:
-                    LeapLogoVisibility = System.Windows.Visibility.Visible;
+                    LeapLogoVisibility = Visibility.Visible;
                     break;
                 default:
                     break;
+            }
+        }
+
+        public void SetCheckmarkVisibility(bool isVisible)
+        {
+            if (isVisible)
+            {
+                DisplayExamSelected = System.Windows.Visibility.Visible;
+            }
+            else
+            {
+                DisplayExamSelected = System.Windows.Visibility.Hidden;
             }
         }
 
@@ -124,12 +156,17 @@ namespace UPDRS
 
             DisplayExamIndex--;
 
+            // Update display
+            SetCheckmarkVisibility(SelectedExams[DisplayExamIndex]);
             SetDisplayExamInfo(ExamList[DisplayExamIndex]);
         }
 
         private void DownArrowButton_Click(object sender, RoutedEventArgs e)
         {
             DisplayExamIndex = (DisplayExamIndex + 1) % ExamList.Count;
+
+            // Update display
+            SetCheckmarkVisibility(SelectedExams[DisplayExamIndex]);
             SetDisplayExamInfo(ExamList[DisplayExamIndex]);
         }
 
@@ -141,6 +178,12 @@ namespace UPDRS
             {
                 PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
             }
+        }
+
+        private void ExamHedaerStackPanel_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            SelectedExams[DisplayExamIndex] = !SelectedExams[DisplayExamIndex];
+            SetCheckmarkVisibility(SelectedExams[DisplayExamIndex]);
         }
     }
 }

@@ -51,13 +51,17 @@
                     <Grid.Background>
                         <SolidColorBrush Color="White" Opacity="0.5"/>
                     </Grid.Background>
-                    <TextBlock TextAlignment="Left" Padding="20,5,10,5"
+                    <StackPanel Name="ExamHedaerStackPanel" Orientation="Horizontal" MouseLeftButtonDown="ExamHedaerStackPanel_MouseLeftButtonDown">
+                        <Image Name="CheckMark" Source="{StaticResource Img_GreenCheckMark}" Stretch="Uniform" Margin="5"
+                               Visibility="{Binding Path=DisplayExamSelected, FallbackValue=Visible}"/>
+                        <TextBlock TextAlignment="Left" Padding="5,5,10,5"
                            FontWeight="SemiBold" FontSize="18" FontFamily="Trebuchet MS" Foreground="{StaticResource Color_DefaultForeground}"
                                Text="{Binding Path=DislpayExamHeader, FallbackValue=Exam Header}" />
-                    <Image HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" Margin="0,7,20,7"
+                    </StackPanel>
+                    <Image HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" Margin="0,7,15,7"
                            Source="{StaticResource Img_KinectLogo}" Name="KinectLogo"
-                           Visibility="{Binding Path=KinectLogoVisibility, FallbackValue=Collapsed}"/>
-                    <Image HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" Margin="0,10,20,10"
+                           Visibility="{Binding Path=KinectLogoVisibility, FallbackValue=Visible}"/>
+                    <Image HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" Margin="0,10,15,10"
                            Source="{StaticResource Img_LeapLogo}" Name="LeapLogo"
                            Visibility="{Binding Path=LeapLogoVisibility, FallbackValue=Collapsed}"/>
                 </Grid>

@@ -15,10 +15,10 @@
         </Grid.ColumnDefinitions>
 
         <Button Name="HomeButton" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Home"
-                Width="100" Height="100">
+                Width="100" Height="100" Click="HomeButton_Click">
         </Button>
         <Button Name="StartButton" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Start"
-                Width="100" Height="100"/>
+                Width="100" Height="100" Click="StartButton_Click"/>
 
         <Grid Grid.Column="1">
             <Grid.Background>

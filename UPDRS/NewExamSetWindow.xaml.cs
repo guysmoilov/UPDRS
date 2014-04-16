@@ -185,5 +185,16 @@ namespace UPDRS
             SelectedExams[DisplayExamIndex] = !SelectedExams[DisplayExamIndex];
             SetCheckmarkVisibility(SelectedExams[DisplayExamIndex]);
         }
+
+        private void HomeButton_Click(object sender, RoutedEventArgs e)
+        {
+            new MainWindow(ActiveUser).Show();
+            this.Close();
+        }
+
+        private void StartButton_Click(object sender, RoutedEventArgs e)
+        {
+            // TODO: Create new exam set, attach to user, start launching exam windows
+        }
     }
 }

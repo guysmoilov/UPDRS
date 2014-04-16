@@ -198,7 +198,7 @@ namespace UPDRS
             using (var context = new UPDRS.DAL.UpdrsContext())
             {
                 var examset = new ExamSet();
-                examset.User = ActiveUser;
+                examset.UserID = ActiveUser.ID;
                 examset.ExamTime = DateTime.Now;
 
                 context.ExamSets.Add(examset);

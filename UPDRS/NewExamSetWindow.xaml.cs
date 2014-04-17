@@ -180,6 +180,7 @@ namespace UPDRS
             }
         }
 
+
         private void ExamHedaerStackPanel_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             SelectedExams[DisplayExamIndex] = !SelectedExams[DisplayExamIndex];
@@ -195,9 +196,10 @@ namespace UPDRS
         private void StartButton_Click(object sender, RoutedEventArgs e)
         {
             // Create new exam set, attach to user, start launching exam windows
+            ExamSet examset = new ExamSet();
+
             using (var context = new UPDRS.DAL.UpdrsContext())
             {
-                var examset = new ExamSet();
                 examset.UserID = ActiveUser.ID;
                 examset.ExamTime = DateTime.Now;
 
@@ -211,9 +213,18 @@ namespace UPDRS
             {
                 if (SelectedExams[i])
                 {
+                    
+                    Exam exam = new Exam();
+
+                    // TODO: add additional properties of Exam
+
+                    examset.Exams.Add(exam);
+
+                    // TODO: pass Exam object to exam window.
+
                     // Create a window using factory
                     var examWindow = new ExamFactory().GetExamWindow(ExamList[i]);
-
+                    
                     examWindow.ShowDialog();
 
                     // TODO: Save exam results to DB

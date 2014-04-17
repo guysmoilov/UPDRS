@@ -14,6 +14,11 @@ namespace UPDRS.Model
         public virtual User User { get; set; }
         public virtual ICollection<Exam> Exams { get; set; }
 
+        public ExamSet()
+        {
+            this.Exams = new HashSet<Exam>();
+        }
+
         #endregion
     }
 }

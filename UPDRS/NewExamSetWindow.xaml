@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="UPDRS - New Exam" Height="450" Width="800" ResizeMode="NoResize" 
         WindowStartupLocation="CenterScreen" Background="LightGray"
+        WindowState="Maximized" WindowStyle="None"
         DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Grid>
         <Grid.RowDefinitions>

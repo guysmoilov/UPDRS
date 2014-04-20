@@ -126,14 +126,14 @@ namespace UPDRS
 
         protected void InitializeButtons()
         {
-            this.buttons = new List<Button>()
-            {
-                NewExamButton,
-                ViewResultsButton,
-                HelpButton,
-                LogoutButton,
-                ExitButton
-            };
+            //this.buttons = new List<Button>()
+            //{
+            //    NewExamButton,
+            //    ViewResultsButton,
+            //    HelpButton,
+            //    LogoutButton,
+            //    ExitButton
+            //};
         }
 
         protected void kinectButton_Click(object sender, RoutedEventArgs e)
@@ -216,19 +216,23 @@ namespace UPDRS
             var handX = handTopLeft.X + hand.ActualWidth / 2;
             var handY = handTopLeft.Y + hand.ActualHeight / 2;
 
-            foreach (Button target in buttonslist)
+            if (buttonslist != null)
             {
-                //Point targetTopLeft = new Point(Canvas.GetLeft(target), Canvas.GetTop(target));
-                Point targetTopLeft = target.TransformToAncestor(HoverCanvas).Transform(new Point(0, 0));
-                if (handX > targetTopLeft.X &&
-                    handX < targetTopLeft.X + target.ActualWidth &&
-                    handY > targetTopLeft.Y &&
-                    handY < targetTopLeft.Y + target.ActualHeight)
+                foreach (Button target in buttonslist)
                 {
-                    selected = target;
-                    return true;
-                }
+                    //Point targetTopLeft = new Point(Canvas.GetLeft(target), Canvas.GetTop(target));
+                    Point targetTopLeft = target.TransformToAncestor(HoverCanvas).Transform(new Point(0, 0));
+                    if (handX > targetTopLeft.X &&
+                        handX < targetTopLeft.X + target.ActualWidth &&
+                        handY > targetTopLeft.Y &&
+                        handY < targetTopLeft.Y + target.ActualHeight)
+                    {
+                        selected = target;
+                        return true;
+                    }
+                } 
             }
+
             return false;
         }
 

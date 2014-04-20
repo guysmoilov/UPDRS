@@ -21,7 +21,14 @@
 
     <Grid Name="LayoutRoot">
         <Image Name="VideoStream" Source="{Binding Path=ColorImageBitmap}"/>
-        <Grid>
+        <Canvas Panel.ZIndex="0">
+            <Controls:HoverButton Name="kinectButton" Margin="0" Padding="0" ImageSize="50"                                           
+                                ImageSource="/Images/RightHand.png"  
+                                ActiveImageSource="/Images/RightHand.png" 
+                                TimeInterval="2000" Click="kinectButton_Click"
+                                Panel.ZIndex="1000" Canvas.Left="0" Canvas.Top="0"/>
+
+            <Grid>
             <Grid.Background>
                 <SolidColorBrush Color="LightGray" Opacity="0.25"/>
             </Grid.Background>
@@ -40,11 +47,6 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Controls:HoverButton Name="kinectButton" Margin="0" Padding="0" ImageSize="50"                                           
-                                ImageSource="/Images/RightHand.png"  
-                                ActiveImageSource="/Images/RightHand.png" 
-                                TimeInterval="2000" Click="kinectButton_Click"/>  <!--Panel.ZIndex="1000" Canvas.Left="0" Canvas.Top="0" />-->
-            
             <Label Content="{Binding Path=ActiveUser.Name}" ContentStringFormat="Hello, {0}" 
                Grid.Row="0" Grid.Column="2" HorizontalAlignment="Left"/>
 
@@ -71,5 +73,6 @@
             </Line>
 
         </Grid>
+        </Canvas>
     </Grid>
 </Window>

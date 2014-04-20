@@ -114,27 +114,165 @@ namespace UPDRS
             }
         }
 
+        #endregion
+
+        #region HoverButton
+
+        public float handX { get; set; }
+        public float handY { get; set; }
+
+        public List<Button> buttons { get; set; }
+        public Button selected { get; set; }
+
+        protected void InitializeButtons()
+        {
+            this.buttons = new List<Button>()
+            {
+                NewExamButton,
+                ViewResultsButton,
+                HelpButton,
+                LogoutButton,
+                ExitButton
+            };
+        }
+
+        protected void kinectButton_Click(object sender, RoutedEventArgs e)
+        {
+            selected.RaiseEvent(new RoutedEventArgs(Button.ClickEvent, selected));
+        }
+
         protected void Kinect_SkeletonFrameReady(object sender, SkeletonFrameReadyEventArgs e)
         {
-            //using (SkeletonFrame frame = e.OpenSkeletonFrame())
-            //{
-            //    if (frame != null)
-            //    {
-            //        frame.CopySkeletonDataTo(this.FrameSkeletons);
-            //        Skeleton skeleton = GetPrimarySkeleton(this.FrameSkeletons);
+            using (SkeletonFrame frame = e.OpenSkeletonFrame())
+            {
+                if (frame != null)
+                {
+                    frame.CopySkeletonDataTo(this.FrameSkeletons);
+                    Skeleton skeleton = GetPrimarySkeleton(this.FrameSkeletons);
 
-            //        if (skeleton == null)
-            //        {
-            //            kinectButton.Visibility = Visibility.Collapsed;
-            //        }
-            //        else
-            //        {
-            //            Joint primaryHand = GetPrimaryHand(skeleton);
-            //            TrackHand(primaryHand);
+                    if (skeleton == null)
+                    {
+                        kinectButton.Visibility = Visibility.Collapsed;
+                    }
+                    else
+                    {
+                        Joint primaryHand = GetPrimaryHand(skeleton);
+                        TrackHand(primaryHand);
 
-            //        }
-            //    }
-            //}
+                    }
+                }
+            }
+        }
+
+        //track and display hand
+        private void TrackHand(Joint hand)
+        {
+            if (hand.TrackingState == JointTrackingState.NotTracked)
+            {
+                kinectButton.Visibility = System.Windows.Visibility.Collapsed;
+            }
+            else
+            {
+                kinectButton.Visibility = System.Windows.Visibility.Visible;
+
+                DepthImagePoint point =
+                    this.Kinect.MapSkeletonPointToDepth(hand.Position, DepthImageFormat.Resolution640x480Fps30);
+                //this.Kinect.CoordinateMapper.MapSkeletonPointToDepthPoint(hand.Position, DepthImageFormat.Resolution320x240Fps30);
+
+                handX = (int)((point.X * LayoutRoot.ActualWidth / this.Kinect.DepthStream.FrameWidth) -
+                    (kinectButton.ActualWidth / 2.0));
+                handY = (int)((point.Y * LayoutRoot.ActualHeight / this.Kinect.DepthStream.FrameHeight) -
+                    (kinectButton.ActualHeight / 2.0));
+                Canvas.SetLeft(kinectButton, handX);
+                Canvas.SetTop(kinectButton, handY);
+
+                if (isHandOver(kinectButton, buttons)) kinectButton.Hovering();
+                else kinectButton.Release();
+                if (hand.JointType == JointType.HandRight)
+                {
+                    kinectButton.ImageSource = "/Images/RightHand.png";
+                    kinectButton.ActiveImageSource = "/Images/RightHand.png";
+                }
+                else
+                {
+                    kinectButton.ImageSource = "/Images/LeftHand.png";
+                    kinectButton.ActiveImageSource = "/Images/LeftHand.png";
+                }
+            }
+        }
+
+        //detect if hand is overlapping over any button
+        private bool isHandOver(FrameworkElement hand, List<Button> buttonslist)
+        {
+            var handTopLeft = new Point(Canvas.GetLeft(hand), Canvas.GetTop(hand));
+            var handX = handTopLeft.X + hand.ActualWidth / 2;
+            var handY = handTopLeft.Y + hand.ActualHeight / 2;
+
+            foreach (Button target in buttonslist)
+            {
+                Point targetTopLeft = new Point(Canvas.GetLeft(target), Canvas.GetTop(target));
+                if (handX > targetTopLeft.X &&
+                    handX < targetTopLeft.X + target.Width &&
+                    handY > targetTopLeft.Y &&
+                    handY < targetTopLeft.Y + target.Height)
+                {
+                    selected = target;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static Joint GetPrimaryHand(Skeleton skeleton)
+        {
+            Joint primaryHand = new Joint();
+            if (skeleton != null)
+            {
+                primaryHand = skeleton.Joints[JointType.HandLeft];
+                Joint rightHand = skeleton.Joints[JointType.HandRight];
+                if (rightHand.TrackingState != JointTrackingState.NotTracked)
+                {
+                    if (primaryHand.TrackingState == JointTrackingState.NotTracked)
+                    {
+                        primaryHand = rightHand;
+                    }
+                    else
+                    {
+                        if (primaryHand.Position.Z > rightHand.Position.Z)
+                        {
+                            primaryHand = rightHand;
+                        }
+                    }
+                }
+            }
+            return primaryHand;
+        }
+
+        //get the skeleton closest to the Kinect sensor
+        private static Skeleton GetPrimarySkeleton(Skeleton[] skeletons)
+        {
+            Skeleton skeleton = null;
+            if (skeletons != null)
+            {
+                for (int i = 0; i < skeletons.Length; i++)
+                {
+                    if (skeletons[i].TrackingState == SkeletonTrackingState.Tracked)
+                    {
+                        if (skeleton == null)
+                        {
+                            skeleton = skeletons[i];
+                        }
+                        else
+                        {
+                            if (skeleton.Position.Z > skeletons[i].Position.Z)
+                            {
+                                skeleton = skeletons[i];
+                            }
+                        }
+                    }
+                }
+            }
+            return skeleton;
         }
 
         //raise event for Kinect sensor status changed
@@ -197,6 +335,7 @@ namespace UPDRS
             ActiveUser = user;
 
             InitializeComponent();
+            InitializeButtons();
 
             this.Loaded += (s, e) => { DiscoverKinectSensor(); };
             this.Unloaded += (s, e) => { this.Kinect = null; };

@@ -175,9 +175,17 @@ namespace UPDRS
             {
                 kinectButton.Visibility = System.Windows.Visibility.Visible;
 
-                DepthImagePoint point =
-                    this.Kinect.MapSkeletonPointToDepth(hand.Position, DepthImageFormat.Resolution640x480Fps30);
-                //this.Kinect.CoordinateMapper.MapSkeletonPointToDepthPoint(hand.Position, DepthImageFormat.Resolution320x240Fps30);
+                DepthImagePoint point;
+                try
+                {
+                    // TODO: Correct resolution
+                    point = this.Kinect.MapSkeletonPointToDepth(hand.Position, DepthImageFormat.Resolution640x480Fps30);
+                }
+                catch (NullReferenceException)
+                {
+                    // Kinect sensor was unintialized while we were working on the frame
+                    return;
+                }
 
                 handX = (int)((point.X * LayoutRoot.ActualWidth / this.Kinect.DepthStream.FrameWidth) -
                     (kinectButton.ActualWidth / 2.0));
@@ -210,11 +218,12 @@ namespace UPDRS
 
             foreach (Button target in buttonslist)
             {
-                Point targetTopLeft = new Point(Canvas.GetLeft(target), Canvas.GetTop(target));
+                //Point targetTopLeft = new Point(Canvas.GetLeft(target), Canvas.GetTop(target));
+                Point targetTopLeft = target.TransformToAncestor(HoverCanvas).Transform(new Point(0, 0));
                 if (handX > targetTopLeft.X &&
-                    handX < targetTopLeft.X + target.Width &&
+                    handX < targetTopLeft.X + target.ActualWidth &&
                     handY > targetTopLeft.Y &&
-                    handY < targetTopLeft.Y + target.Height)
+                    handY < targetTopLeft.Y + target.ActualHeight)
                 {
                     selected = target;
                     return true;

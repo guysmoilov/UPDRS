@@ -21,7 +21,7 @@
 
     <Grid Name="LayoutRoot">
         <Image Name="VideoStream" Source="{Binding Path=ColorImageBitmap}"/>
-        <Canvas Panel.ZIndex="0">
+        <Canvas Name="HoverCanvas" Panel.ZIndex="0">
             <Controls:HoverButton Name="kinectButton" Margin="0" Padding="0" ImageSize="50"                                           
                                 ImageSource="/Images/RightHand.png"  
                                 ActiveImageSource="/Images/RightHand.png" 

@@ -20,7 +20,7 @@ namespace UPDRS
     /// <summary>
     /// Interaction logic for MainMenu.xaml
     /// </summary>
-    public partial class MainMenu : Page, INotifyPropertyChanged
+    public partial class MainMenuPage : Page, INotifyPropertyChanged
     {
         #region INotifyPropertyChanged
 
@@ -36,7 +36,7 @@ namespace UPDRS
 
         #endregion
 
-        public MainMenu()
+        public MainMenuPage()
         {
             InitializeComponent();
         }

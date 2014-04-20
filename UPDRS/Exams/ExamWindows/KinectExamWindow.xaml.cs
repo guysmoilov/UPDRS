@@ -16,7 +16,6 @@ using Microsoft.Kinect;
 using Coding4Fun.Kinect.Wpf;
 using System.IO;
 using System.Diagnostics;
-//using UPDRS.Kinect;
 using UPDRS.Model;
 using System.ComponentModel;
 using UPDRS.Kinect;
@@ -53,7 +52,6 @@ namespace UPDRS.Exams
             }
         }
         
-        // TODO: get this as param from main window
         public KinectExam Exam { get; set; }
 
         #region VideoStream
@@ -242,12 +240,6 @@ namespace UPDRS.Exams
         private bool bFlag = false;
 
         /// <summary>
-        /// This array will store the Skeletons
-        /// received with each SkeletonFrame
-        /// </summary>
-        //private Skeleton[] skeletonData = new Skeleton[6];
-
-        /// <summary>
         /// The skeletons drawn on the scene.
         /// </summary>
         private Dictionary<int, SkeletonDrawing> drawnSkeletons;
@@ -310,8 +302,6 @@ namespace UPDRS.Exams
             _timer.Start();
 
             drawnSkeletons = new Dictionary<int, SkeletonDrawing>();
-
-            //KinectSensorChooser.KinectSensorChanged += new DependencyPropertyChangedEventHandler(KinectSensorChooser_KinectSensorChanged);
         }
 
         #region INotifyPropertyChanged

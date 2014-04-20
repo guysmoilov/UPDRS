@@ -1,0 +1,34 @@
+﻿using System;
+using System.ComponentModel;
+using System.Windows.Controls;
+
+namespace UPDRS
+{
+    /// <summary>
+    /// Interaction logic for MyUserControl.xaml
+    /// </summary>
+    public class MyUserControl : UserControl, INotifyPropertyChanged
+    {
+        #region INotifyPropertyChanged
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        public void NotifyPropertyChanged(string propertyName = "")
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+        #endregion
+
+        protected void CallAction(Action action)
+        {
+            if (action != null)
+            {
+                action();
+            }
+        }
+    }
+}

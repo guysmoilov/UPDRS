@@ -335,17 +335,55 @@ namespace UPDRS
 
         #endregion
 
+        #region Pages
+
+        public UIElement ActivePage { get; set; }
+
+        #endregion
+
         public UPDRS.DAL.UpdrsContext Context { get; set; }
         public UPDRS.Model.User ActiveUser { get; set; }
 
-        public MainWindow()
+        protected UIElement PrepareMainMenu()
         {
-            InitializeComponent();
+            var mainMenu = new MainMenuUserControl();
+
+            // Main menu event handlers
+            mainMenu.NewExamClicked += delegate()
+            {
+                //TODO: Switch to new exam user control
+            };
+
+            mainMenu.ViewResultsClicked += delegate()
+            {
+                //TODO: Switch to view results user control
+            };
+
+            mainMenu.ViewResultsClicked += delegate()
+            {
+                //TODO: Switch to view results user control
+            };
+
+            mainMenu.LogoutClicked += delegate()
+            {
+                new LoginWindow().Show();
+                this.Close();
+            };
+
+            mainMenu.ExitClicked += delegate()
+            {
+                this.Close();
+            };
+
+            return mainMenu;
         }
 
         public MainWindow(UPDRS.Model.User user)
         {
             ActiveUser = user;
+
+            // Start in main menu
+            ActivePage = PrepareMainMenu();
 
             InitializeComponent();
             InitializeButtons();

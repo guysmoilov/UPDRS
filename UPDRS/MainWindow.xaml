@@ -36,7 +36,9 @@
                                 ActiveImageSource="/Images/RightHand.png" 
                                 TimeInterval="2000" Click="kinectButton_Click"
                                 Panel.ZIndex="1000" Canvas.Left="0" Canvas.Top="0"/>
-            <Frame Source="MainMenuPage.xaml" NavigationUIVisibility="Hidden"/>
+            
+            <ContentControl Name="ActivePageControl" Content="{Binding Path=ActivePage}"/>
+            
         </Canvas>
     </Grid>
 </Window>

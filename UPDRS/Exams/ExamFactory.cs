@@ -47,7 +47,7 @@ namespace UPDRS.Exams
                     throw new NotImplementedException("No questionnaire window defined yet");
                     break;
                 case Sensor.Kinect:
-                    return new KinectExamWindow();
+                    return new KinectExamWindow(exam as KinectExam);
                     break;
                 case Sensor.LeapMotion:
                     return new LeapExamWindow();

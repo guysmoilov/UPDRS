@@ -174,10 +174,10 @@ namespace UPDRS
 	            }
 			}
 
-            CallAction<IEnumerable<ExamBase>>(StartClick, selected);
+            CallAction<IList<ExamBase>>(StartClick, selected);
         }
 
-        public event Action<IEnumerable<ExamBase>> StartClick;
+        public event Action<IList<ExamBase>> StartClick;
 
         protected void ExamHedaerStackPanel_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {

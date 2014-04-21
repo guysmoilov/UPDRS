@@ -235,6 +235,32 @@ namespace UPDRS
             return mainMenu;
         }
 
+        protected int ActiveExamIndex { get; set; }
+        protected IList<ExamBase> RunningExams { get; set; }
+
+        protected void AdvanceExam()
+        {
+            // Advance to next exam
+            ActiveExamIndex++;
+
+            // Check if any more exams remain
+            if (ActiveExamIndex >= RunningExams.Count)
+            {
+                //TODO: Save exam set and exams
+                ActivePage = PrepareMainMenu();
+            }
+            else
+            {
+                // Show exam, when it finishes come back here
+                var exam = RunningExams[ActiveExamIndex];
+                var examControl = new ExamFactory().GetExamControl(exam);
+
+                examControl.ExamFinished += AdvanceExam;
+
+                ActivePage = examControl;
+            }
+        }
+
         protected UIElement PrepareNewExamSetUserControl()
         {
             var newExamSet = new NewExamSetUserControl();
@@ -244,19 +270,20 @@ namespace UPDRS
                 ActivePage = PrepareMainMenu();
             };
 
-            newExamSet.StartClick += delegate(IEnumerable<ExamBase> examList)
+            newExamSet.StartClick += delegate(IList<ExamBase> examList)
             {
-                this.Hide();
+                ActiveExamIndex = 0;
+                RunningExams = examList;
 
-                foreach (var exam in examList)
+                if (RunningExams != null && RunningExams.Count > 0)
                 {
-                    // TODO: Make this work with user controls
-                    var examWin = new ExamFactory().GetExamWindow(exam);
-                    examWin.ShowDialog();
-                }
+                    var exam = RunningExams[0];
+                    var examControl = new ExamFactory().GetExamControl(exam);
 
-                ActivePage = PrepareMainMenu();
-                this.Show();
+                    examControl.ExamFinished += AdvanceExam;
+
+                    ActivePage = examControl;
+                }
             };
 
             HoverButtons = newExamSet.HoverButtons;

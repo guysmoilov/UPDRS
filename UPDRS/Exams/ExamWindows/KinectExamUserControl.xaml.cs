@@ -119,6 +119,8 @@ namespace UPDRS.Exams
             this.FrameSkeletons = service.FrameSkeletons;
 
             InitializeComponent();
+
+            this.Loaded += (s, e) => StartExam();
         }
 
         #region Exam

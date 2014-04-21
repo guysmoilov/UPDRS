@@ -39,6 +39,7 @@ namespace UPDRS
 
         public IEnumerable<Button> HoverButtons { get; set; }
         public Button selected { get; set; }
+        public bool ShowHoverButton { get; set; }
 
         protected void kinectButton_Click(object sender, RoutedEventArgs e)
         {
@@ -47,17 +48,23 @@ namespace UPDRS
 
         protected void Kinect_SkeletonFrameReady(SkeletonFrameReadyEventArgs e)
         {
-            var primary = KinectService.GetPrimarySkeleton(FrameSkeletons);
-
-            if (primary == null)
+            if (!ShowHoverButton)
             {
                 kinectButton.Visibility = Visibility.Collapsed;
             }
             else
             {
-                Joint primaryHand = GetPrimaryHand(primary);
-                TrackHand(primaryHand);
+                var primary = KinectService.GetPrimarySkeleton(FrameSkeletons);
 
+                if (primary == null)
+                {
+                    kinectButton.Visibility = Visibility.Collapsed;
+                }
+                else
+                {
+                    Joint primaryHand = GetPrimaryHand(primary);
+                    TrackHand(primaryHand);
+                } 
             }
         }
 
@@ -248,6 +255,7 @@ namespace UPDRS
             {
                 //TODO: Save exam set and exams
                 ActivePage = PrepareMainMenu();
+                ShowHoverButton = true;
             }
             else
             {
@@ -275,6 +283,9 @@ namespace UPDRS
                 ActiveExamIndex = 0;
                 RunningExams = examList;
 
+                // Hide annoying flying hand during exam
+                ShowHoverButton = false;
+
                 if (RunningExams != null && RunningExams.Count > 0)
                 {
                     var exam = RunningExams[0];
@@ -301,6 +312,7 @@ namespace UPDRS
             ActiveUser = user;
 
             // Start in main menu
+            ShowHoverButton = true;
             ActivePage = PrepareMainMenu();
 
             // Kinect init

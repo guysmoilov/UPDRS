@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Controls;
 
@@ -38,5 +39,7 @@ namespace UPDRS
                 action(param);
             }
         }
+
+        public IEnumerable<Button> HoverButtons;
     }
 }

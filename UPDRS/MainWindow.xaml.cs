@@ -122,20 +122,8 @@ namespace UPDRS
         public float handX { get; set; }
         public float handY { get; set; }
 
-        public List<Button> buttons { get; set; }
+        public IEnumerable<Button> HoverButtons { get; set; }
         public Button selected { get; set; }
-
-        protected void InitializeButtons()
-        {
-            //this.buttons = new List<Button>()
-            //{
-            //    NewExamButton,
-            //    ViewResultsButton,
-            //    HelpButton,
-            //    LogoutButton,
-            //    ExitButton
-            //};
-        }
 
         protected void kinectButton_Click(object sender, RoutedEventArgs e)
         {
@@ -195,7 +183,7 @@ namespace UPDRS
                 Canvas.SetLeft(kinectButton, handX);
                 Canvas.SetTop(kinectButton, handY);
 
-                if (isHandOver(kinectButton, buttons)) kinectButton.Hovering();
+                if (isHandOver(kinectButton, HoverButtons)) kinectButton.Hovering();
                 else kinectButton.Release();
                 if (hand.JointType == JointType.HandRight)
                 {
@@ -211,7 +199,7 @@ namespace UPDRS
         }
 
         //detect if hand is overlapping over any button
-        private bool isHandOver(FrameworkElement hand, List<Button> buttonslist)
+        private bool isHandOver(FrameworkElement hand, IEnumerable<Button> buttonslist)
         {
             var handTopLeft = new Point(Canvas.GetLeft(hand), Canvas.GetTop(hand));
             var handX = handTopLeft.X + hand.ActualWidth / 2;
@@ -219,19 +207,27 @@ namespace UPDRS
 
             if (buttonslist != null)
             {
-                foreach (Button target in buttonslist)
+                try
                 {
-                    //Point targetTopLeft = new Point(Canvas.GetLeft(target), Canvas.GetTop(target));
-                    Point targetTopLeft = target.TransformToAncestor(HoverCanvas).Transform(new Point(0, 0));
-                    if (handX > targetTopLeft.X &&
-                        handX < targetTopLeft.X + target.ActualWidth &&
-                        handY > targetTopLeft.Y &&
-                        handY < targetTopLeft.Y + target.ActualHeight)
+                    foreach (Button target in buttonslist)
                     {
-                        selected = target;
-                        return true;
+                        //Point targetTopLeft = new Point(Canvas.GetLeft(target), Canvas.GetTop(target));
+                        Point targetTopLeft = target.TransformToAncestor(HoverCanvas).Transform(new Point(0, 0));
+                        if (handX > targetTopLeft.X &&
+                            handX < targetTopLeft.X + target.ActualWidth &&
+                            handY > targetTopLeft.Y &&
+                            handY < targetTopLeft.Y + target.ActualHeight)
+                        {
+                            selected = target;
+                            return true;
+                        }
                     }
-                } 
+                }
+                catch (InvalidOperationException)
+                {
+                    // This seems to be caused by race condition when switching pages
+                    return false;
+                }
             }
 
             return false;
@@ -352,11 +348,6 @@ namespace UPDRS
             }
         }
 
-        #endregion
-
-        public UPDRS.DAL.UpdrsContext Context { get; set; }
-        public UPDRS.Model.User ActiveUser { get; set; }
-
         protected UIElement PrepareMainMenu()
         {
             var mainMenu = new MainMenuUserControl();
@@ -389,6 +380,8 @@ namespace UPDRS
                 this.Close();
             };
 
+            HoverButtons = mainMenu.HoverButtons;
+
             return mainMenu;
         }
 
@@ -416,8 +409,15 @@ namespace UPDRS
                 this.Show();
             };
 
+            HoverButtons = newExamSet.HoverButtons;
+
             return newExamSet;
         }
+
+        #endregion
+
+        public UPDRS.DAL.UpdrsContext Context { get; set; }
+        public UPDRS.Model.User ActiveUser { get; set; }
 
         public MainWindow(UPDRS.Model.User user)
         {
@@ -427,33 +427,9 @@ namespace UPDRS
             ActivePage = PrepareMainMenu();
 
             InitializeComponent();
-            InitializeButtons();
 
             this.Loaded += (s, e) => { DiscoverKinectSensor(); };
             this.Unloaded += (s, e) => { this.Kinect = null; };
-        }
-
-        private void ExitButton_Click(object sender, RoutedEventArgs e)
-        {
-            this.Close();
-        }
-
-        private void LogoutButton_Click(object sender, RoutedEventArgs e)
-        {
-            new LoginWindow().Show();
-            this.Close();
-        }
-
-        private void NewExamButton_Click(object sender, RoutedEventArgs e)
-        {
-            new NewExamSetWindow(ActiveUser).Show();
-            this.Close();
-        }
-
-        private void ViewResultsButton_Click(object sender, RoutedEventArgs e)
-        {
-            //TODO: go to results view window
-            throw new NotImplementedException();
         }
     }
 }

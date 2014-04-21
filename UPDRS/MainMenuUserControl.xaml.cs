@@ -24,6 +24,15 @@ namespace UPDRS
         public MainMenuUserControl()
         {
             InitializeComponent();
+
+            HoverButtons = new List<Button>()
+            {
+                NewExamButton,
+                ViewResultsButton,
+                HelpButton,
+                LogoutButton,
+                ExitButton
+            };
         }
 
         protected void ExitButton_Click(object sender, RoutedEventArgs e)

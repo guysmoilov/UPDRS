@@ -145,6 +145,12 @@ namespace UPDRS
             SetDisplayExamInfo(ExamList[DisplayExamIndex]);
 
             InitializeComponent();
+
+            HoverButtons = new List<Button>()
+            {
+                HomeButton,
+                StartButton
+            };
         }
 
         #region Click event handlers

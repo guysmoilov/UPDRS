@@ -30,5 +30,13 @@ namespace UPDRS
                 action();
             }
         }
+
+        protected void CallAction<T>(Action<T> action, T param)
+        {
+            if (action != null)
+            {
+                action(param);
+            }
+        }
     }
 }

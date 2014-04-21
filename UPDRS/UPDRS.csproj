@@ -113,6 +113,7 @@
     <Compile Include="Exams\KinectExam.cs" />
     <Compile Include="Exams\LeapPinchFingersExam.cs" />
     <Compile Include="Exams\Sensors.cs" />
+    <Compile Include="Kinect\KinectService.cs" />
     <Compile Include="Kinect\SkeletonDrawing.cs" />
     <Compile Include="MainMenuUserControl.xaml.cs">
       <DependentUpon>MainMenuUserControl.xaml</DependentUpon>

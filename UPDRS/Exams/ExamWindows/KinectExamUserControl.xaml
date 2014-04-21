@@ -7,7 +7,7 @@
              mc:Ignorable="d" 
              d:DesignHeight="1080" d:DesignWidth="1920">
     <Grid>
-        <TextBox x:Name="tbTime"/>
+        <TextBox x:Name="tbTime" HorizontalAlignment="Left" VerticalAlignment="Top"/>
         <Canvas x:Name="SkeletonCanvas" Background="Transparent"/>
     </Grid>
 </updrs_exams:ExamUserControl>

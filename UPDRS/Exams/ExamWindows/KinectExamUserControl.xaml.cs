@@ -17,12 +17,12 @@ using System.Windows.Shapes;
 using System.Windows.Threading;
 using UPDRS.Kinect;
 
-namespace UPDRS.Exams.ExamWindows
+namespace UPDRS.Exams
 {
     /// <summary>
     /// Interaction logic for KinectExamUserControl.xaml
     /// </summary>
-    public partial class KinectExamUserControl : MyUserControl
+    public partial class KinectExamUserControl : ExamUserControl
     {
         #region Kinect
 
@@ -108,11 +108,7 @@ namespace UPDRS.Exams.ExamWindows
 
         #endregion
 
-        #region Events
-
-        public event Action ExamFinished;
-
-        #endregion
+        public override event Action ExamFinished;
 
         public KinectExam Exam { get; set; }
 

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UPDRS.Kinect;
+using UPDRS.Exams;
 
 namespace UPDRS.Exams
 {
@@ -51,6 +53,25 @@ namespace UPDRS.Exams
                     break;
                 case Sensor.LeapMotion:
                     return new LeapExamWindow();
+                    break;
+                default:
+                    throw new ArgumentException("Unkown sensor type: " + exam.Sensor);
+                    break;
+            }
+        }
+
+        public virtual ExamUserControl GetExamControl(ExamBase exam)
+        {
+            switch (exam.Sensor)
+            {
+                case Sensor.None:
+                    throw new NotImplementedException("No questionnaire user control defined yet");
+                    break;
+                case Sensor.Kinect:
+                    return new KinectExamUserControl(exam as KinectExam, KinectService.Instance);
+                    break;
+                case Sensor.LeapMotion:
+                    throw new NotImplementedException("No leap user control defined yet");
                     break;
                 default:
                     throw new ArgumentException("Unkown sensor type: " + exam.Sensor);

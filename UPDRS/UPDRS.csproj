@@ -102,6 +102,7 @@
     </ApplicationDefinition>
     <Compile Include="Exams\ExamBase.cs" />
     <Compile Include="Exams\ExamFactory.cs" />
+    <Compile Include="Exams\ExamWindows\ExamUserControl.cs" />
     <Compile Include="Exams\ExamWindows\KinectExamUserControl.xaml.cs">
       <DependentUpon>KinectExamUserControl.xaml</DependentUpon>
     </Compile>

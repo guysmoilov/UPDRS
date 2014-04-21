@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using Microsoft.Kinect;
 using System.ComponentModel;
+using UPDRS.Exams;
 
 namespace UPDRS
 {
@@ -398,6 +399,21 @@ namespace UPDRS
             newExamSet.HomeClick += delegate()
             {
                 ActivePage = PrepareMainMenu();
+            };
+
+            newExamSet.StartClick += delegate(IEnumerable<ExamBase> examList)
+            {
+                this.Hide();
+
+                foreach (var exam in examList)
+                {
+                    // TODO: Make this work with user controls
+                    var examWin = new ExamFactory().GetExamWindow(exam);
+                    examWin.ShowDialog();
+                }
+
+                ActivePage = PrepareMainMenu();
+                this.Show();
             };
 
             return newExamSet;

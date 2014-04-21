@@ -120,6 +120,18 @@ namespace UPDRS
             }
         }
 
+        public void SetCheckmarkVisibility(bool isVisible)
+        {
+            if (isVisible)
+            {
+                DisplayExamSelected = System.Windows.Visibility.Visible;
+            }
+            else
+            {
+                DisplayExamSelected = System.Windows.Visibility.Hidden;
+            }
+        }
+
         #endregion
 
         public NewExamSetUserControl()
@@ -146,24 +158,48 @@ namespace UPDRS
 
         protected void StartButton_Click(object sender, RoutedEventArgs e)
         {
-            CallAction(StartClick);
+            var selected = new List<ExamBase>();
+
+            for (int i = 0; i < SelectedExams.Count; i++)
+			{
+                if (SelectedExams[i])
+	            {
+                    selected.Add(ExamList[i]);
+	            }
+			}
+
+            CallAction<IEnumerable<ExamBase>>(StartClick, selected);
         }
 
-        public event Action StartClick;
+        public event Action<IEnumerable<ExamBase>> StartClick;
 
         protected void ExamHedaerStackPanel_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            throw new NotImplementedException();
+            SelectedExams[DisplayExamIndex] = !SelectedExams[DisplayExamIndex];
+            SetCheckmarkVisibility(SelectedExams[DisplayExamIndex]);
         }
 
         protected void DownArrowButton_Click(object sender, RoutedEventArgs e)
         {
-            throw new NotImplementedException();
+            DisplayExamIndex = (DisplayExamIndex + 1) % ExamList.Count;
+
+            // Update display
+            SetCheckmarkVisibility(SelectedExams[DisplayExamIndex]);
+            SetDisplayExamInfo(ExamList[DisplayExamIndex]);
         }
 
         protected void UpArrowButton_Click(object sender, RoutedEventArgs e)
         {
-            throw new NotImplementedException();
+            if (DisplayExamIndex == 0)
+            {
+                DisplayExamIndex = ExamList.Count;
+            }
+
+            DisplayExamIndex--;
+
+            // Update display
+            SetCheckmarkVisibility(SelectedExams[DisplayExamIndex]);
+            SetDisplayExamInfo(ExamList[DisplayExamIndex]);
         } 
 
         #endregion

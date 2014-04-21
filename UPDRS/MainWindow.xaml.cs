@@ -14,6 +14,7 @@ using System.Windows.Shapes;
 using Microsoft.Kinect;
 using System.ComponentModel;
 using UPDRS.Exams;
+using UPDRS.Kinect;
 
 namespace UPDRS
 {
@@ -24,96 +25,10 @@ namespace UPDRS
     {
         #region Kinect
 
-        protected KinectSensor _kinect;
-        public KinectSensor Kinect 
-        { 
-            get
-            {
-                return _kinect;
-            }
-            set
-            {
-                if (this._kinect != value)
-                {
-                    if (this._kinect != null)
-                    {
-                        UninitializeKinectSensor(this._kinect);
-                        this._kinect = null;
-                    }
-                    if (value != null && value.Status == KinectStatus.Connected)
-                    {
-                        this._kinect = value;
-                        InitializeKinectSensor(this._kinect);
-                    }
-                }
-            }
-        }
-        public WriteableBitmap ColorImageBitmap { get; set; }
-        public Int32Rect ColorImageBitmapRect { get; set; }
-        public int ColorImageStride { get; set; }
-        public Skeleton[] FrameSkeletons { get; set; }
-        
-        // Consts
-        // TODO: Maybe put in configuration file? this probably affects sensitivity
-        protected const int COLOR_IMAGE_DPI = 96;
-        protected const float SKELETON_STREAM_CORRECTION = 0.5f;
-        protected const float SKELETON_STREAM_JITTER_RADIUS = 0.05f;
-        protected const float SKELETON_STREAM_MAX_DEVIATION_RADIUS = 0.04f;
-        protected const float SKELETON_STREAM_SMOOTHING = 0.5f;
-
-        protected void UninitializeKinectSensor(KinectSensor kinectSensor)
-        {
-            if (kinectSensor != null)
-            {
-                kinectSensor.Stop();
-                kinectSensor.ColorFrameReady -= Kinect_ColorFrameReady;
-                kinectSensor.SkeletonFrameReady -= Kinect_SkeletonFrameReady;
-            }
-        }
-
-        protected void InitializeKinectSensor(KinectSensor kinectSensor)
-        {
-            if (kinectSensor != null)
-            {
-                ColorImageStream colorStream = kinectSensor.ColorStream;
-                colorStream.Enable();
-                this.ColorImageBitmap = new WriteableBitmap(colorStream.FrameWidth, colorStream.FrameHeight,
-                    COLOR_IMAGE_DPI, COLOR_IMAGE_DPI, PixelFormats.Bgr32, null);
-                this.ColorImageBitmapRect = new Int32Rect(0, 0, colorStream.FrameWidth, colorStream.FrameHeight);
-                this.ColorImageStride = colorStream.FrameWidth * colorStream.FrameBytesPerPixel;
-
-                // Update binding to video stream
-                NotifyPropertyChanged();
-
-                kinectSensor.SkeletonStream.Enable(new TransformSmoothParameters()
-                {
-                    Correction = SKELETON_STREAM_CORRECTION,
-                    JitterRadius = SKELETON_STREAM_JITTER_RADIUS,
-                    MaxDeviationRadius = SKELETON_STREAM_MAX_DEVIATION_RADIUS,
-                    Smoothing = SKELETON_STREAM_SMOOTHING
-                });
-
-                kinectSensor.SkeletonFrameReady += Kinect_SkeletonFrameReady;
-                kinectSensor.ColorFrameReady += Kinect_ColorFrameReady;
-                kinectSensor.Start();
-                this.FrameSkeletons = new Skeleton[this.Kinect.SkeletonStream.FrameSkeletonArrayLength];
-
-            }
-        }
-
-        protected void Kinect_ColorFrameReady(object sender, ColorImageFrameReadyEventArgs e)
-        {
-            using (ColorImageFrame frame = e.OpenColorImageFrame())
-            {
-                if (frame != null)
-                {
-                    byte[] pixelData = new byte[frame.PixelDataLength];
-                    frame.CopyPixelDataTo(pixelData);
-                    this.ColorImageBitmap.WritePixels(this.ColorImageBitmapRect, pixelData,
-                        this.ColorImageStride, 0);
-                }
-            }
-        }
+        public KinectService KinectService { get; protected set; }
+        public KinectSensor Kinect { get; protected set; }
+        public WriteableBitmap ColorImageBitmap { get; protected set; }
+        public Skeleton[] FrameSkeletons { get; protected set; }
 
         #endregion
 
@@ -130,26 +45,19 @@ namespace UPDRS
             selected.RaiseEvent(new RoutedEventArgs(Button.ClickEvent, selected));
         }
 
-        protected void Kinect_SkeletonFrameReady(object sender, SkeletonFrameReadyEventArgs e)
+        protected void Kinect_SkeletonFrameReady(SkeletonFrameReadyEventArgs e)
         {
-            using (SkeletonFrame frame = e.OpenSkeletonFrame())
+            var primary = KinectService.GetPrimarySkeleton(FrameSkeletons);
+
+            if (primary == null)
             {
-                if (frame != null)
-                {
-                    frame.CopySkeletonDataTo(this.FrameSkeletons);
-                    Skeleton skeleton = GetPrimarySkeleton(this.FrameSkeletons);
+                kinectButton.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                Joint primaryHand = GetPrimaryHand(primary);
+                TrackHand(primaryHand);
 
-                    if (skeleton == null)
-                    {
-                        kinectButton.Visibility = Visibility.Collapsed;
-                    }
-                    else
-                    {
-                        Joint primaryHand = GetPrimaryHand(skeleton);
-                        TrackHand(primaryHand);
-
-                    }
-                }
             }
         }
 
@@ -256,64 +164,6 @@ namespace UPDRS
                 }
             }
             return primaryHand;
-        }
-
-        //get the skeleton closest to the Kinect sensor
-        private static Skeleton GetPrimarySkeleton(Skeleton[] skeletons)
-        {
-            Skeleton skeleton = null;
-            if (skeletons != null)
-            {
-                for (int i = 0; i < skeletons.Length; i++)
-                {
-                    if (skeletons[i].TrackingState == SkeletonTrackingState.Tracked)
-                    {
-                        if (skeleton == null)
-                        {
-                            skeleton = skeletons[i];
-                        }
-                        else
-                        {
-                            if (skeleton.Position.Z > skeletons[i].Position.Z)
-                            {
-                                skeleton = skeletons[i];
-                            }
-                        }
-                    }
-                }
-            }
-            return skeleton;
-        }
-
-        //raise event for Kinect sensor status changed
-        protected void DiscoverKinectSensor()
-        {
-            KinectSensor.KinectSensors.StatusChanged += KinectSensors_StatusChanged;
-            this.Kinect = KinectSensor.KinectSensors.FirstOrDefault(x => x.Status == KinectStatus.Connected);
-        }
-
-        protected void KinectSensors_StatusChanged(object sender, StatusChangedEventArgs e)
-        {
-            switch (e.Status)
-            {
-                case KinectStatus.Connected:
-                    if (this.Kinect == null)
-                    {
-                        this.Kinect = e.Sensor;
-                    }
-                    break;
-                case KinectStatus.Disconnected:
-                    if (this.Kinect == e.Sensor)
-                    {
-                        this.Kinect = null;
-                        this.Kinect = KinectSensor.KinectSensors.FirstOrDefault(x => x.Status == KinectStatus.Connected);
-                        if (this.Kinect == null)
-                        {
-                            MessageBox.Show("Sensor Disconnected. Please reconnect to continue.");
-                        }
-                    }
-                    break;
-            }
         }
 
         #endregion
@@ -426,10 +276,16 @@ namespace UPDRS
             // Start in main menu
             ActivePage = PrepareMainMenu();
 
-            InitializeComponent();
+            // Kinect init
+            this.KinectService = KinectService.Instance;
+            this.Kinect = KinectService.Kinect;
 
-            this.Loaded += (s, e) => { DiscoverKinectSensor(); };
-            this.Unloaded += (s, e) => { this.Kinect = null; };
+            this.ColorImageBitmap = KinectService.ColorImageBitmap;
+            this.FrameSkeletons = KinectService.FrameSkeletons;
+
+            KinectService.SkeletonFrameReady += this.Kinect_SkeletonFrameReady;
+
+            InitializeComponent();
         }
     }
 }

@@ -36,74 +36,63 @@ namespace UPDRS.Exams
         private Dictionary<int, SkeletonDrawing> drawnSkeletons;
         private bool bFlag = false;
 
-        protected void Kinect_SkeletonFrameReady(object sender, SkeletonFrameReadyEventArgs e)
+        protected void Kinect_SkeletonFrameReady(SkeletonFrameReadyEventArgs e)
         {
             // use flag not to track movements, on timer flag will change to true.
             if (bFlag == false) return;
+            
+            // Retrieves Skeleton objects with Tracked state
+            var trackedSkeletons = FrameSkeletons.Where(s => s.TrackingState == SkeletonTrackingState.Tracked);
 
-            // Opens the received SkeletonFrame
-            using (SkeletonFrame skeletonFrame = e.OpenSkeletonFrame())
+            // By default, assume all the drawn skeletons are inactive
+            foreach (SkeletonDrawing skeleton in drawnSkeletons.Values)
+                skeleton.Status = ActivityState.Inactive;
+
+            foreach (Skeleton trackedSkeleton in trackedSkeletons)
             {
-                // Skeleton frame might be null if we are too late or if the Kinect has been stopped
-                if (skeletonFrame == null)
-                    return;
-
-                // Copies the data in a Skeleton array (6 items) 
-                skeletonFrame.CopySkeletonDataTo(FrameSkeletons);
-
-                // Retrieves Skeleton objects with Tracked state
-                var trackedSkeletons = FrameSkeletons.Where(s => s.TrackingState == SkeletonTrackingState.Tracked);
-
-                // By default, assume all the drawn skeletons are inactive
-                foreach (SkeletonDrawing skeleton in drawnSkeletons.Values)
-                    skeleton.Status = ActivityState.Inactive;
-
-                foreach (Skeleton trackedSkeleton in trackedSkeletons)
+                SkeletonDrawing skeletonDrawing;
+                // Checks if the tracked skeleton is already drawn.
+                if (!drawnSkeletons.ContainsKey(trackedSkeleton.TrackingId))
                 {
-                    SkeletonDrawing skeletonDrawing;
-                    // Checks if the tracked skeleton is already drawn.
-                    if (!drawnSkeletons.ContainsKey(trackedSkeleton.TrackingId))
-                    {
-                        // If not, create a new drawing on our canvas
-                        skeletonDrawing = new SkeletonDrawing(this.SkeletonCanvas);
-                        drawnSkeletons.Add(trackedSkeleton.TrackingId, skeletonDrawing);
-                    }
-                    else
-                    {
-                        skeletonDrawing = drawnSkeletons[trackedSkeleton.TrackingId];
-                    }
-
-                    // Update the drawing
-                    foreach (Joint joint in trackedSkeleton.Joints)
-                    {
-
-                        // Transforms a SkeletonPoint to a ColorImagePoint
-                        //var colorPoint = Kinect.MapSkeletonPointToColor(joint.Position, Kinect.ColorStream.Format);
-                        var colorPoint = Kinect.CoordinateMapper.MapSkeletonPointToColorPoint(joint.Position, Kinect.ColorStream.Format);
-                        // Scale the ColorImagePoint position to the current window size
-                        var point = new Point((int)colorPoint.X / 640.0 * this.ActualWidth, (int)colorPoint.Y / 480.0 * this.ActualHeight);
-                        // update the position of that joint
-                        skeletonDrawing.Update(joint.JointType, point, joint.Position.Z);
-
-                        JointData data = new JointData() { ElapsedTime = sw.Elapsed, JointType = joint.JointType, X = joint.Position.X, Y = joint.Position.Y, Z = joint.Position.Z };
-
-                        if (joint.JointType == JointType.ElbowLeft || joint.JointType == JointType.ElbowRight)
-                            Exam.ExamData.Add(data);
-                    }
-
-                    skeletonDrawing.Status = ActivityState.Active;
+                    // If not, create a new drawing on our canvas
+                    skeletonDrawing = new SkeletonDrawing(this.SkeletonCanvas);
+                    drawnSkeletons.Add(trackedSkeleton.TrackingId, skeletonDrawing);
+                }
+                else
+                {
+                    skeletonDrawing = drawnSkeletons[trackedSkeleton.TrackingId];
                 }
 
-
-                foreach (SkeletonDrawing skeleton in drawnSkeletons.Values)
+                // Update the drawing
+                foreach (Joint joint in trackedSkeleton.Joints)
                 {
-                    // Erase all the still inactive drawing. It means they are not tracked anymore.
-                    if (skeleton.Status == ActivityState.Inactive)
-                        skeleton.Erase();
+
+                    // Transforms a SkeletonPoint to a ColorImagePoint
+                    //var colorPoint = Kinect.MapSkeletonPointToColor(joint.Position, Kinect.ColorStream.Format);
+                    var colorPoint = Kinect.CoordinateMapper.MapSkeletonPointToColorPoint(joint.Position, Kinect.ColorStream.Format);
+                    // Scale the ColorImagePoint position to the current window size
+                    var point = new Point((int)colorPoint.X / 640.0 * this.ActualWidth, (int)colorPoint.Y / 480.0 * this.ActualHeight);
+                    // update the position of that joint
+                    skeletonDrawing.Update(joint.JointType, point, joint.Position.Z);
+
+                    JointData data = new JointData() { ElapsedTime = sw.Elapsed, JointType = joint.JointType, X = joint.Position.X, Y = joint.Position.Y, Z = joint.Position.Z };
+
+                    if (joint.JointType == JointType.ElbowLeft || joint.JointType == JointType.ElbowRight)
+                        Exam.ExamData.Add(data);
                 }
 
-                this.InvalidateVisual();
+                skeletonDrawing.Status = ActivityState.Active;
             }
+
+
+            foreach (SkeletonDrawing skeleton in drawnSkeletons.Values)
+            {
+                // Erase all the still inactive drawing. It means they are not tracked anymore.
+                if (skeleton.Status == ActivityState.Inactive)
+                    skeleton.Erase();
+            }
+
+            this.InvalidateVisual();
         }
 
         #endregion
@@ -115,8 +104,10 @@ namespace UPDRS.Exams
         public KinectExamUserControl(KinectExam exam, KinectService service)
         {
             this.KinectService = service;
+            this.Kinect = KinectService.Kinect;
             this.Exam = exam;
             this.FrameSkeletons = service.FrameSkeletons;
+            KinectService.SkeletonFrameReady += Kinect_SkeletonFrameReady;
 
             InitializeComponent();
 

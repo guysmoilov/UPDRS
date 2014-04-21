@@ -102,6 +102,9 @@
     </ApplicationDefinition>
     <Compile Include="Exams\ExamBase.cs" />
     <Compile Include="Exams\ExamFactory.cs" />
+    <Compile Include="Exams\ExamWindows\KinectExamUserControl.xaml.cs">
+      <DependentUpon>KinectExamUserControl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Exams\ExamWindows\KinectExamWindow.xaml.cs">
       <DependentUpon>KinectExamWindow.xaml</DependentUpon>
     </Compile>
@@ -127,6 +130,10 @@
     </Compile>
     <Compile Include="ViewModel\AllUsersViewModel.cs" />
     <Compile Include="ViewModel\UserViewModel.cs" />
+    <Page Include="Exams\ExamWindows\KinectExamUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Exams\ExamWindows\KinectExamWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

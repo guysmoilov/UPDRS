@@ -337,7 +337,19 @@ namespace UPDRS
 
         #region Pages
 
-        public UIElement ActivePage { get; set; }
+        protected UIElement _activePage;
+        public UIElement ActivePage 
+        { 
+            get
+            {
+                return _activePage;
+            }
+            set
+            {
+                _activePage = value;
+                NotifyPropertyChanged();
+            }
+        }
 
         #endregion
 
@@ -352,6 +364,7 @@ namespace UPDRS
             mainMenu.NewExamClicked += delegate()
             {
                 //TODO: Switch to new exam user control
+                ActivePage = PrepareNewExamSetUserControl();
             };
 
             mainMenu.ViewResultsClicked += delegate()
@@ -376,6 +389,18 @@ namespace UPDRS
             };
 
             return mainMenu;
+        }
+
+        protected UIElement PrepareNewExamSetUserControl()
+        {
+            var newExamSet = new NewExamSetUserControl();
+
+            newExamSet.HomeClick += delegate()
+            {
+                ActivePage = PrepareMainMenu();
+            };
+
+            return newExamSet;
         }
 
         public MainWindow(UPDRS.Model.User user)

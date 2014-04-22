@@ -71,7 +71,7 @@ namespace UPDRS.Exams
                     return new KinectExamUserControl(exam as KinectExam, KinectService.Instance);
                     break;
                 case Sensor.LeapMotion:
-                    throw new NotImplementedException("No leap user control defined yet");
+                    return new LeapExamUserControl(exam);
                     break;
                 default:
                     throw new ArgumentException("Unkown sensor type: " + exam.Sensor);

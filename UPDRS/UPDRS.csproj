@@ -106,14 +106,8 @@
     <Compile Include="Exams\ExamWindows\KinectExamUserControl.xaml.cs">
       <DependentUpon>KinectExamUserControl.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Exams\ExamWindows\KinectExamWindow.xaml.cs">
-      <DependentUpon>KinectExamWindow.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Exams\ExamWindows\LeapExamUserControl.xaml.cs">
       <DependentUpon>LeapExamUserControl.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Exams\ExamWindows\LeapExamWindow.xaml.cs">
-      <DependentUpon>LeapExamWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Exams\KinectSitStandExam.cs" />
     <Compile Include="Exams\LeapMotionExam.cs" />
@@ -138,15 +132,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Exams\ExamWindows\KinectExamWindow.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Exams\ExamWindows\LeapExamUserControl.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Exams\ExamWindows\LeapExamWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

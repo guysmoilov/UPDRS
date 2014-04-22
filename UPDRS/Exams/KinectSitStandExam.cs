@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Kinect;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,6 +14,8 @@ namespace UPDRS.Exams
             ExamType = Model.ExamType.KinectSitStand;
             Header = "Stand up from seat";
             Description = "From a seated position on a chair, stand up then sit back down X times.";
+
+            JointFilter = new HashSet<JointType>() { JointType.ElbowLeft, JointType.ElbowRight };
 
             DataFolder += "SitStandExam\\";
         }

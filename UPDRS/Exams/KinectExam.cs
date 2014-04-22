@@ -18,6 +18,8 @@ namespace UPDRS.Exams
         {
             Sensor = Sensor.Kinect;
             this.ExamData = new HashSet<JointData>();
+
+            DataFolder += Properties.Settings.Default.KinectExamDataFolder + "\\";
         }
 
         /// <summary>

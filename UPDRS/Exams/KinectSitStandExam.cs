@@ -13,6 +13,8 @@ namespace UPDRS.Exams
             ExamType = Model.ExamType.KinectSitStand;
             Header = "Stand up from seat";
             Description = "From a seated position on a chair, stand up then sit back down X times.";
+
+            DataFolder += "SitStandExam\\";
         }
     }
 }

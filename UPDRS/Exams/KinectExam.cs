@@ -48,11 +48,12 @@ namespace UPDRS.Exams
             this.ExamDataFileName = subPath + System.Guid.NewGuid().ToString("D") + ".csv";
 
             StreamWriter coordinatesStream = new StreamWriter(this.ExamDataFileName);
-            coordinatesStream.WriteLine("Time,Position.X,Position.Y,Position.Z");
+            // CSV header line
+            coordinatesStream.WriteLine("Time,JointType,Position.X,Position.Y,Position.Z");
 
             foreach (JointData joint in this.ExamData)
             {
-                coordinatesStream.WriteLine(joint.ElapsedTime + "," + joint.X + "," + joint.Y + "," + joint.Z);
+                coordinatesStream.WriteLine(joint.ToString());
             }
             coordinatesStream.Close();
 
@@ -68,5 +69,10 @@ namespace UPDRS.Exams
         public double X { get; set; }
         public double Y { get; set; }
         public double Z { get; set; }
+
+        public override string ToString()
+        {
+            return (this.ElapsedTime + "," + this.JointType + "," + this.X + "," + this.Y + "," + this.Z);
+        }
     }
 }

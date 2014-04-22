@@ -74,12 +74,11 @@ namespace UPDRS.Exams
                     var point = new Point((int)colorPoint.X / 640.0 * this.ActualWidth, (int)colorPoint.Y / 480.0 * this.ActualHeight);
                     // update the position of that joint
                     skeletonDrawing.Update(joint.JointType, point, joint.Position.Z);
-
-                    JointData data = new JointData() { ElapsedTime = sw.Elapsed, JointType = joint.JointType, X = joint.Position.X, Y = joint.Position.Y, Z = joint.Position.Z };
-
-                    if (joint.JointType == JointType.ElbowLeft || joint.JointType == JointType.ElbowRight)
-                        Exam.ExamData.Add(data);
                 }
+
+                // Save the exam data
+                var time = sw.Elapsed;
+                RecordExamData(trackedSkeleton, time);
 
                 skeletonDrawing.Status = ActivityState.Active;
             }
@@ -122,6 +121,11 @@ namespace UPDRS.Exams
         DispatcherTimer _timer;
         Stopwatch sw;
         TimeSpan _time;
+
+        protected void RecordExamData(Skeleton skeleton, TimeSpan time)
+        {
+            Exam.RecordData(skeleton, time);
+        }
 
         protected void StartExam()
         {

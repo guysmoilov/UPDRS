@@ -11,6 +11,7 @@ namespace UPDRS.Exams
     public abstract class KinectExam : ExamBase
     {
         public virtual ICollection<JointData> ExamData { get; set; }
+        public virtual ICollection<JointType> JointFilter { get; set; }
         public virtual string ExamDataFileName { get; set; }
 
         public KinectExam() : base()
@@ -19,9 +20,24 @@ namespace UPDRS.Exams
             this.ExamData = new HashSet<JointData>();
         }
 
-        public void SaveData()
+        /// <summary>
+        /// Saves every joint in the given skeleton to ExamData, if the joint is included in the Exam's JointFilter
+        /// </summary>
+        /// <param name="skeleton"></param>
+        /// <param name="elapsedTime"></param>
+        public virtual void RecordData(Skeleton skeleton, TimeSpan elapsedTime)
         {
+            foreach (Joint joint in skeleton.Joints)
+	        {
+		        if (JointFilter.Contains(joint.JointType))
+                {
+                    ExamData.Add(new JointData() { ElapsedTime = elapsedTime, JointType = joint.JointType, X = joint.Position.X, Y = joint.Position.Y, Z = joint.Position.Z });
+                } 
+	        }
+        }
 
+        public virtual void SaveData()
+        {
             string subPath = System.AppDomain.CurrentDomain.BaseDirectory + "\\EXAMSDATA\\";
             bool isExists = System.IO.Directory.Exists(subPath);
             if (!isExists)

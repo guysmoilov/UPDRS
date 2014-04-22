@@ -12,7 +12,7 @@ namespace UPDRS.Exams
     {
         public virtual ICollection<JointData> ExamData { get; set; }
         public virtual ICollection<JointType> JointFilter { get; set; }
-        public virtual string ExamDataFileName { get; set; }
+        public virtual string ExamDataFilePath { get; set; }
 
         public KinectExam() : base()
         {
@@ -40,14 +40,21 @@ namespace UPDRS.Exams
 
         public virtual void SaveData()
         {
-            string subPath = System.AppDomain.CurrentDomain.BaseDirectory + "\\EXAMSDATA\\";
+            string subPath = System.AppDomain.CurrentDomain.BaseDirectory + DataFolder;
+
+            // Create folder if it doesn't exist yet
             bool isExists = System.IO.Directory.Exists(subPath);
             if (!isExists)
                 System.IO.Directory.CreateDirectory(subPath);
 
-            this.ExamDataFileName = subPath + System.Guid.NewGuid().ToString("D") + ".csv";
+            // Create file with unique name
+            var filename = DateTime.Now.ToString("dd_MM_yyyy_hh_mm_") + System.Guid.NewGuid().ToString("D") + ".csv";
 
-            StreamWriter coordinatesStream = new StreamWriter(this.ExamDataFileName);
+            // Save relative path to exam data file
+            this.ExamDataFilePath = DataFolder + filename;
+
+            StreamWriter coordinatesStream = new StreamWriter(subPath + filename);
+
             // CSV header line
             coordinatesStream.WriteLine("Time,JointType,Position.X,Position.Y,Position.Z");
 
@@ -56,12 +63,9 @@ namespace UPDRS.Exams
                 coordinatesStream.WriteLine(joint.ToString());
             }
             coordinatesStream.Close();
-
-            // TODO: Save to EF
         }
     }
 
-    // TODO: Turn this into real joint data
     public class JointData
     {
         public TimeSpan ElapsedTime { get; set; }

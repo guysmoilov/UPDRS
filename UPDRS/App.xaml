@@ -7,6 +7,8 @@
         <BitmapImage x:Key="Img_KinectLogo" UriSource="Images\kinect_logo.png"/>
         <BitmapImage x:Key="Img_LeapLogo" UriSource="Images\leap_motion_logo.png"/>
         <BitmapImage x:Key="Img_GreenCheckMark" UriSource="Images\green_checkmark.png"/>
+        <BitmapImage x:Key="Img_SentorButtonOff" UriSource="Images\sentor_button_off.png"/>
+        <BitmapImage x:Key="Img_SentorButtonOn" UriSource="Images\sentor_button_on.png"/>
 
         <SolidColorBrush x:Key="Color_DefaultForeground" Color="#FF3D3D3E"/>
         
@@ -16,10 +18,16 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
+                        
                         <Grid>
-                            <Ellipse Fill="Gray" Stretch="Uniform"/>
+                            <Image x:Name="RoundButton" Source="{StaticResource Img_SentorButtonOff}" Stretch="Uniform"/>
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="RoundButton" Property="Source" Value="{StaticResource Img_SentorButtonOn}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>

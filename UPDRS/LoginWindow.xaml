@@ -32,7 +32,7 @@
         </Grid.ColumnDefinitions>
         
         <Image Name="SentorLogo" Source="{StaticResource Img_SentorLogo}" 
-               Grid.Row="1" Grid.Column="1" Stretch="None" HorizontalAlignment="Left"/>
+               Grid.Row="1" Grid.Column="1" Stretch="Uniform" HorizontalAlignment="Left"/>
 
         <Grid Grid.Row="2" Grid.Column="1">
             <Grid.RowDefinitions>

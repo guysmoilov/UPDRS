@@ -106,7 +106,7 @@ namespace UPDRS.Kinect
             {
                 for (int i = 0; i < skeletons.Length; i++)
                 {
-                    if (skeletons[i].TrackingState == SkeletonTrackingState.Tracked)
+                    if (skeletons[i] != null && skeletons[i].TrackingState == SkeletonTrackingState.Tracked)
                     {
                         if (skeleton == null)
                         {

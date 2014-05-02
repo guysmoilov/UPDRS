@@ -19,5 +19,7 @@ namespace UPDRS.Exams
         {
             DataFolder = Properties.Settings.Default.ExamDataFolder + "\\";
         }
+
+        public abstract double CalculateGrade(string dataFileName);
     }
 }

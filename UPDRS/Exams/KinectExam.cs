@@ -64,6 +64,35 @@ namespace UPDRS.Exams
             }
             coordinatesStream.Close();
         }
+
+        public void ReadData()
+        {
+            var data = new List<JointData>();
+            char[] delimiterChars = { ',' };
+
+            StreamReader coordinatesStream = new StreamReader(ExamDataFilePath);
+            string readString = coordinatesStream.ReadLine();
+
+            readString = coordinatesStream.ReadLine();
+
+            long i = 0;
+            while (readString != null)
+            {
+                string[] words = readString.Split(delimiterChars);
+                JointData joint = new JointData
+                {
+                    ElapsedTime = TimeSpan.Parse(words[0]),
+                    JointType = (JointType)Enum.Parse(typeof(JointType), words[1]),
+                    X = Convert.ToDouble(words[3]),
+                    Y = Convert.ToDouble(words[4]),
+                    Z = Convert.ToDouble(words[5])
+                };
+                ExamData.Add(joint);
+                i++;
+                readString = coordinatesStream.ReadLine();
+            }
+            coordinatesStream.Close();
+        }
     }
 
     public class JointData

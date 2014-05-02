@@ -14,5 +14,9 @@ namespace UPDRS.Exams
             Header = "Pinch fingers";
             Description = "Hold your hands above the Leap Motion sensor, and repeatedly touch your index finger to your thumb.";
         }
+        public override double CalculateGrade() 
+        {
+            throw new NotImplementedException();
+        }
     }
 }

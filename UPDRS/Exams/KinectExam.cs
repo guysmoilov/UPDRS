@@ -105,7 +105,7 @@ namespace UPDRS.Exams
 
         public override string ToString()
         {
-            return (this.ElapsedTime + "," + this.JointType + "," + this.X + "," + this.Y + "," + this.Z);
+            return (this.ElapsedTime.ToString() + "," + this.JointType + "," + this.X + "," + this.Y + "," + this.Z);
         }
     }
 }

@@ -20,9 +20,35 @@
             <Setter Property="Foreground" Value="{StaticResource Color_DefaultForeground}"/>
         </Style>
 
-        <Style TargetType="Button" BasedOn="{StaticResource Style_RoundButton}">
-            <Setter Property="Margin" Value="15"/>
+        <Style TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Grid.Column" Value="2"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Ellipse Fill="Gray" Stretch="Uniform" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Margin="20"/>
+                            <Ellipse Name="GlowingEllipse" Stretch="Uniform" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
+                                     Visibility="Hidden">
+                                <Ellipse.Fill>
+                                    <RadialGradientBrush>
+                                        <GradientStop Color="White" Offset="0"/>
+                                        <GradientStop Color="Transparent" Offset="1"/>
+                                    </RadialGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="GlowingEllipse" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <LinearGradientBrush x:Key="LineBrush" EndPoint="0,2" StartPoint="0.5,0">
@@ -78,11 +104,22 @@
         <Line Style="{StaticResource HorizontalLineStyle}" Grid.Row="4"/>
         <Line Style="{StaticResource HorizontalLineStyle}" Grid.Row="5"/>
 
-        <Button Grid.Row="4" x:Name="LogoutButton" Click="LogoutButton_Click"/>
-        <Button Grid.Row="5" x:Name="ExitButton" Click="ExitButton_Click"/>
-        <Button Grid.Row="3" x:Name="HelpButton"/>
-        <Button Grid.Row="2" x:Name="ViewResultsButton" Click="ViewResultsButton_Click"/>
-        <Button Grid.Row="1" x:Name="NewExamButton" Click="NewExamButton_Click"/>
+
+        <Button Grid.Row="5" x:Name="ExitButton" Click="ExitButton_Click">
+            <Image Source="{StaticResource Img_Exit}"/>
+        </Button>
+        <Button Grid.Row="4" x:Name="LogoutButton" Click="LogoutButton_Click">
+            <Image Source="{StaticResource Img_Logout}"/>
+        </Button>
+        <Button Grid.Row="3" x:Name="HelpButton">
+            <Image Source="{StaticResource Img_Help}"/>
+        </Button>
+        <Button Grid.Row="2" x:Name="ViewResultsButton" Click="ViewResultsButton_Click">
+            <Image Source="{StaticResource Img_ViewResults}"/>
+        </Button>
+        <Button Grid.Row="1" x:Name="NewExamButton" Click="NewExamButton_Click">
+            <Image Source="{StaticResource Img_NewExam}"/>
+        </Button>
 
     </Grid>
 </updrs:MyUserControl>

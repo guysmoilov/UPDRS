@@ -9,6 +9,9 @@ namespace UPDRS.Exams
 {
     public class KinectSitStandExam : KinectExam
     {
+        public IList<double> ExpectedY { get; set; }
+        public double Threshold { get; set; }
+
         public KinectSitStandExam() : base()
         {
             ExamType = Model.ExamType.KinectSitStand;
@@ -37,19 +40,22 @@ namespace UPDRS.Exams
 
             var i = 0;
 
-            var expectedY = new List<double>();
+            // This will be used by the result view
+            ExpectedY = new List<double>();
 
             foreach (JointData d in data)
             {
                 // normalize to remove negative values
                 d.Y = d.Y - rangeFull.minRange;
                 // set expected Y to threshold
-                expectedY.Add(rangeFull.threshold);
+                ExpectedY.Add(rangeFull.threshold);
                 i++;
             }
 
+            // This will be used by the result view
+            Threshold = rangeFull.threshold;
 
-            return DoMath(rangeFull.threshold, data, expectedY);
+            return DoMath(rangeFull.threshold, data, ExpectedY);
         }
 
         private double DoMath(double threshold, ICollection<JointData> examFilteredData, IList<double> expectedY)

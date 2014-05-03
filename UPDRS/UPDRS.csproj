@@ -52,6 +52,9 @@
     <Reference Include="Coding4Fun.Kinect.Wpf">
       <HintPath>..\packages\Coding4Fun.Kinect.Wpf.1.7.0\lib\Coding4Fun.Kinect.Wpf.dll</HintPath>
     </Reference>
+    <Reference Include="DynamicDataDisplay">
+      <HintPath>..\packages\DynamicDataDisplay.0.3.0.1\lib\net45\DynamicDataDisplay.dll</HintPath>
+    </Reference>
     <Reference Include="EntityFramework">
       <HintPath>..\packages\EntityFramework.6.1.0\lib\net45\EntityFramework.dll</HintPath>
     </Reference>
@@ -113,6 +116,10 @@
     <Compile Include="Exams\LeapMotionExam.cs" />
     <Compile Include="Exams\KinectExam.cs" />
     <Compile Include="Exams\LeapPinchFingersExam.cs" />
+    <Compile Include="Exams\ResultWindows\KinectSitStandResults.xaml.cs">
+      <DependentUpon>KinectSitStandResults.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Exams\ResultWindows\ExamResultsUserControl.cs" />
     <Compile Include="Exams\Sensors.cs" />
     <Compile Include="Kinect\KinectService.cs" />
     <Compile Include="Kinect\SkeletonDrawing.cs" />
@@ -133,6 +140,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Exams\ExamWindows\LeapExamUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Exams\ResultWindows\KinectSitStandResults.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

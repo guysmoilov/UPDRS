@@ -42,6 +42,8 @@ namespace UPDRS.Exams.ResultWindows
             Grade = Exam.CalculateGrade();
 
             InitializeComponent();
+            
+            HoverButtons = new List<Button>() { CloseButton };
 
             ShowChart(Exam.ExamData, Exam.ExpectedY, Exam.Threshold);
         }

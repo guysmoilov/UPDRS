@@ -129,14 +129,22 @@ namespace UPDRS
                     foreach (Button target in buttonslist)
                     {
                         //Point targetTopLeft = new Point(Canvas.GetLeft(target), Canvas.GetTop(target));
-                        Point targetTopLeft = target.TransformToAncestor(HoverCanvas).Transform(new Point(0, 0));
-                        if (handX > targetTopLeft.X &&
-                            handX < targetTopLeft.X + target.ActualWidth &&
-                            handY > targetTopLeft.Y &&
-                            handY < targetTopLeft.Y + target.ActualHeight)
+                        try
                         {
-                            selected = target;
-                            return true;
+                            Point targetTopLeft = target.TransformToAncestor(HoverCanvas).Transform(new Point(0, 0));
+                            if (handX > targetTopLeft.X &&
+                                handX < targetTopLeft.X + target.ActualWidth &&
+                                handY > targetTopLeft.Y &&
+                                handY < targetTopLeft.Y + target.ActualHeight)
+                            {
+                                selected = target;
+                                return true;
+                            }
+                        }
+                        catch (NullReferenceException e)
+                        {
+                            // There was an attempt to access a button that is already null
+                            System.Diagnostics.Debug.WriteLine("Null ref exception caught in isHandOver");
                         }
                     }
                 }
@@ -248,12 +256,20 @@ namespace UPDRS
         protected UPDRS.Model.ExamSet ActiveExamSet { get; set; }
         protected IList<ExamBase> RunningExams { get; set; }
 
+        protected UIElement PrepareExamResultsUserControl(ExamBase exam)
+        {
+            var resultsControl = new ExamFactory().GetExamResultsControl(exam);
+            resultsControl.Close += AdvanceExam;
+            HoverButtons = resultsControl.HoverButtons;
+            ShowHoverButton = true;
+
+            return resultsControl;
+        }
+
         protected void ShowExamResults()
         {
             var exam = RunningExams[ActiveExamIndex];
-            var resultsControl = new ExamFactory().GetExamResultsControl(exam);
 
-            resultsControl.Close += AdvanceExam;
             // Save completed exam to DB
             using (var context = new UpdrsContext())
             {
@@ -261,7 +277,8 @@ namespace UPDRS
                 context.SaveChanges();
             }
 
-            ActivePage = resultsControl;
+            // Show results view
+            ActivePage = PrepareExamResultsUserControl(exam);
         }
 
         protected void AdvanceExam()
@@ -277,11 +294,14 @@ namespace UPDRS
             }
             else
             {
-                // Show exam, when it finishes come back here
+                // Hide annoying flying hand during exam
+                ShowHoverButton = false;
+
+                // Show exam, when it finishes show results
                 var exam = RunningExams[ActiveExamIndex];
                 var examControl = new ExamFactory().GetExamControl(exam);
 
-                examControl.ExamFinished += AdvanceExam;
+                examControl.ExamFinished += ShowExamResults;
 
                 ActivePage = examControl;
             }
@@ -298,7 +318,6 @@ namespace UPDRS
 
             newExamSet.StartClick += delegate(IList<ExamBase> examList)
             {
-                ActiveExamIndex = 0;
                 RunningExams = examList;
 
                 // Create new exam set and save to DB
@@ -308,18 +327,9 @@ namespace UPDRS
                     context.SaveChanges();
                 }
 
-                // Hide annoying flying hand during exam
-                ShowHoverButton = false;
-
-                if (RunningExams != null && RunningExams.Count > 0)
-                {
-                    var exam = RunningExams[0];
-                    var examControl = new ExamFactory().GetExamControl(exam);
-
-                    examControl.ExamFinished += ShowExamResults;
-
-                    ActivePage = examControl;
-                }
+                // Advance to the first exam
+                ActiveExamIndex = -1;
+                AdvanceExam();
             };
 
             HoverButtons = newExamSet.HoverButtons;

@@ -49,10 +49,10 @@ namespace UPDRS.Exams
             }
 
 
-            throw new NotImplementedException();
+            return DoMath(rangeFull.threshold, data, expectedY);
         }
 
-        private double DoMsath(double threshold, ICollection<JointData> examFilteredData, IList<double> expectedY)
+        private double DoMath(double threshold, ICollection<JointData> examFilteredData, IList<double> expectedY)
         {
             bool flag = false;
             int count = 0;

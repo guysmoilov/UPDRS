@@ -90,9 +90,9 @@ namespace UPDRS.Exams
                         for (int j = start; j < stop; j++)
                         {
                             var element = examFilteredData.ElementAt(j);
-                            expectedY[i] =
-                                (max - element.Y) * Math.Sin(Math.PI * (i - start) / (stop - start)) + element.Y;
-                            distance = distance + Math.Abs(expectedY[i] - element.Y);
+                            expectedY[j] =
+                                (max - threshold) * Math.Sin(Math.PI * (j - start) / (stop - start)) + threshold;
+                            distance = distance + Math.Abs(expectedY[j] - element.Y);
                         }
                     }
                 }

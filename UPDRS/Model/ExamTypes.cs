@@ -2,10 +2,10 @@
 {
     public enum ExamType
     {
-        //Questionnaire,
-        KinectSitStand,
+        KinectSitStand = 0,
+        LeapPinchFingers = 1,
         //KinectWalking,
-        LeapPinchFingers,
+        //Questionnaire,
         //LeapRotateHands
     }
 }

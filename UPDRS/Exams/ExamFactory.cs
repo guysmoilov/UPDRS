@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using UPDRS.Kinect;
 using UPDRS.Exams;
+using UPDRS.Exams.ResultWindows;
 
 namespace UPDRS.Exams
 {
@@ -56,6 +57,22 @@ namespace UPDRS.Exams
                     break;
                 default:
                     throw new ArgumentException("Unkown sensor type: " + exam.Sensor);
+                    break;
+            }
+        }
+
+        public virtual ExamResultsUserControl GetExamResultsControl(ExamBase exam)
+        {
+            switch (exam.ExamType)
+            {
+                case UPDRS.Model.ExamType.KinectSitStand:
+                    return new KinectSitStandResults((KinectSitStandExam)exam);
+                    break;
+                case UPDRS.Model.ExamType.LeapPinchFingers:
+                    throw new ArgumentException("Unkown sensor type: " + exam.Sensor);
+                    break;
+                default:
+                    throw new ArgumentException("Unkown sensor type: " + exam.Sensor);                    
                     break;
             }
         }

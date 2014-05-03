@@ -1,32 +1,18 @@
 ﻿<Window x:Class="UPDRS.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        mc:Ignorable="d" 
         xmlns:Controls="clr-namespace:Coding4Fun.Kinect.Wpf.Controls;assembly=Coding4Fun.Kinect.Wpf"
-        Title="MainWindow" Height="1080" Width="1920" ResizeMode="NoResize" 
-        WindowState="Maximized" WindowStyle="None" Background="LightGray"
+        Title="MainWindow" ResizeMode="NoResize" d:DesignHeight="1080" d:DesignWidth="1920"
+        WindowState="Maximized" WindowStyle="None" Background="LightGray" SizeToContent="WidthAndHeight"
         DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Window.Resources>
-        
-        <BlurEffect x:Key="Effect_Blur" Radius="3"/>
-        
-        <Style TargetType="Label">
-            <Setter Property="HorizontalAlignment" Value="Right"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="FontSize" Value="32"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Margin" Value="5"/>
-            <Setter Property="Effect" Value="{StaticResource Effect_Blur}"/>
-            <Setter Property="Foreground" Value="{StaticResource Color_DefaultForeground}"/>
-        </Style>
-
-        <Style TargetType="Button" BasedOn="{StaticResource Style_RoundButton}">
-            <Setter Property="Margin" Value="25"/>
-        </Style>
-
     </Window.Resources>
 
     <Grid Name="LayoutRoot">
-        <Image Name="VideoStream" Source="{Binding Path=ColorImageBitmap}"/>
+        <Image Name="VideoStream" Source="{Binding Path=ColorImageBitmap}" Stretch="Fill"/>
         <Canvas Name="HoverCanvas" Panel.ZIndex="0">
             <Canvas.Background>
                 <SolidColorBrush Color="LightGray" Opacity="0.25"/>
@@ -37,7 +23,9 @@
                                 TimeInterval="2000" Click="kinectButton_Click"
                                 Panel.ZIndex="1000" Canvas.Left="0" Canvas.Top="0"/>
             
-            <ContentControl Name="ActivePageControl" Content="{Binding Path=ActivePage}" Height="1080" Width="1920"/>
+            <ContentControl Name="ActivePageControl" Content="{Binding Path=ActivePage}" 
+                            Height="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=ActualHeight}"
+                            Width="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=ActualWidth}"/>
             
         </Canvas>
     </Grid>

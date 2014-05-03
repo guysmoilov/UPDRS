@@ -40,7 +40,7 @@
             <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
         <Label Content="{Binding ActiveUser.Name}" ContentStringFormat="Hello, {0}" 
-    		Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" Margin="0"/>
+    		Grid.Row="0" Grid.Column="3" HorizontalAlignment="Left" />
 
         <Label Content="NEW EXAM" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Left"/>
         <Label Content="VIEW RESULTS" Grid.Row="2" Grid.Column="2" HorizontalAlignment="Left" />
@@ -48,7 +48,8 @@
         <Label Content="LOGOUT" Grid.Row="4" Grid.Column="2" HorizontalAlignment="Left"  />
         <Label Content="EXIT" Grid.Row="5" Grid.Column="2" HorizontalAlignment="Left"  />
 
-        <Line Grid.Column="1" Grid.RowSpan="7" Grid.Row="0" StrokeThickness="3" Y1="0" Y2="1080" HorizontalAlignment="Center" >
+        <Line Grid.Column="1" Grid.RowSpan="7" Grid.Row="0" StrokeThickness="3" HorizontalAlignment="Center" 
+              Y1="0" Y2="{Binding RelativeSource={RelativeSource AncestorType=updrs:MyUserControl}, Path=ActualHeight}">
             <Line.Stroke>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                     <GradientStop Color="Black" Offset="0"/>

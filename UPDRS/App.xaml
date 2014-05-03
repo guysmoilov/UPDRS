@@ -15,6 +15,7 @@
         <Style TargetType="{x:Type Button}" x:Key="Style_RoundButton">
             <Setter Property="Margin" Value="5"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="24"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">

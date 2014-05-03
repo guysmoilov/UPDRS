@@ -15,6 +15,8 @@ using Microsoft.Kinect;
 using System.ComponentModel;
 using UPDRS.Exams;
 using UPDRS.Kinect;
+using UPDRS.DAL;
+using UPDRS.Exams.ResultWindows;
 
 namespace UPDRS
 {
@@ -243,6 +245,7 @@ namespace UPDRS
         }
 
         protected int ActiveExamIndex { get; set; }
+        protected UPDRS.Model.ExamSet ActiveExamSet { get; set; }
         protected IList<ExamBase> RunningExams { get; set; }
 
         protected void ShowExamResults()
@@ -251,6 +254,12 @@ namespace UPDRS
             var resultsControl = new ExamFactory().GetExamResultsControl(exam);
 
             resultsControl.Close += AdvanceExam;
+            // Save completed exam to DB
+            using (var context = new UpdrsContext())
+            {
+                context.Exams.Add(new UPDRS.Model.Exam() { ExamSetID = ActiveExamSet.ID, ExamType = exam.ExamType, ExamDataFileName = exam.DataFileName });
+                context.SaveChanges();
+            }
 
             ActivePage = resultsControl;
         }
@@ -263,7 +272,6 @@ namespace UPDRS
             // Check if any more exams remain
             if (ActiveExamIndex >= RunningExams.Count)
             {
-                //TODO: Save exam set and exams
                 ActivePage = PrepareMainMenu();
                 ShowHoverButton = true;
             }
@@ -292,6 +300,13 @@ namespace UPDRS
             {
                 ActiveExamIndex = 0;
                 RunningExams = examList;
+
+                // Create new exam set and save to DB
+                using (var context = new UpdrsContext())
+                {
+                    ActiveExamSet = context.ExamSets.Add(new Model.ExamSet() { ExamTime = DateTime.Now, UserID = ActiveUser.ID });
+                    context.SaveChanges();
+                }
 
                 // Hide annoying flying hand during exam
                 ShowHoverButton = false;

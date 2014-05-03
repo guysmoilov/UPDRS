@@ -295,6 +295,7 @@ namespace UPDRS
         {
             var resultsControl = new ExamFactory().GetExamResultsControl(exam);
             resultsControl.Close += AdvanceExam;
+            selected = null;
             HoverButtons = resultsControl.HoverButtons;
             ShowHoverButton = true;
 

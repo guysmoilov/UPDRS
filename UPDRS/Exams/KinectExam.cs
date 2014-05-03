@@ -83,9 +83,9 @@ namespace UPDRS.Exams
                 {
                     ElapsedTime = TimeSpan.Parse(words[0]),
                     JointType = (JointType)Enum.Parse(typeof(JointType), words[1]),
-                    X = Convert.ToDouble(words[3]),
-                    Y = Convert.ToDouble(words[4]),
-                    Z = Convert.ToDouble(words[5])
+                    X = Convert.ToDouble(words[2]),
+                    Y = Convert.ToDouble(words[3]),
+                    Z = Convert.ToDouble(words[4])
                 };
                 ExamData.Add(joint);
                 i++;

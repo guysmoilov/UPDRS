@@ -26,7 +26,7 @@ namespace UPDRS.Exams.ResultWindows
 
         private double grade;
 
-        protected double Grade
+        public double Grade
         {
             get { return grade; }
             set 

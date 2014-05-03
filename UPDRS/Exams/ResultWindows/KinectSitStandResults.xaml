@@ -9,8 +9,21 @@
              d:DesignHeight="1080" d:DesignWidth="1920"
              DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Grid>
-        <d3:ChartPlotter Name="Plotter" LegendVisible="False"/>
-        <Label Name="lblGrade" HorizontalAlignment="Left" Margin="80,30,0,0" VerticalAlignment="Top" Width="253" FontSize="22" Height="48" FontWeight="Bold"
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="4*"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="4*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="10*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+        <d3:ChartPlotter Name="Plotter" LegendVisible="False" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" Grid.RowSpan="4"/>
+        <Label Name="lblGrade" HorizontalAlignment="Left" Grid.Column="1" Grid.Row="1" VerticalAlignment="Top" FontSize="22" FontWeight="Bold"
                Content="{Binding Path=Grade, FallbackValue=3.14}" ContentStringFormat="Grade: {0}"/>
+        
+        <Button Name="CloseButton" Style="{StaticResource Style_RoundButton}" Grid.Column="3" Grid.Row="2" Click="CloseButton_Click" Content="Close"/>
     </Grid>
 </updrs:ExamResultsUserControl>

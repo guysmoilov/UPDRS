@@ -46,6 +46,14 @@ namespace UPDRS.Exams.ResultWindows
             ShowChart(Exam.ExamData, Exam.ExpectedY, Exam.Threshold);
         }
 
+        override public event Action Close;
+        private void CloseButton_Click(object sender, RoutedEventArgs e)
+        {
+            CallAction(Close);
+        }
+
+        #region Chart
+
         protected void ClearLines()
         {
             var lgc = new List<IPlotterElement>();
@@ -105,5 +113,7 @@ namespace UPDRS.Exams.ResultWindows
             Plotter.AddLineGraph(compositeThresholdSource, Brushes.Red.Color, 3, "Threshold");
 
         }
+
+        #endregion
     }
 }

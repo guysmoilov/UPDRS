@@ -8,6 +8,6 @@ namespace UPDRS.Exams.ResultWindows
 {
     public class ExamResultsUserControl : MyUserControl
     {
-        public event Action Close;
+        public virtual event Action Close;
     }
 }

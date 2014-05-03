@@ -15,7 +15,7 @@ namespace UPDRS.Exams
             Header = "Stand up from seat";
             Description = "From a seated position on a chair, stand up then sit back down X times.";
 
-            JointFilter = new HashSet<JointType>() { JointType.ElbowLeft, JointType.ElbowRight };
+            JointFilter = new HashSet<JointType>() { JointType.ShoulderCenter };
 
             DataFolder += "SitStandExam\\";
         }
@@ -23,8 +23,7 @@ namespace UPDRS.Exams
         public override double CalculateGrade()
         {
             // set filtered data
-            JointType filter = (JointType)Enum.Parse(typeof(JointType), "ElbowRight");
-            var data = ExamData.Where(t => t.JointType.Equals(filter)).ToList();
+            var data = ExamData.Where(d => JointFilter.Contains(d.JointType)).ToList();
 
             // get min, max and set a treshold accordingly 
             var coordinates = from t in data select t.Y;

@@ -38,6 +38,7 @@ namespace UPDRS.Exams.ResultWindows
 
         public KinectSitStandResults(KinectSitStandExam exam)
         {
+            Exam = exam;
             Grade = Exam.CalculateGrade();
 
             InitializeComponent();

@@ -245,6 +245,16 @@ namespace UPDRS
         protected int ActiveExamIndex { get; set; }
         protected IList<ExamBase> RunningExams { get; set; }
 
+        protected void ShowExamResults()
+        {
+            var exam = RunningExams[ActiveExamIndex];
+            var resultsControl = new ExamFactory().GetExamResultsControl(exam);
+
+            resultsControl.Close += AdvanceExam;
+
+            ActivePage = resultsControl;
+        }
+
         protected void AdvanceExam()
         {
             // Advance to next exam
@@ -291,7 +301,7 @@ namespace UPDRS
                     var exam = RunningExams[0];
                     var examControl = new ExamFactory().GetExamControl(exam);
 
-                    examControl.ExamFinished += AdvanceExam;
+                    examControl.ExamFinished += ShowExamResults;
 
                     ActivePage = examControl;
                 }

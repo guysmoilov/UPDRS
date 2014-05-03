@@ -18,5 +18,15 @@ namespace UPDRS.Exams
         {
             throw new NotImplementedException();
         }
+
+        public override void SaveData()
+        {
+            throw new NotImplementedException();
+        }
+
+        public override void ReadData()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

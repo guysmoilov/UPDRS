@@ -12,7 +12,6 @@ namespace UPDRS.Exams
     {
         public virtual ICollection<JointData> ExamData { get; set; }
         public virtual ICollection<JointType> JointFilter { get; set; }
-        public virtual string ExamDataFilePath { get; set; }
 
         public KinectExam() : base()
         {
@@ -38,7 +37,7 @@ namespace UPDRS.Exams
 	        }
         }
 
-        public virtual void SaveData()
+        override public void SaveData()
         {
             string subPath = System.AppDomain.CurrentDomain.BaseDirectory + DataFolder;
 
@@ -48,12 +47,12 @@ namespace UPDRS.Exams
                 System.IO.Directory.CreateDirectory(subPath);
 
             // Create file with unique name
-            var filename = DateTime.Now.ToString("dd_MM_yyyy_hh_mm_") + System.Guid.NewGuid().ToString("D") + ".csv";
+            DataFileName = DateTime.Now.ToString("dd_MM_yyyy_hh_mm_") + System.Guid.NewGuid().ToString("D") + ".csv";
 
             // Save relative path to exam data file
-            this.ExamDataFilePath = DataFolder + filename;
+            var examDataFilePath = DataFolder + DataFileName;
 
-            StreamWriter coordinatesStream = new StreamWriter(subPath + filename);
+            StreamWriter coordinatesStream = new StreamWriter(examDataFilePath);
 
             // CSV header line
             coordinatesStream.WriteLine("Time,JointType,Position.X,Position.Y,Position.Z");
@@ -65,12 +64,12 @@ namespace UPDRS.Exams
             coordinatesStream.Close();
         }
 
-        public void ReadData()
+        override public void ReadData()
         {
             var data = new List<JointData>();
             char[] delimiterChars = { ',' };
 
-            StreamReader coordinatesStream = new StreamReader(ExamDataFilePath);
+            StreamReader coordinatesStream = new StreamReader(DataFolder + DataFileName);
             string readString = coordinatesStream.ReadLine();
 
             readString = coordinatesStream.ReadLine();

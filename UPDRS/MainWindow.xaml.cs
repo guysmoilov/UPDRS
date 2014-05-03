@@ -98,8 +98,16 @@ namespace UPDRS
                 Canvas.SetLeft(kinectButton, handX);
                 Canvas.SetTop(kinectButton, handY);
 
-                if (isHandOver(kinectButton, HoverButtons)) kinectButton.Hovering();
-                else kinectButton.Release();
+                if (isHandOver(kinectButton, HoverButtons))
+                {
+                    kinectButton.Hovering();
+                }
+                else
+                {
+                    kinectButton.Release();
+                    selected = null;
+                }
+
                 if (hand.JointType == JointType.HandRight)
                 {
                     kinectButton.ImageSource = "/Images/RightHand.png";
@@ -133,18 +141,44 @@ namespace UPDRS
                             handY > targetTopLeft.Y &&
                             handY < targetTopLeft.Y + target.ActualHeight)
                         {
+                            if (selected != target)
+                            {
+                                if (selected != null)
+                                {
+                                    var leaveArgs = new MouseEventArgs(Mouse.PrimaryDevice, 0);
+                                    leaveArgs.RoutedEvent = Button.MouseLeaveEvent;
+                                    selected.RaiseEvent(leaveArgs); 
+                                }
+                                
+                                var enterArgs = new MouseEventArgs(Mouse.PrimaryDevice, 0);
+                                enterArgs.RoutedEvent = Button.MouseEnterEvent;
+                                target.RaiseEvent(enterArgs);
+                            }
                             selected = target;
                             return true;
                         }
                     }
                 }
-                catch (InvalidOperationException)
+                catch (InvalidOperationException e)
                 {
                     // This seems to be caused by race condition when switching pages
+                    System.Diagnostics.Debug.WriteLine("InvalidOperationException in isHandOver. Detail: " + e.Message);
+                    if (selected != null)
+                    {
+                        var leaveArgs = new MouseEventArgs(Mouse.PrimaryDevice, 0);
+                        leaveArgs.RoutedEvent = Button.MouseLeaveEvent;
+                        selected.RaiseEvent(leaveArgs);
+                    }
                     return false;
                 }
             }
 
+            if (selected != null)
+            {
+                var leaveArgs = new MouseEventArgs(Mouse.PrimaryDevice, 0);
+                leaveArgs.RoutedEvent = Button.MouseLeaveEvent;
+                selected.RaiseEvent(leaveArgs);
+            }
             return false;
         }
 
@@ -237,6 +271,7 @@ namespace UPDRS
                 this.Close();
             };
 
+            selected = null;
             HoverButtons = mainMenu.HoverButtons;
 
             return mainMenu;
@@ -297,6 +332,7 @@ namespace UPDRS
                 }
             };
 
+            selected = null;
             HoverButtons = newExamSet.HoverButtons;
 
             return newExamSet;

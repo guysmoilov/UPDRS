@@ -25,11 +25,14 @@ namespace UPDRS.Exams
 
         public override double CalculateGrade()
         {
+            if (ExamData.Count == 0) return 0;
+            
             // set filtered data
             var data = ExamData.Where(d => JointFilter.Contains(d.JointType)).ToList();
 
             // get min, max and set a treshold accordingly 
             var coordinates = from t in data select t.Y;
+
             var rangeFull = new
             {
                 minRange = coordinates.Min(),

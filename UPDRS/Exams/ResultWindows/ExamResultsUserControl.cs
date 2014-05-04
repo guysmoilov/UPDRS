@@ -6,8 +6,11 @@ using System.Threading.Tasks;
 
 namespace UPDRS.Exams.ResultWindows
 {
-    public class ExamResultsUserControl : MyUserControl
+    public abstract class ExamResultsUserControl : MyUserControl
     {
+        public virtual event Action CalculationFinished;
         public virtual event Action Close;
+
+        public abstract void Show();
     }
 }

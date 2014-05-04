@@ -39,15 +39,20 @@ namespace UPDRS.Exams.ResultWindows
         public KinectSitStandResults(KinectSitStandExam exam)
         {
             Exam = exam;
-            Grade = Exam.CalculateGrade();
 
             InitializeComponent();
             
             HoverButtons = new List<Button>() { CloseButton };
-
-            ShowChart(Exam.ExamData, Exam.ExpectedY, Exam.Threshold);
         }
 
+        public override void Show()
+        {
+            Grade = Exam.CalculateGrade();
+            ShowChart(Exam.ExamData, Exam.ExpectedY, Exam.Threshold);
+            CallAction(CalculationFinished);
+        }
+
+        public override event Action CalculationFinished;
         override public event Action Close;
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {

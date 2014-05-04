@@ -120,15 +120,26 @@ namespace UPDRS
             }
         }
 
-        public void SetCheckmarkVisibility(bool isVisible)
+        public bool IsExamSelected
         {
-            if (isVisible)
+            get 
             {
-                DisplayExamSelected = System.Windows.Visibility.Visible;
+                if (SelectedExams != null && SelectedExams.Count > DisplayExamIndex)
+                {
+                    return SelectedExams[DisplayExamIndex]; 
+                }
+                else
+                {
+                    return false;
+                }
             }
-            else
+            set 
             {
-                DisplayExamSelected = System.Windows.Visibility.Hidden;
+                if (SelectedExams != null && SelectedExams.Count > DisplayExamIndex)
+                {
+                    SelectedExams[DisplayExamIndex] = value;
+                    NotifyPropertyChanged();
+                }
             }
         }
 
@@ -149,11 +160,19 @@ namespace UPDRS
             HoverButtons = new List<Button>()
             {
                 HomeButton,
-                StartButton
+                StartButton,
+                DisplayedExamButton,
+                DownArrowButton,
+                UpArrowButton
             };
         }
 
         #region Click event handlers
+
+        private void DisplayedExamButton_Click(object sender, RoutedEventArgs e)
+        {
+            IsExamSelected = !IsExamSelected;
+        }
 
         protected void HomeButton_Click(object sender, RoutedEventArgs e)
         {
@@ -179,18 +198,11 @@ namespace UPDRS
 
         public event Action<IList<ExamBase>> StartClick;
 
-        protected void ExamHedaerStackPanel_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            SelectedExams[DisplayExamIndex] = !SelectedExams[DisplayExamIndex];
-            SetCheckmarkVisibility(SelectedExams[DisplayExamIndex]);
-        }
-
         protected void DownArrowButton_Click(object sender, RoutedEventArgs e)
         {
             DisplayExamIndex = (DisplayExamIndex + 1) % ExamList.Count;
 
             // Update display
-            SetCheckmarkVisibility(SelectedExams[DisplayExamIndex]);
             SetDisplayExamInfo(ExamList[DisplayExamIndex]);
         }
 
@@ -204,7 +216,6 @@ namespace UPDRS
             DisplayExamIndex--;
 
             // Update display
-            SetCheckmarkVisibility(SelectedExams[DisplayExamIndex]);
             SetDisplayExamInfo(ExamList[DisplayExamIndex]);
         } 
 

@@ -33,9 +33,9 @@
             </Grid.Background>
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="75"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="75"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
             <Button Content="Up" Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center" Height="35" Width="50"
@@ -53,31 +53,52 @@
                 </Button.Template>
             </Button>
 
-            <StackPanel Orientation="Vertical" Grid.Row="1" Margin="0,60,0,0"
-                        DataContext="{Binding RelativeSource={RelativeSource AncestorType=updrs:NewExamSetUserControl}}">
-                <Grid Height="30">
-                    <Grid.Background>
-                        <SolidColorBrush Color="White" Opacity="0.5"/>
-                    </Grid.Background>
-                    <StackPanel Name="ExamHedaerStackPanel" Orientation="Horizontal" MouseLeftButtonDown="ExamHedaerStackPanel_MouseLeftButtonDown">
-                        <Image Name="CheckMark" Source="{StaticResource Img_GreenCheckMark}" Stretch="Uniform" Margin="5"
-                               Visibility="{Binding Path=DisplayExamSelected, FallbackValue=Visible}"/>
-                        <TextBlock TextAlignment="Left" Padding="5,5,10,5"
-                           FontWeight="SemiBold" FontSize="18" FontFamily="Trebuchet MS" Foreground="{StaticResource Color_DefaultForeground}"
-                               Text="{Binding Path=DislpayExamHeader, FallbackValue=Exam Header}" />
-                    </StackPanel>
-                    <Image HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" Margin="0,7,15,7"
-                           Source="{StaticResource Img_KinectLogo}" Name="KinectLogo"
-                           Visibility="{Binding Path=KinectLogoVisibility, FallbackValue=Visible}"/>
-                    <Image HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" Margin="0,10,15,10"
-                           Source="{StaticResource Img_LeapLogo}" Name="LeapLogo"
-                           Visibility="{Binding Path=LeapLogoVisibility, FallbackValue=Collapsed}"/>
-                </Grid>
-
-                <TextBlock HorizontalAlignment="Center" TextAlignment="Center" Padding="0,30" TextWrapping="Wrap" 
-                           FontFamily="Trebuchet MS" FontSize="16" LineHeight="30" Foreground="{StaticResource Color_DefaultForeground}"
-                           Text="{Binding Path=DisplayExamDescription, FallbackValue=Exam description. text should overflow}"/>
-            </StackPanel>
+            <Button Grid.Row="1" DataContext="{Binding RelativeSource={RelativeSource AncestorType=updrs:NewExamSetUserControl}}"
+                    Name="DisplayedExamButton" Click="DisplayedExamButton_Click">
+                <Button.Template>
+                    <ControlTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="3*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="0.5*"/>
+                                <RowDefinition Height="5*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Name="ExamHedaerStackPanel" Orientation="Horizontal" Grid.ColumnSpan="2">
+                                <StackPanel.Background>
+                                    <SolidColorBrush Color="White" Opacity="0.5"/>
+                                </StackPanel.Background>
+                                <Image Name="CheckMark" Source="{StaticResource Img_GreenCheckMark}" Stretch="Uniform" Margin="5"/>
+                                <TextBlock TextAlignment="Left" FontWeight="SemiBold" FontSize="24" FontFamily="Trebuchet MS" VerticalAlignment="Center"
+                                    Foreground="{StaticResource Color_DefaultForeground}" Text="{Binding Path=DislpayExamHeader, FallbackValue=Exam Header}" />
+                            </StackPanel>
+                            <Grid Grid.Column="1" Grid.Row="0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="0.5*"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="0.5*"/>
+                                </Grid.RowDefinitions>
+                                <Image Grid.Row="1" Stretch="Uniform" Source="{StaticResource Img_KinectLogo}" 
+                                   Name="KinectLogo" Visibility="{Binding Path=KinectLogoVisibility, FallbackValue=Visible}"/>
+                                <Image Grid.Row="1" Stretch="Uniform" Source="{StaticResource Img_LeapLogo}" 
+                                   Name="LeapLogo" Visibility="{Binding Path=LeapLogoVisibility, FallbackValue=Hidden}"/>
+                            </Grid>
+                            <TextBlock HorizontalAlignment="Stretch" Grid.Row="2" Grid.ColumnSpan="2"
+                                       TextAlignment="Center" TextWrapping="Wrap" FontFamily="Trebuchet MS" FontSize="16" LineHeight="30" 
+                                       Foreground="{StaticResource Color_DefaultForeground}"
+                                       Text="{Binding Path=DisplayExamDescription, FallbackValue=Exam description. text should overflow}"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Path=IsExamSelected, FallbackValue=false}" Value="false">
+                                <Setter TargetName="CheckMark" Property="Visibility" Value="Hidden"/>
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
 
             <Button Content="Down" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" Height="35" Width="50"
                     Name="DownArrowButton" Click="DownArrowButton_Click">

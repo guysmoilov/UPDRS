@@ -139,28 +139,32 @@ namespace UPDRS
                         //Point targetTopLeft = new Point(Canvas.GetLeft(target), Canvas.GetTop(target));
                         try
                         {
-                            Point targetTopLeft = target.TransformToAncestor(HoverCanvas).Transform(new Point(0, 0));
-                            if (handX > targetTopLeft.X &&
-                                handX < targetTopLeft.X + target.ActualWidth &&
-                                handY > targetTopLeft.Y &&
-                                handY < targetTopLeft.Y + target.ActualHeight)
+                            // Without this check, lots of InvalidOperationExceptions are thrwon
+                            if (target.FindCommonVisualAncestor(HoverCanvas) == HoverCanvas)
                             {
-                            if (selected != target)
-                            {
-                                if (selected != null)
+                                Point targetTopLeft = target.TransformToAncestor(HoverCanvas).Transform(new Point(0, 0));
+                                if (handX > targetTopLeft.X &&
+                                    handX < targetTopLeft.X + target.ActualWidth &&
+                                    handY > targetTopLeft.Y &&
+                                    handY < targetTopLeft.Y + target.ActualHeight)
                                 {
-                                    var leaveArgs = new MouseEventArgs(Mouse.PrimaryDevice, 0);
-                                    leaveArgs.RoutedEvent = Button.MouseLeaveEvent;
-                                    selected.RaiseEvent(leaveArgs); 
+                                    if (selected != target)
+                                    {
+                                        if (selected != null)
+                                        {
+                                            var leaveArgs = new MouseEventArgs(Mouse.PrimaryDevice, 0);
+                                            leaveArgs.RoutedEvent = Button.MouseLeaveEvent;
+                                            selected.RaiseEvent(leaveArgs);
+                                        }
+
+                                        var enterArgs = new MouseEventArgs(Mouse.PrimaryDevice, 0);
+                                        enterArgs.RoutedEvent = Button.MouseEnterEvent;
+                                        target.RaiseEvent(enterArgs);
+                                    }
+                                    selected = target;
+                                    return true;
                                 }
-                                
-                                var enterArgs = new MouseEventArgs(Mouse.PrimaryDevice, 0);
-                                enterArgs.RoutedEvent = Button.MouseEnterEvent;
-                                target.RaiseEvent(enterArgs);
-                            }
-                                selected = target;
-                                return true;
-                            }
+                            } 
                         }
                         catch (NullReferenceException e)
                         {

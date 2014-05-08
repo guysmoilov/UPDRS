@@ -16,6 +16,10 @@
         <BitmapImage x:Key="Img_Exit" UriSource="Images\button_exit.png"/>
 
         <SolidColorBrush x:Key="Color_DefaultForeground" Color="#FF3D3D3E"/>
+
+        <Style x:Key="WindowStyle" TargetType="{x:Type Window}">
+            <Setter Property="FontFamily" Value="./Fonts/AvenirLTStd-Roman.otf#Avenir LT Std 55 Roman"/>
+        </Style>
         
         <Style TargetType="{x:Type Button}" x:Key="Style_RoundButton">
             <Setter Property="Margin" Value="5"/>

@@ -6,6 +6,7 @@
              xmlns:updrs="clr-namespace:UPDRS"
              mc:Ignorable="d" 
              d:DesignHeight="1080" d:DesignWidth="1920">
+    
     <UserControl.Resources>
         <Style TargetType="Button" BasedOn="{StaticResource Style_RoundButton}">
             

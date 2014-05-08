@@ -1,13 +1,15 @@
-﻿<Window x:Class="UPDRS.LoginWindow"
+﻿<Window x:Class="UPDRS.LoginWindow" 
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:model="clr-namespace:UPDRS.Model"
         xmlns:system="clr-namespace:System;assembly=mscorlib"
         xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
         Title="Sentor - Login" Height="450" Width="800" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
-        DataContext="{Binding RelativeSource={RelativeSource Self}}">
-    <Window.Resources>
+        DataContext="{Binding RelativeSource={RelativeSource Self}}"
+        Style="{StaticResource WindowStyle}"
+        >
 
+    <Window.Resources>
         <DataTemplate DataType="{x:Type model:User}">
             <TextBlock Name="UserItem" Text="{Binding Path=Name}" Cursor="Hand"/>
         </DataTemplate>

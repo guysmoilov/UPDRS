@@ -18,6 +18,7 @@
             <Setter Property="Grid.Column" Value="3"/>
             <Setter Property="Effect" Value="{StaticResource Effect_Blur}"/>
             <Setter Property="Foreground" Value="{StaticResource Color_DefaultForeground}"/>
+            <Setter Property="FontFamily" Value="./Fonts/AvenirLTStd-Roman.otf#Avenir LT Std 55 Roman"/>
         </Style>
 
         <Style TargetType="Button">

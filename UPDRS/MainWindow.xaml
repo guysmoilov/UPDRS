@@ -7,7 +7,9 @@
         xmlns:Controls="clr-namespace:Coding4Fun.Kinect.Wpf.Controls;assembly=Coding4Fun.Kinect.Wpf"
         Title="MainWindow" ResizeMode="NoResize" d:DesignHeight="1080" d:DesignWidth="1920"
         WindowState="Maximized" WindowStyle="None" Background="LightGray"
-        DataContext="{Binding RelativeSource={RelativeSource Self}}">
+        DataContext="{Binding RelativeSource={RelativeSource Self}}"
+        Style="{StaticResource WindowStyle}">
+    
     <Window.Resources>
     </Window.Resources>
 

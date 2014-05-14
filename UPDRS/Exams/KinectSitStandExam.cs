@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media.Imaging;
 
 namespace UPDRS.Exams
 {
@@ -17,6 +18,18 @@ namespace UPDRS.Exams
             ExamType = Model.ExamType.KinectSitStand;
             Header = "Stand up from seat";
             Description = "From a seated position on a chair, stand up then sit back down X times.";
+            
+            // Load infographics
+            BitmapImage left = new BitmapImage();
+            left.BeginInit();
+            left.UriSource = new Uri("pack://application:,,,/UPDRS;component/Images/SitStandLeft.png");
+            left.EndInit();
+            InfographicLeft = left;
+            BitmapImage right = new BitmapImage();
+            right.BeginInit();
+            right.UriSource = new Uri("pack://application:,,,/UPDRS;component/Images/SitStandRight.png");
+            right.EndInit();
+            InfographicRight = right;
 
             JointFilter = new HashSet<JointType>() { JointType.ShoulderCenter };
 

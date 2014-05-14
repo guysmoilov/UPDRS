@@ -249,6 +249,10 @@
     <Resource Include="Images\button_new_exam.png" />
     <Resource Include="Images\button_view_results.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\SitStandLeft.png" />
+    <Resource Include="Images\SitStandRight.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

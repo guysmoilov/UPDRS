@@ -5,9 +5,23 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:updrs_exams="clr-namespace:UPDRS.Exams"
              mc:Ignorable="d" 
-             d:DesignHeight="1080" d:DesignWidth="1920">
+             d:DesignHeight="1080" d:DesignWidth="1920"
+             DataContext="{Binding RelativeSource={RelativeSource Self}}">
+    <UserControl.Resources>
+        <!--<BitmapImage x:Key="SitStandLeft" UriSource="Images\SitStandLeft.png"/>-->
+    </UserControl.Resources>
     <Grid>
-        <TextBox x:Name="tbTime" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <TextBox x:Name="tbTime" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="20"
+                 Background="Transparent" BorderThickness="0" FontSize="32" FontWeight="Bold" Foreground="Red"/>
         <Canvas x:Name="SkeletonCanvas" Background="Transparent"/>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="1.5*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Image Name="ImgInfographic_Left" Grid.Column="0" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicLeft}"/>
+            <Image Name="ImgInfographic_Right" Grid.Column="2" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicRight}"/>
+        </Grid>
     </Grid>
 </updrs_exams:ExamUserControl>

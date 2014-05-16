@@ -8,5 +8,8 @@
     <Setting Name="KinectExamDataFolder" Type="System.String" Scope="User">
       <Value Profile="(Default)">Kinect</Value>
     </Setting>
+    <Setting Name="LeapExamDataFolder" Type="System.String" Scope="User">
+      <Value Profile="(Default)">LeapMotion</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

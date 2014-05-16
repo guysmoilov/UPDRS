@@ -11,6 +11,18 @@ namespace UPDRS.Exams
         public LeapMotionExam() : base()
         {
             Sensor = Sensor.LeapMotion;
+
+            DataFolder += Properties.Settings.Default.LeapExamDataFolder + "\\";
+        }
+
+        public override void SaveData()
+        {
+            throw new NotImplementedException();
+        }
+
+        public override void ReadData()
+        {
+            throw new NotImplementedException();
         }
     }
 }

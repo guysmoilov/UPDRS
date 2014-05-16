@@ -29,6 +29,9 @@ namespace UPDRS.Exams
 
             switch (type)
             {
+                case Model.ExamType.LeapTremorAtActivity:
+                    exam = new LeapTremorAtActivityExam();
+                    break;
                 case Model.ExamType.LeapPinchFingers:
                     exam = new LeapPinchFingersExam();
                     break;
@@ -65,6 +68,9 @@ namespace UPDRS.Exams
         {
             switch (exam.ExamType)
             {
+                case Model.ExamType.LeapTremorAtActivity:
+                    return new LeapTremorAtActivityResults((LeapTremorAtActivityExam)exam);
+                    break;
                 case UPDRS.Model.ExamType.KinectSitStand:
                     return new KinectSitStandResults((KinectSitStandExam)exam);
                     break;

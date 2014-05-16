@@ -4,6 +4,7 @@
     {
         KinectSitStand = 0,
         LeapPinchFingers = 1,
+        LeapTremorAtActivity = 2,
         //KinectWalking,
         //Questionnaire,
         //LeapRotateHands

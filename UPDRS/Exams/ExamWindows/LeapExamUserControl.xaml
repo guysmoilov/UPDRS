@@ -5,8 +5,18 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:updrs_exams="clr-namespace:UPDRS.Exams"
              mc:Ignorable="d" 
-             d:DesignHeight="300" d:DesignWidth="300">
+             d:DesignHeight="1080" d:DesignWidth="1920"
+             DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Grid>
         <Label HorizontalAlignment="Center" VerticalAlignment="Center" Content="Not implemented yet!" FontSize="36"/>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="1.5*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Image Name="ImgInfographic_Left" Grid.Column="0" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicLeft}"/>
+            <Image Name="ImgInfographic_Right" Grid.Column="2" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicRight}"/>
+        </Grid>
     </Grid>
 </updrs_exams:ExamUserControl>

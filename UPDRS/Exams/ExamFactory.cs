@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using UPDRS.Kinect;
 using UPDRS.Exams;
 using UPDRS.Exams.ResultWindows;
+using UPDRS.LeapMotion;
 
 namespace UPDRS.Exams
 {
@@ -56,7 +57,7 @@ namespace UPDRS.Exams
                     return new KinectExamUserControl(exam as KinectExam, KinectService.Instance);
                     break;
                 case Sensor.LeapMotion:
-                    return new LeapExamUserControl(exam);
+                    return new LeapExamUserControl(exam as LeapMotionExam, LeapMotionService.Instance);
                     break;
                 default:
                     throw new ArgumentException("Unkown sensor type: " + exam.Sensor);

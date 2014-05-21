@@ -13,8 +13,6 @@ namespace UPDRS.Exams
     {
         public virtual ICollection<JointData> ExamData { get; set; }
         public virtual ICollection<JointType> JointFilter { get; set; }
-        public virtual ImageSource InfographicLeft { get; set; }
-        public virtual ImageSource InfographicRight { get; set; }
 
         public KinectExam() : base()
         {

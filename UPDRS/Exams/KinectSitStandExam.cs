@@ -20,16 +20,8 @@ namespace UPDRS.Exams
             Description = "From a seated position on a chair, stand up then sit back down X times.";
             
             // Load infographics
-            BitmapImage left = new BitmapImage();
-            left.BeginInit();
-            left.UriSource = new Uri("pack://application:,,,/UPDRS;component/Images/SitStandLeft.png");
-            left.EndInit();
-            InfographicLeft = left;
-            BitmapImage right = new BitmapImage();
-            right.BeginInit();
-            right.UriSource = new Uri("pack://application:,,,/UPDRS;component/Images/SitStandRight.png");
-            right.EndInit();
-            InfographicRight = right;
+            InfographicLeft = LoadImage("SitStandLeft.png");
+            InfographicRight = LoadImage("SitStandRight.png");
 
             JointFilter = new HashSet<JointType>() { JointType.ShoulderCenter };
 

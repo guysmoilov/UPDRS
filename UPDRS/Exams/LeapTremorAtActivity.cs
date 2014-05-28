@@ -17,6 +17,9 @@ namespace UPDRS.Exams
 
             InfographicLeft = LoadImage("leap_tremor_left.png");
             InfographicRight = LoadImage("leap_tremor_right.png");
+
+            RecordHands = true;
+            RecordFingers = true;
         }
 
         public override double CalculateGrade()

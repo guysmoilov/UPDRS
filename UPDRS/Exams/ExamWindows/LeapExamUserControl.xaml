@@ -9,6 +9,8 @@
              DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Grid>
         <Label HorizontalAlignment="Center" VerticalAlignment="Center" Content="Not implemented yet!" FontSize="36"/>
+        <TextBox x:Name="tbTime" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="20"
+                 Background="Transparent" BorderThickness="0" FontSize="32" FontWeight="Bold" Foreground="Red"/>
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>

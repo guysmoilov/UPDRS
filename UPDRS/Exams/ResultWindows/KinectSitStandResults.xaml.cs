@@ -24,18 +24,6 @@ namespace UPDRS.Exams.ResultWindows
     {
         public KinectSitStandExam Exam { get; set; }
 
-        private double grade;
-
-        public double Grade
-        {
-            get { return grade; }
-            set 
-            { 
-                grade = value;
-                NotifyPropertyChanged();
-            }
-        }
-
         public KinectSitStandResults(KinectSitStandExam exam)
         {
             Exam = exam;

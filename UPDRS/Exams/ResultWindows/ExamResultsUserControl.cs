@@ -11,6 +11,17 @@ namespace UPDRS.Exams.ResultWindows
         public virtual event Action CalculationFinished;
         public virtual event Action Close;
 
+        protected double grade;
+        public virtual double Grade
+        {
+            get { return grade; }
+            set
+            {
+                grade = value;
+                NotifyPropertyChanged();
+            }
+        }
+
         public abstract void Show();
     }
 }

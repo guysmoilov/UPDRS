@@ -164,6 +164,9 @@
     </Compile>
     <Compile Include="ViewModel\AllUsersViewModel.cs" />
     <Compile Include="ViewModel\UserViewModel.cs" />
+    <Compile Include="ViewResultsUserControl.xaml.cs">
+      <DependentUpon>ViewResultsUserControl.xaml</DependentUpon>
+    </Compile>
     <Page Include="Exams\ExamWindows\KinectExamUserControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -203,6 +206,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="NewExamSetUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ViewResultsUserControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

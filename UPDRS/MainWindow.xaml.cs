@@ -305,6 +305,13 @@ namespace UPDRS
             {
                 HoverButtons = resultsControl.HoverButtons;
                 ShowHoverButton = true;
+
+                // Save completed exam to DB
+                using (var context = new UpdrsContext())
+                {
+                    context.Exams.Add(new UPDRS.Model.Exam() { ExamSetID = ActiveExamSet.ID, ExamType = exam.ExamType, ExamDataFileName = exam.DataFileName, Grade = resultsControl.Grade });
+                    context.SaveChanges();
+                }
             };
 
             resultsControl.Show();
@@ -315,12 +322,7 @@ namespace UPDRS
         {
             var exam = RunningExams[ActiveExamIndex];
 
-            // Save completed exam to DB
-            using (var context = new UpdrsContext())
-            {
-                context.Exams.Add(new UPDRS.Model.Exam() { ExamSetID = ActiveExamSet.ID, ExamType = exam.ExamType, ExamDataFileName = exam.DataFileName });
-                context.SaveChanges();
-            }
+            
 
             // Show results view
             ActivePage = PrepareExamResultsUserControl(exam);

@@ -6,6 +6,7 @@ namespace UPDRS.Model
         public int ID { get; set; }
         public string ExamDataFileName { get; set; }
         public ExamType ExamType { get; set; }
+        public double Grade { get; set; }
 
         #region Navigation
 

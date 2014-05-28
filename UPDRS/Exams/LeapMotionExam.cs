@@ -29,7 +29,7 @@ namespace UPDRS.Exams
 
             if (RecordHands)
             {
-                for (int i = 0; i < frame.Hands.Count; i--)
+                for (int i = 0; i < frame.Hands.Count; i++)
                 {
                     var hand = frame.Hands[i];
                     var handData = new LeapHandData()

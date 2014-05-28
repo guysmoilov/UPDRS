@@ -56,8 +56,6 @@ namespace UPDRS.LeapMotion
 
         public override void OnFrame(Controller LeapController)
         {
-            base.OnFrame(LeapController);
-
             CallAction<Controller>(OnLeapFrame, LeapController);
         }
 

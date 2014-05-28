@@ -15,12 +15,13 @@ namespace UPDRS.Exams
             Description = "Place your hands in the air above the Leap Motion Sensor and try not to move them for the duration of the test.";
             DataFolder += "TremorAtActivityExam\\";
 
-            // TODO: Load images
-
+            InfographicLeft = LoadImage("leap_tremor_left.png");
+            InfographicRight = LoadImage("leap_tremor_right.png");
         }
 
         public override double CalculateGrade()
         {
+            // TODO: Implement
             throw new NotImplementedException();
         }
     }

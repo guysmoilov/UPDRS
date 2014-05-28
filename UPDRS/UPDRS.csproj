@@ -287,6 +287,8 @@
     <Resource Include="Images\SitStandRight.png" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Images\leap_tremor_left.png" />
+    <Resource Include="Images\leap_tremor_right.png" />
     <Content Include="Leap.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

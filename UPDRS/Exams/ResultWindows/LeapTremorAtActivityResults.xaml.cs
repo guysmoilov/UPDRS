@@ -20,14 +20,26 @@ namespace UPDRS.Exams.ResultWindows
     /// </summary>
     public partial class LeapTremorAtActivityResults : ExamResultsUserControl
     {
+        public override event Action CalculationFinished;
+        public override event Action Close;
+
+        public LeapTremorAtActivityExam Exam { get; set; }
+
         public LeapTremorAtActivityResults(LeapTremorAtActivityExam exam)
         {
+            Exam = exam;
             InitializeComponent();
         }
 
         public override void Show()
         {
-            throw new NotImplementedException();
+            this.Grade = 2;
+            CallAction(CalculationFinished);
+        }
+
+        private void CloseButton_Click(object sender, RoutedEventArgs e)
+        {
+            CallAction(Close);
         }
     }
 }

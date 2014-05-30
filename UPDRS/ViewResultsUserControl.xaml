@@ -4,16 +4,68 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:updrs="clr-namespace:UPDRS"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800"
+             DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>        
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="7*"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         
-            
+        <Button Name="BackButton" Grid.Column="0" Style="{StaticResource Style_RoundButton}" Content="Back" Click="BackButton_Click"/>
+
+        <Grid Grid.Column="1">
+            <Grid.Background>
+                <SolidColorBrush Color="#FF337EA0" Opacity="0.25"/>
+            </Grid.Background>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="10*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Name="SelectAllButton" Grid.Column="1" Grid.Row="1" Content="Select All" Click="SelectAllButton_Click"/>
+            <Button Name="SelectNoneButton" Grid.Column="3" Grid.Row="1" Content="Select None" Click="SelectNoneButton_Click"/>
+            <xctk:CheckListBox Name="ExamTypesChecklist" Grid.ColumnSpan="4" Grid.Row="2"
+                               ItemsSource="{Binding Path=ExamTypes}" SelectedItemsOverride="{Binding Path=SelectedExams}"
+                               DisplayMemberPath="Header"
+                               BorderThickness="0" Background="Transparent">
+                <xctk:CheckListBox.ItemContainerStyle>
+                    <Style TargetType="xctk:SelectorItem">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="FontSize" Value="24"/>
+                        <Setter Property="Padding" Value="2"/>
+                    </Style>
+                </xctk:CheckListBox.ItemContainerStyle>
+            </xctk:CheckListBox>
+
+            <Label Grid.Row="3" Grid.Column="0" Content="From:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="24"/>
+            <xctk:DateTimePicker Name="FromDateBox" Grid.Row="3" Grid.Column="1"
+                                 Value="{Binding Path=FromDate}" TimeFormat="Custom" 
+                                 TimeFormatString="dd-MM-yyyy" Format="ShortDate"/>
+
+            <Label Grid.Row="3" Grid.Column="2" Content="To:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="24"/>
+            <xctk:DateTimePicker Name="ToDateBox" Grid.Row="3" Grid.Column="3"
+                                 Value="{Binding Path=ToDate}" TimeFormat="Custom" 
+                                 TimeFormatString="dd-MM-yyyy" Format="ShortDate"/>
+
+        </Grid>
+        
+        <Button Name="ViewButton" Grid.Column="2" Style="{StaticResource Style_RoundButton}" Content="View" Click="ViewButton_Click"/>
     </Grid>
 </updrs:MyUserControl>

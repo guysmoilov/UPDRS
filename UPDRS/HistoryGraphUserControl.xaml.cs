@@ -23,11 +23,15 @@ namespace UPDRS
     {
         public IEnumerable<Button> HoverButtons;
 
-        public HistoryGraphUserControl(DateTime fromDate, DateTime toDate, List<ExamType> examTypes)
+        public HistoryGraphUserControl(DateTime fromDate, DateTime toDate, IEnumerable<ExamType> examTypes)
         {
             InitializeComponent();
 
             // TODO: Load grades from UpdrsContext, organize in graph
+            HoverButtons = new List<Button>()
+            {
+                BackButton
+            };
         }
 
         public event Action Back;

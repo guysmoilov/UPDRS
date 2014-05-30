@@ -149,6 +149,9 @@
       <DependentUpon>LeapTremorAtActivityResults.xaml</DependentUpon>
     </Compile>
     <Compile Include="Exams\Sensors.cs" />
+    <Compile Include="HistoryGraphUserControl.xaml.cs">
+      <DependentUpon>HistoryGraphUserControl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Kinect\KinectService.cs" />
     <Compile Include="Kinect\SkeletonDrawing.cs" />
     <Compile Include="LeapMotion\LeapMotionService.cs" />
@@ -180,6 +183,7 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Exams\ResultWindows\LeapTremorAtActivityResults.xaml">
+    <Page Include="HistoryGraphUserControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

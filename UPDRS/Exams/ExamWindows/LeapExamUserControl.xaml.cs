@@ -113,6 +113,7 @@ namespace UPDRS.Exams
 
                         // display graph
                         //new ResultWindow(CurrentExam).Show();
+                        //Exam.ReadData();
                         CallAction(ExamFinished);
                     }
 

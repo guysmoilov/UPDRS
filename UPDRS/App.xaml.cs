@@ -16,6 +16,7 @@ namespace UPDRS
     {
         protected override void OnStartup(StartupEventArgs e)
         {
+                       
             base.OnStartup(e);
 
             // This is so entity framework finds UPDRS.mdf

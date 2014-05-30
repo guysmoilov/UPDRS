@@ -159,7 +159,7 @@ namespace UPDRS.Exams
                         Exam.SaveData();
 
                         // display graph
-                        //new ResultWindow(CurrentExam).Show();
+                       // new ResultWindow(CurrentExam).Show();
                         CallAction(ExamFinished);
                     }
 

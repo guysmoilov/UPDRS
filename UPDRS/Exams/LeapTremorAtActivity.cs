@@ -25,7 +25,18 @@ namespace UPDRS.Exams
         public override double CalculateGrade()
         {
             // TODO: Implement
-            throw new NotImplementedException();
+            //throw new NotImplementedException();
+            // set filtered data
+            //ICollection<LeapFrameData> data = ExamData.Where(d => ExamData.Contains(d.JointType)).ToList();
+            double PitchSumLeft = 0;
+            double PitchSumRight = 0;
+            for ( int i = 2; i < ExamData.Count();i++ )
+            {
+                PitchSumLeft += Math.Abs(ExamData.ElementAt(i).HandsData[0].Pitch - ExamData.ElementAt(i - 1).HandsData[0].Pitch);
+                PitchSumRight += Math.Abs(ExamData.ElementAt(i).HandsData[0].Pitch - ExamData.ElementAt(i - 1).HandsData[0].Pitch);
+            }
+            return PitchSumLeft + PitchSumRight;
         }
     }
 }
+    

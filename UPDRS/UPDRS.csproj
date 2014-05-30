@@ -182,7 +182,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Exams\ResultWindows\LeapTremorAtActivityResults.xaml">
+    <Page Include="Exams\ResultWindows\LeapTremorAtActivityResults.xaml"/>
     <Page Include="HistoryGraphUserControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

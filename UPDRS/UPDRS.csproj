@@ -121,6 +121,9 @@
     </Compile>
     <Compile Include="Exams\ResultWindows\ExamResultsUserControl.cs" />
     <Compile Include="Exams\Sensors.cs" />
+    <Compile Include="HistoryGraphUserControl.xaml.cs">
+      <DependentUpon>HistoryGraphUserControl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Kinect\KinectService.cs" />
     <Compile Include="Kinect\SkeletonDrawing.cs" />
     <Compile Include="MainMenuUserControl.xaml.cs">
@@ -147,6 +150,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Exams\ResultWindows\KinectSitStandResults.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="HistoryGraphUserControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

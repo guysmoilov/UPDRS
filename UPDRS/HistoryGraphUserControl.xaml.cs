@@ -30,26 +30,6 @@ namespace UPDRS
             // TODO: Load grades from UpdrsContext, organize in graph
         }
 
-        #region CallAction
-
-        protected void CallAction(Action action)
-        {
-            if (action != null)
-            {
-                action();
-            }
-        }
-
-        protected void CallAction<T>(Action<T> action, T param)
-        {
-            if (action != null)
-            {
-                action(param);
-            }
-        }
-
-        #endregion
-
         public event Action Back;
 
         private void BackButton_Click(object sender, RoutedEventArgs e)

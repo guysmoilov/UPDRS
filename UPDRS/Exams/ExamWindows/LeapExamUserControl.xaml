@@ -8,7 +8,6 @@
              d:DesignHeight="1080" d:DesignWidth="1920"
              DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Grid>
-        <Label HorizontalAlignment="Center" VerticalAlignment="Center" Content="Not implemented yet!" FontSize="36"/>
         <TextBox x:Name="tbTime" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="20"
                  Background="Transparent" BorderThickness="0" FontSize="32" FontWeight="Bold" Foreground="Red"/>
         <Grid>
@@ -19,6 +18,13 @@
             </Grid.ColumnDefinitions>
             <Image Name="ImgInfographic_Left" Grid.Column="0" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicLeft}"/>
             <Image Name="ImgInfographic_Right" Grid.Column="2" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicRight}"/>
+            
+            <Canvas Name="HandCanvas" Grid.Column="1">
+                <Image Name="LeftHand" Source="{StaticResource Img_LeftHand}" Visibility="{Binding Path=LeftHandVisible}" Width="50" Height="50"
+                   Canvas.Top="{Binding Path=LeftHandTop, FallbackValue=100}" Canvas.Left="{Binding Path=LeftHandLeft, FallbackValue=100}"/>
+                <Image Name="RightHand" Source="{StaticResource Img_RightHand}" Visibility="{Binding Path=RightHandVisible}" Width="50" Height="50"
+                   Canvas.Top="{Binding Path=RightHandTop, FallbackValue=100}" Canvas.Left="{Binding Path=RightHandLeft, FallbackValue=500}"/>
+            </Canvas>
         </Grid>
     </Grid>
 </updrs_exams:ExamUserControl>

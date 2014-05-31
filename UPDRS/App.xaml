@@ -3,6 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Application.Resources>
 
+        <BitmapImage x:Key="Img_RightHand" UriSource="Images\RightHand.png"/>
+        <BitmapImage x:Key="Img_LeftHand" UriSource="Images\LeftHand.png"/>
         <BitmapImage x:Key="Img_SentorLogo" UriSource="Images\sentor_logo.png"/>
         <BitmapImage x:Key="Img_KinectLogo" UriSource="Images\kinect_logo.png"/>
         <BitmapImage x:Key="Img_LeapLogo" UriSource="Images\leap_motion_logo.png"/>

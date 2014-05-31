@@ -31,10 +31,26 @@ namespace UPDRS.Exams
         public LeapMotionService LeapService { get; set; }
         private bool bFlag = false;
 
+        #region VM
+
+        public Visibility LeftHandVisible { get; set; }
+        public double LeftHandTop { get; set; }
+        public double LeftHandLeft { get; set; }
+
+        public Visibility RightHandVisible { get; set; }
+        public double RightHandTop { get; set; }
+        public double RightHandLeft { get; set; }
+
+        #endregion
+
         public LeapExamUserControl(LeapMotionExam Exam, LeapMotionService leapService)
         {
             this.Exam = Exam;
             this.LeapService = leapService;
+            
+            LeftHandVisible = System.Windows.Visibility.Collapsed;
+            RightHandVisible = System.Windows.Visibility.Collapsed;
+
             leapService.OnLeapFrame += leapService_OnLeapFrame;
 
             InitializeComponent();
@@ -48,8 +64,9 @@ namespace UPDRS.Exams
 
             Leap.Frame frame = controller.Frame();
 
-            // TODO: Draw hands to the screen here (you will have to use dispatcher!)
-            if (twoHands(frame))
+            DrawHands(controller);
+
+            if (twoHands(frame)) // TODO: Save frame even if there are not two hands
             {
                 //first = left, second = right
 
@@ -59,6 +76,47 @@ namespace UPDRS.Exams
 
                 Exam.RecordData(frame, sw.Elapsed); 
             }
+        }
+
+        void DrawHands(Controller controller)
+        {
+            var frame = controller.Frame();
+            var hands = frame.Hands;
+
+            if (hands.Count > 0)
+            {
+                var leftHand = hands.Leftmost;
+                LeftHandVisible = Visibility.Visible;
+
+                var normalizedLeft = LeapService.GetNormalizedX(leftHand.PalmPosition.x);
+                LeftHandLeft = normalizedLeft * HandCanvas.ActualWidth;
+
+                var normalizedTop = LeapService.GetNormalizedY(leftHand.PalmPosition.y);
+                LeftHandTop = (1 - normalizedTop) * HandCanvas.ActualHeight;
+
+                if (hands.Count > 1)
+                {
+                    var rightHand = hands.Rightmost;
+                    RightHandVisible = System.Windows.Visibility.Visible;
+
+                    normalizedLeft = LeapService.GetNormalizedX(rightHand.PalmPosition.x);
+                    RightHandLeft = normalizedLeft * HandCanvas.ActualWidth;
+
+                    normalizedTop = LeapService.GetNormalizedY(rightHand.PalmPosition.y);
+                    RightHandTop = (1 - normalizedTop) * HandCanvas.ActualHeight;
+                }
+                else
+                {
+                    RightHandVisible = Visibility.Collapsed;
+                }
+            }
+            else
+            {
+                LeftHandVisible = Visibility.Collapsed;
+                RightHandVisible = Visibility.Collapsed;
+            }
+
+            NotifyPropertyChanged();
         }
 
         public bool twoHands(Leap.Frame frame)

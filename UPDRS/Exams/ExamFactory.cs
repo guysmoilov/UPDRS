@@ -33,9 +33,6 @@ namespace UPDRS.Exams
                 case Model.ExamType.LeapTremorAtActivity:
                     exam = new LeapTremorAtActivityExam();
                     break;
-                case Model.ExamType.LeapPinchFingers:
-                    exam = new LeapPinchFingersExam();
-                    break;
                 case UPDRS.Model.ExamType.KinectSitStand:
                     exam = new KinectSitStandExam();
                     break;
@@ -74,9 +71,6 @@ namespace UPDRS.Exams
                     break;
                 case UPDRS.Model.ExamType.KinectSitStand:
                     return new KinectSitStandResults((KinectSitStandExam)exam);
-                    break;
-                case UPDRS.Model.ExamType.LeapPinchFingers:
-                    throw new ArgumentException("Unkown sensor type: " + exam.Sensor);
                     break;
                 default:
                     throw new ArgumentException("Unkown sensor type: " + exam.Sensor);                    

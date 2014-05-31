@@ -139,7 +139,6 @@
     <Compile Include="Exams\KinectSitStandExam.cs" />
     <Compile Include="Exams\LeapMotionExam.cs" />
     <Compile Include="Exams\KinectExam.cs" />
-    <Compile Include="Exams\LeapPinchFingersExam.cs" />
     <Compile Include="Exams\LeapTremorAtActivity.cs" />
     <Compile Include="Exams\ResultWindows\KinectSitStandResults.xaml.cs">
       <DependentUpon>KinectSitStandResults.xaml</DependentUpon>
@@ -182,7 +181,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Exams\ResultWindows\LeapTremorAtActivityResults.xaml"/>
+    <Page Include="Exams\ResultWindows\LeapTremorAtActivityResults.xaml" />
     <Page Include="HistoryGraphUserControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

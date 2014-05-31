@@ -260,13 +260,12 @@ namespace UPDRS
             // Main menu event handlers
             mainMenu.NewExamClicked += delegate()
             {
-                //TODO: Switch to new exam user control
                 ActivePage = PrepareNewExamSetUserControl();
             };
 
             mainMenu.ViewResultsClicked += delegate()
             {
-                //TODO: Switch to view results user control
+                ActivePage = PrepareViewResultsUserControl();
             };
 
             mainMenu.ViewResultsClicked += delegate()
@@ -289,6 +288,38 @@ namespace UPDRS
             HoverButtons = mainMenu.HoverButtons;
 
             return mainMenu;
+        }
+
+        protected UIElement PrepareViewResultsUserControl()
+        {
+            var results = new ViewResultsUserControl();
+
+            results.Back += () => ActivePage = PrepareMainMenu();
+            results.View += () =>
+                {
+                    var examTypes = from exam in results.SelectedExams select exam.ExamType;
+                    var fromDate = results.FromDate;
+                    var toDate = results.ToDate;
+
+                    ActivePage = PrepareHistoryGraphUserControl(fromDate, toDate, examTypes);
+                };
+
+            selected = null;
+            HoverButtons = results.HoverButtons;
+
+            return results;
+        }
+
+        protected UIElement PrepareHistoryGraphUserControl(DateTime fromDate, DateTime toDate, IEnumerable<UPDRS.Model.ExamType> examTypes)
+        {
+            var history = new HistoryGraphUserControl(fromDate, toDate, examTypes, ActiveUser);
+
+            history.Back += () => ActivePage = PrepareViewResultsUserControl();
+
+            selected = null;
+            HoverButtons = history.HoverButtons;
+
+            return history;
         }
 
         protected int ActiveExamIndex { get; set; }

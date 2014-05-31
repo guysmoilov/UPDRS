@@ -18,6 +18,16 @@
         
         <Button Name="BackButton" Style="{StaticResource Style_RoundButton}" Content="Back" Grid.Row="0" Grid.Column="0"
                 Click="BackButton_Click"/>
-        <d3:ChartPlotter Name="HistoryGraph" Grid.Row="0" Grid.Column="1"/>
+        <d3:TimeChartPlotter Name="HistoryGraph" Grid.Row="0" Grid.Column="1" Background="Transparent">
+            <d3:Header Content="Grade history"/>
+            <d3:HorizontalAxis>
+                <d3:DateTimeAxis Name="DateAxis"/>
+            </d3:HorizontalAxis>
+            <d3:VerticalAxis>
+                <d3:VerticalIntegerAxis/>
+            </d3:VerticalAxis>
+            <d3:HorizontalAxisTitle Content="Exam date"/>
+            <d3:VerticalAxisTitle Content="Grade"/>
+        </d3:TimeChartPlotter>
     </Grid>
 </updrs:MyUserControl>

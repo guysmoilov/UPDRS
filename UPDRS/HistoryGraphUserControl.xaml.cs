@@ -62,8 +62,7 @@ namespace UPDRS
             EnumerableDataSource<DateTime> dateAxis = new EnumerableDataSource<DateTime>(Averages.Keys);
             EnumerableDataSource<double> yAxis = new EnumerableDataSource<double>(from kv in Averages select kv.Value);
 
-            DateTime minDate = Averages.Keys.Min();
-            dateAxis.SetXMapping(x => (x - minDate).Days);
+            dateAxis.SetXMapping(x => DateAxis.ConvertToDouble(x));
             yAxis.SetYMapping(y => y);
 
             CompositeDataSource avgGraph = new CompositeDataSource(dateAxis, yAxis);

@@ -57,12 +57,12 @@
             <Label Grid.Row="3" Grid.Column="0" Content="From:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="24"/>
             <xctk:DateTimePicker Name="FromDateBox" Grid.Row="3" Grid.Column="1"
                                  Value="{Binding Path=FromDate}" TimeFormat="Custom" 
-                                 TimeFormatString="dd-MM-yyyy" Format="ShortDate"/>
+                                 TimeFormatString="dd-MM-yyyy" Format="Custom" FormatString="dd-MMM-yyyy"/>
 
             <Label Grid.Row="3" Grid.Column="2" Content="To:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="24"/>
             <xctk:DateTimePicker Name="ToDateBox" Grid.Row="3" Grid.Column="3"
                                  Value="{Binding Path=ToDate}" TimeFormat="Custom" 
-                                 TimeFormatString="dd-MM-yyyy" Format="ShortDate"/>
+                                 TimeFormatString="dd-MM-yyyy" Format="Custom" FormatString="dd-MMM-yyyy"/>
 
         </Grid>
         

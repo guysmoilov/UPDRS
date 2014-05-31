@@ -312,7 +312,9 @@ namespace UPDRS
 
         protected UIElement PrepareHistoryGraphUserControl(DateTime fromDate, DateTime toDate, IEnumerable<UPDRS.Model.ExamType> examTypes)
         {
-            var history = new HistoryGraphUserControl(fromDate, toDate, examTypes);
+            var history = new HistoryGraphUserControl(fromDate, toDate, examTypes, ActiveUser);
+
+            history.Back += () => ActivePage = PrepareViewResultsUserControl();
 
             selected = null;
             HoverButtons = history.HoverButtons;

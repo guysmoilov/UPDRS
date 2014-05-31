@@ -63,8 +63,9 @@ namespace UPDRS.Exams.ResultWindows
         {
             //this.Grade = 2;
             Grade = Exam.CalculateGrade();
-            LeftHandAverage = Exam.ExamData.Where(r => r.HandsData != null && r.HandsData.Count > 0).Average(r => r.HandsData[0].Pitch);
-            RightHandAverage = Exam.ExamData.Where(r => r.HandsData != null && r.HandsData.Count > 1).Average(r => r.HandsData[1].Pitch);
+            var defaultFrameData = new LeapFrameData() { HandsData = new List<LeapHandData>() { new LeapHandData() { Pitch = 0 }, new LeapHandData() { Pitch = 0 } } };
+            LeftHandAverage = Exam.ExamData.DefaultIfEmpty(defaultFrameData).Where(r => r.HandsData != null && r.HandsData.Count > 0).DefaultIfEmpty(defaultFrameData).Average(r => r.HandsData[0].Pitch);
+            RightHandAverage = Exam.ExamData.DefaultIfEmpty(defaultFrameData).Where(r => r.HandsData != null && r.HandsData.Count > 1).DefaultIfEmpty(defaultFrameData).Average(r => r.HandsData[1].Pitch);
 
             ShowChart(Exam.ExamData);
             CallAction(CalculationFinished);

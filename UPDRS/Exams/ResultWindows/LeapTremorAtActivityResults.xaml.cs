@@ -26,6 +26,30 @@ namespace UPDRS.Exams.ResultWindows
 
         public LeapTremorAtActivityExam Exam { get; set; }
 
+        private double _leftHandAverage;
+
+        public double LeftHandAverage
+        {
+            get { return _leftHandAverage; }
+            set 
+            { 
+                _leftHandAverage = value;
+                NotifyPropertyChanged();
+            }
+        }
+
+        private double _rightHandAverage;
+
+        public double RightHandAverage
+        {
+            get { return _rightHandAverage; }
+            set 
+            { 
+                _rightHandAverage = value;
+                NotifyPropertyChanged();
+            }
+        }
+
         public LeapTremorAtActivityResults(LeapTremorAtActivityExam exam)
         {
             Exam = exam;
@@ -39,9 +63,10 @@ namespace UPDRS.Exams.ResultWindows
         {
             //this.Grade = 2;
             Grade = Exam.CalculateGrade();
-            double moveAverage = Exam.ExamData.Average(r => r.HandsData[0].Pitch);    
+            LeftHandAverage = Exam.ExamData.Where(r => r.HandsData != null && r.HandsData.Count > 0).Average(r => r.HandsData[0].Pitch);
+            RightHandAverage = Exam.ExamData.Where(r => r.HandsData != null && r.HandsData.Count > 1).Average(r => r.HandsData[1].Pitch);
 
-            ShowChart(Exam.ExamData, moveAverage, -0.2);
+            ShowChart(Exam.ExamData);
             CallAction(CalculationFinished);
         }
 
@@ -106,7 +131,7 @@ namespace UPDRS.Exams.ResultWindows
             public event EventHandler Changed;
         }
 
-        protected void ShowChart(ICollection<LeapFrameData> filteredExamData, double Optimal, double LowerThreshold)
+        protected void ShowChart(ICollection<LeapFrameData> filteredExamData)
         {
             ClearLines();
 
@@ -117,43 +142,41 @@ namespace UPDRS.Exams.ResultWindows
             Plotter.Viewport.Restrictions.Add(restr);
 
             List<int> xAxisSource = new List<int>();
-            List<double> yAxisSource = new List<double>();
-            List<double> yAxisUpperThreshold = new List<double>();
-            List<double> yAxisLowerThreshold = new List<double>();
+            List<double> leftHandPitch = new List<double>();
+            List<double> rightHandPitch = new List<double>();
 
             int i = 0;
 
             foreach (LeapFrameData frameData in filteredExamData)
             {
                 xAxisSource.Add(i);
-                yAxisSource.Add(frameData.HandsData[0].Pitch);
-                yAxisUpperThreshold.Add(Optimal);
-                yAxisLowerThreshold.Add(frameData.HandsData[1].Pitch);
+                if (frameData.HandsData != null && frameData.HandsData.Count > 0)
+                {
+                    leftHandPitch.Add(frameData.HandsData[0].Pitch);
+                    if (frameData.HandsData.Count > 1)
+                    {
+                        rightHandPitch.Add(frameData.HandsData[1].Pitch);  
+                    }
+                }
                 i++;
             }
 
             var xEnumSrc = new EnumerableDataSource<int>(xAxisSource);
-            var yEnumSrc = new EnumerableDataSource<double>(yAxisSource);
-            var yEnumUpperThreshold = new EnumerableDataSource<double>(yAxisUpperThreshold);
-            var yEnumLowerThreshold = new EnumerableDataSource<double>(yAxisLowerThreshold);
+            var leftEnumSrc = new EnumerableDataSource<double>(leftHandPitch);
+            var rightEnumSrc = new EnumerableDataSource<double>(rightHandPitch);
 
             //set the mappings
-
             xEnumSrc.SetXMapping(x => x);
-            yEnumSrc.SetYMapping(y => y);
-            yEnumUpperThreshold.SetYMapping(y => y);
-            yEnumLowerThreshold.SetYMapping(y => y);
+            leftEnumSrc.SetYMapping(y => y);
+            rightEnumSrc.SetYMapping(y => y);
 
             //combine into CompositeDataSource
-            CompositeDataSource compositeSource = new CompositeDataSource(xEnumSrc, yEnumSrc);
-            CompositeDataSource compositeUpperThreshold = new CompositeDataSource(xEnumSrc, yEnumUpperThreshold);
-            CompositeDataSource compositeLowerThreshold = new CompositeDataSource(xEnumSrc, yEnumLowerThreshold);
+            CompositeDataSource leftCompositeSource = new CompositeDataSource(xEnumSrc, leftEnumSrc);
+            CompositeDataSource rightCompositeSource = new CompositeDataSource(xEnumSrc, rightEnumSrc);
 
             //draw the graph
-            Plotter.AddLineGraph(compositeSource, Brushes.Blue.Color, 3, "Left Hand - Pitch");
-            Plotter.AddLineGraph(compositeUpperThreshold, Brushes.Red.Color, 3, "Optimal");
-            Plotter.AddLineGraph(compositeLowerThreshold, Brushes.Green.Color, 3, "Right Hand - Pitch");
-
+            Plotter.AddLineGraph(leftCompositeSource, Brushes.Blue.Color, 3, "Left Hand - Pitch");
+            Plotter.AddLineGraph(rightCompositeSource, Brushes.Green.Color, 3, "Right Hand - Pitch");
         }
 
         #endregion

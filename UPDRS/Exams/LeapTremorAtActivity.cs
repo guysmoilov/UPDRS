@@ -32,8 +32,15 @@ namespace UPDRS.Exams
             double PitchSumRight = 0;
             for ( int i = 2; i < ExamData.Count();i++ )
             {
-                PitchSumLeft += Math.Abs(ExamData.ElementAt(i).HandsData[0].Pitch - ExamData.ElementAt(i - 1).HandsData[0].Pitch);
-                PitchSumRight += Math.Abs(ExamData.ElementAt(i).HandsData[0].Pitch - ExamData.ElementAt(i - 1).HandsData[0].Pitch);
+                if (ExamData.ElementAt(i).HandsData != null && ExamData.ElementAt(i - 1).HandsData != null &&
+                    ExamData.ElementAt(i).HandsData.Count > 0 && ExamData.ElementAt(i - 1).HandsData.Count > 0)
+                {
+                    PitchSumLeft += Math.Abs(ExamData.ElementAt(i).HandsData[0].Pitch - ExamData.ElementAt(i - 1).HandsData[0].Pitch);
+                    if (ExamData.ElementAt(i).HandsData.Count > 1 && ExamData.ElementAt(i - 1).HandsData.Count > 1)
+                    {
+                        PitchSumRight += Math.Abs(ExamData.ElementAt(i).HandsData[1].Pitch - ExamData.ElementAt(i - 1).HandsData[1].Pitch);  
+                    }
+                }
             }
             return PitchSumLeft + PitchSumRight;
         }

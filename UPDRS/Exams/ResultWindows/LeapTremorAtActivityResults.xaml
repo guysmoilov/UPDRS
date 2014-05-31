@@ -21,7 +21,10 @@
             <ColumnDefinition Width="3*"/>
         </Grid.ColumnDefinitions>
         <d3:ChartPlotter Name="Plotter" Background="Transparent" 
-                         LegendVisible="False" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" Grid.RowSpan="4"/>
+                         LegendVisible="False" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" Grid.RowSpan="4">
+            <d3:HorizontalLine Stroke="Red" Value="{Binding Path=LeftHandAverage}" Name="LeftHandAvgGraph"/>
+            <d3:HorizontalLine Stroke="Purple" Value="{Binding Path=RightHandAverage}" Name="RightHandAvgGraph"/>
+        </d3:ChartPlotter>
         <Label Name="lblGrade" HorizontalAlignment="Left" Grid.Column="1" Grid.Row="1" VerticalAlignment="Top" FontSize="22" FontWeight="Bold"
                Content="{Binding Path=Grade, FallbackValue=3.14}" ContentStringFormat="Grade: {0}"/>
 

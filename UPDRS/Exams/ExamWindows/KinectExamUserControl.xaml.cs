@@ -29,6 +29,7 @@ namespace UPDRS.Exams
         public KinectService KinectService { get; set; }
         public KinectSensor Kinect { get; set; }
         public Skeleton[] FrameSkeletons { get; set; }
+        public int PrimarySkeletonId { get; set; }
 
         /// <summary>
         /// The skeletons drawn on the scene.
@@ -40,13 +41,21 @@ namespace UPDRS.Exams
         {
             // use flag not to track movements, on timer flag will change to true.
             if (bFlag == false) return;
+
+            // Initialize primary skeleton
+            if (PrimarySkeletonId == -1)
+            {
+                PrimarySkeletonId = KinectService.GetPrimarySkeleton(FrameSkeletons).TrackingId;
+            }
             
-            // Retrieves Skeleton objects with Tracked state
-            var trackedSkeletons = FrameSkeletons.Where(s => s.TrackingState == SkeletonTrackingState.Tracked);
+            // Retrieves the primary skeleton
+            var trackedSkeletons = FrameSkeletons.Where(s => s.TrackingId == PrimarySkeletonId);
 
             // By default, assume all the drawn skeletons are inactive
             foreach (SkeletonDrawing skeleton in drawnSkeletons.Values)
+            {
                 skeleton.Status = ActivityState.Inactive;
+            }
 
             foreach (Skeleton trackedSkeleton in trackedSkeletons)
             {
@@ -66,14 +75,12 @@ namespace UPDRS.Exams
                 // Update the drawing
                 foreach (Joint joint in trackedSkeleton.Joints)
                 {
-
                     // Transforms a SkeletonPoint to a ColorImagePoint
-                    //var colorPoint = Kinect.MapSkeletonPointToColor(joint.Position, Kinect.ColorStream.Format);
                     var colorPoint = Kinect.CoordinateMapper.MapSkeletonPointToColorPoint(joint.Position, Kinect.ColorStream.Format);
                     // Scale the ColorImagePoint position to the current window size
                     var point = new Point((int)colorPoint.X / 640.0 * this.ActualWidth, (int)colorPoint.Y / 480.0 * this.ActualHeight);
                     // update the position of that joint
-                    skeletonDrawing.Update(joint.JointType, point, joint.Position.Z);
+                    skeletonDrawing.Update(joint.JointType, point, joint.TrackingState == JointTrackingState.Tracked, joint.Position.Z); 
                 }
 
                 // Save the exam data
@@ -106,6 +113,7 @@ namespace UPDRS.Exams
             this.Kinect = KinectService.Kinect;
             this.Exam = exam;
             this.FrameSkeletons = service.FrameSkeletons;
+            this.PrimarySkeletonId = -1;
             KinectService.SkeletonFrameReady += Kinect_SkeletonFrameReady;
 
             InitializeComponent();

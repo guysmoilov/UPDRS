@@ -68,7 +68,7 @@ namespace UPDRS.Kinect
             Bones.Clear();
         }
 
-        public void Update(JointType jointType, Point point, float distance = 2.0f)
+        public void Update(JointType jointType, Point point, bool displayJoint, float distance = 2.0f)
         {
             if (Status == ActivityState.Erased)
             {
@@ -82,6 +82,9 @@ namespace UPDRS.Kinect
             ellipse.Width = ellipse.Height = JOINT_WIDTH * (2.0f / distance != 0 ? distance : 2.0f);
 
             Canvas.SetZIndex(ellipse, 5000 - (int)distance * 1000);
+
+            // Hide the ellipse if we don't want to show the joint
+            ellipse.Visibility = displayJoint ? Visibility.Visible : Visibility.Hidden;
 
             Canvas.SetTop(Joints[jointType], (point.Y - Joints[jointType].Height / 2));
             Canvas.SetLeft(Joints[jointType], (point.X - Joints[jointType].Width / 2));
@@ -99,6 +102,9 @@ namespace UPDRS.Kinect
                     line.X2 = point.X;
                     line.Y2 = point.Y;
                 }
+
+                // Hide the line if we don't want to show the joint
+                line.Visibility = displayJoint ? Visibility.Visible : Visibility.Hidden;
             }
         }
 

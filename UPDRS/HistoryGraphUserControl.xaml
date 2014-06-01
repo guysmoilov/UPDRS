@@ -10,24 +10,29 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="4*"/>
+            <RowDefinition Height="3*"/>
+            <RowDefinition Height="4*"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="5*"/>
+            <ColumnDefinition Width="10*"/>
+            <ColumnDefinition Width="3*"/>
         </Grid.ColumnDefinitions>
         
-        <Button Name="BackButton" Style="{StaticResource Style_RoundButton}" Content="Back" Grid.Row="0" Grid.Column="0"
+        <Button Name="BackButton" Style="{StaticResource Style_RoundButton}" Content="Back" Grid.Row="2" Grid.Column="2"
                 Click="BackButton_Click"/>
-        <d3:TimeChartPlotter Name="HistoryGraph" Grid.Row="0" Grid.Column="1" Background="Transparent">
-            <d3:Header Content="Grade history"/>
+        <d3:TimeChartPlotter Name="HistoryGraph" Grid.Row="1" Grid.Column="1" Grid.RowSpan="3" Background="Transparent">
+            <d3:Header Content="Grade history" FontSize="30"/>
             <d3:HorizontalAxis>
                 <d3:DateTimeAxis Name="DateAxis"/>
             </d3:HorizontalAxis>
             <d3:VerticalAxis>
                 <d3:VerticalIntegerAxis/>
             </d3:VerticalAxis>
-            <d3:HorizontalAxisTitle Content="Exam date"/>
-            <d3:VerticalAxisTitle Content="Grade"/>
+            <d3:HorizontalAxisTitle Content="Exam date" FontSize="26"/>
+            <d3:VerticalAxisTitle Content="Grade" FontSize="26"/>
         </d3:TimeChartPlotter>
     </Grid>
 </updrs:MyUserControl>

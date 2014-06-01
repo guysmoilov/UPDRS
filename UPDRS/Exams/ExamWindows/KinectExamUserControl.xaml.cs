@@ -45,7 +45,8 @@ namespace UPDRS.Exams
             // Initialize primary skeleton
             if (PrimarySkeletonId == -1)
             {
-                PrimarySkeletonId = KinectService.GetPrimarySkeleton(FrameSkeletons).TrackingId;
+                Skeleton primary = KinectService.GetPrimarySkeleton(FrameSkeletons);
+                PrimarySkeletonId = primary == null ? -1 : primary.TrackingId;
             }
             
             // Retrieves the primary skeleton

@@ -33,6 +33,9 @@ namespace UPDRS
             ExamTypes = new ObservableCollection<ExamBase>(new ExamFactory().GetAllExams());
             SelectedExams = new ObservableCollection<ExamBase>();
 
+            FromDate = DateTime.Parse("01/01/2014");
+            ToDate = DateTime.Parse("01/01/2015");
+
             InitializeComponent();
 
             HoverButtons = new List<Button>()

@@ -58,12 +58,12 @@
 
             <Label Grid.Row="3" Grid.Column="0" Content="From:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="24"/>
             <xctk:DateTimePicker Name="FromDateBox" Grid.Row="3" Grid.Column="1"
-                                 Value="{Binding Path=FromDate}" TimeFormat="Custom" 
+                                 Value="{Binding Path=FromDate, FallbackValue=01/01/2001}" TimeFormat="Custom" CultureInfo="en-US"
                                  TimeFormatString="dd-MM-yyyy" Format="Custom" FormatString="dd-MMM-yyyy"/>
 
             <Label Grid.Row="3" Grid.Column="2" Content="To:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="24"/>
             <xctk:DateTimePicker Name="ToDateBox" Grid.Row="3" Grid.Column="3"
-                                 Value="{Binding Path=ToDate}" TimeFormat="Custom" 
+                                 Value="{Binding Path=ToDate, FallbackValue=01/01/2001}" TimeFormat="Custom" CultureInfo="en-US"
                                  TimeFormatString="dd-MM-yyyy" Format="Custom" FormatString="dd-MMM-yyyy"/>
 
         </Grid>

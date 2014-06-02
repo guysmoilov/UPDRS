@@ -66,16 +66,7 @@ namespace UPDRS.Exams
 
             DrawHands(controller);
 
-            if (twoHands(frame)) // TODO: Save frame even if there are not two hands
-            {
-                //first = left, second = right
-
-                HandList hands = frame.Hands;
-                Hand firstHand = hands.Leftmost;
-                Hand secondHand = hands.Rightmost;
-
-                Exam.RecordData(frame, sw.Elapsed); 
-            }
+            Exam.RecordData(frame, sw.Elapsed); 
         }
 
         void DrawHands(Controller controller)

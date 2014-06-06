@@ -299,6 +299,9 @@
   <ItemGroup>
     <Resource Include="Images\leap_tremor_left.png" />
     <Resource Include="Images\leap_tremor_right.png" />
+    <Resource Include="Images\goOff.png" />
+    <Resource Include="Images\login-bg.jpg" />
+    <Resource Include="Images\goOn.png" />
     <Content Include="Leap.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

@@ -36,10 +36,10 @@ namespace UPDRS.DAL
         {
             var users = new List<User>() 
             { 
-                new User() {Name="Sasi", BirthDate=DateTime.Parse("05/11/1990")},
-                new User() {Name="Hummus", BirthDate=DateTime.Parse("06/11/1990")},
-                new User() {Name="Linda", BirthDate=DateTime.Parse("07/11/1990")},
-                new User() {Name="Hushi", BirthDate=DateTime.Parse("08/11/1990")}
+                new User() {Name="Sasi", Age=45},
+                new User() {Name="Hummus", Age=33},
+                new User() {Name="Linda", Age=21},
+                new User() {Name="Hushi", Age=28}
             };
 
             context.Users.AddRange(users);

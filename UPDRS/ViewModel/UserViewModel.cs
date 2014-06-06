@@ -13,8 +13,8 @@ namespace UPDRS.ViewModel
         public virtual UpdrsContext UserContext { get; protected set; }
 
         public virtual string Name { get; set; }
-        public virtual DateTime BirthDate { get; set; }
-
+        //public virtual DateTime BirthDate { get; set; }
+        public virtual int Age { get; set; }
         public UserViewModel(UpdrsContext con)
         {
             UserContext = con;
@@ -22,7 +22,7 @@ namespace UPDRS.ViewModel
 
         public virtual void Save()
         {
-            UserContext.Users.Add(new User { Name = this.Name, BirthDate = this.BirthDate });
+            UserContext.Users.Add(new User { Name = this.Name, Age = this.Age });
             UserContext.SaveChanges();
         }
     }

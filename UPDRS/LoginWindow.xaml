@@ -10,60 +10,83 @@
         >
 
     <Window.Resources>
+        <ControlTemplate x:Key="TextBoxBaseControlTemplate" TargetType="{x:Type TextBoxBase}">
+            <Border Background="{TemplateBinding Background}" 
+                x:Name="Bd" BorderBrush="Gray"
+                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
+                <ScrollViewer x:Name="PART_ContentHost"/>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" TargetName="Bd"/>
+                    <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
+                </Trigger>
+                <Trigger Property="Width" Value="Auto">
+                    <Setter Property="MinWidth" Value="100"/>
+                </Trigger>
+                <Trigger Property="Height" Value="Auto">
+                    <Setter Property="MinHeight" Value="20"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
         <DataTemplate DataType="{x:Type model:User}">
             <TextBlock Name="UserItem" Text="{Binding Path=Name}" Cursor="Hand"/>
         </DataTemplate>
 
-        <ImageBrush x:Key="Brush_LoginBackground" ImageSource="Images\sentor_login_bg.png"/>
-        <ImageBrush x:Key="Brush_LoginButton" ImageSource="Images\sentor_login_button.png"/>
-        <BitmapImage x:Key="Img_LoginButton" UriSource="Images\sentor_login_button.png"/>
+        <ImageBrush x:Key="Brush_LoginBackground" ImageSource="Images\login-bg.jpg"/>
+        <ImageBrush x:Key="Brush_LoginButton" ImageSource="Images\goOn.png"/>
+        <BitmapImage x:Key="Img_LoginButton" UriSource="Images\goOn.png"/>
 
     </Window.Resources>
-    
+
     <Grid Background="{StaticResource Brush_LoginBackground}">
         <Grid.RowDefinitions>
             <RowDefinition Height="80"/>
-            <RowDefinition Height="100"/>
-            <RowDefinition Height="70"/>
+            <RowDefinition Height="90"/>
+            <RowDefinition Height="90"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="400"/>
-            <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="190"/>
+            <ColumnDefinition Width="250"/>
         </Grid.ColumnDefinitions>
-        
-        <Image Name="SentorLogo" Source="{StaticResource Img_SentorLogo}" 
-               Grid.Row="1" Grid.Column="1" Stretch="Uniform" HorizontalAlignment="Left"/>
 
-        <Grid Grid.Row="2" Grid.Column="1">
+        <Grid Grid.Row="2" Grid.Column="2">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="0"/>
+                <RowDefinition Height="25"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="25"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition/>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="210" />
+                <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <Label Grid.Row="0" Grid.Column="0" Content="Name:" Margin="0,5"/>
-            <TextBox Name="UserNameBox" Grid.Row="0" Grid.Column="1" Margin="0,5"
+            <TextBox Template="{StaticResource TextBoxBaseControlTemplate}" Name="UserNameBox" Grid.Row="1" Grid.Column="1" 
+                     FontFamily="./Fonts/#AvenirLTStd" FontSize="19" Foreground="Gray"
                      Text="{Binding Path=SelectedUser.Name}"/>
 
-            <Label Grid.Row="1" Grid.Column="0" Content="Birth Date:" Margin="0,5"/>
-            <xctk:DateTimePicker Name="UserDateBox" Grid.Row="1" Grid.Column="1" Margin="0,5"
+            <TextBox Template="{StaticResource TextBoxBaseControlTemplate}" Name="UserAgeBox" Grid.Row="3" Grid.Column="1" 
+                     FontFamily="./Fonts/#AvenirLTStd" FontSize="19" Foreground="Gray"
+                     Text="{Binding Path=SelectedUser.Age}"/>
+
+            <!--<xctk:DateTimePicker Name="UserDateBox" Grid.Row="3"  Grid.Column="1"
                                  Value="{Binding Path=SelectedUser.BirthDate}" TimeFormat="Custom" 
-                                 TimeFormatString="dd-MM-yyyy" Format="ShortDate"/>
+                                 FontFamily="./Fonts/#AvenirLTStd" FontSize="18"
+                                 TimeFormatString="dd-MM-yyyy" Format="ShortDate"/>-->
 
         </Grid>
 
-        <ListView Grid.Row="1" Grid.Column="2" Grid.RowSpan="2" Margin="10,0"
-                  ItemsSource="{Binding Path=AllUsers}" SelectionChanged="User_Selected" />
+        <!--<ListView Grid.Row="2" Grid.RowSpan="2" Margin="37,40,232,31"
+                  ItemsSource="{Binding Path=AllUsers}" SelectionChanged="User_Selected" />-->
 
-        <Button Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" VerticalAlignment="Top" Margin="10"
+        <Button Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="1" VerticalAlignment="Top" Margin="20"
                 Click="Login_Button_Click" Cursor="Hand" 
                 BorderThickness="0" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Image Source="{StaticResource Img_LoginButton}"/>
+            <Image Source="{StaticResource Img_LoginButton}" Height="65" Width="65"/>
         </Button>
 
     </Grid>

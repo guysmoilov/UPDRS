@@ -12,6 +12,7 @@
         <Style TargetType="Label">
             <Setter Property="HorizontalAlignment" Value="Left"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Width" Value="725"/>
             <Setter Property="FontSize" Value="32"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Margin" Value="5"/>
@@ -19,9 +20,15 @@
             <Setter Property="Effect" Value="{StaticResource Effect_Blur}"/>
             <Setter Property="Foreground" Value="{StaticResource Color_DefaultForeground}"/>
             <Setter Property="FontFamily" Value="./Fonts/AvenirLTStd-Roman.otf#Avenir LT Std 55 Roman"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
 
         <Style TargetType="Button">
+            <Setter Property="Width" Value="925"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Grid.Column" Value="2"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
@@ -30,36 +37,8 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
                         <Grid>
-                            <!--                            <Ellipse Fill="Gray" Stretch="Uniform" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Margin="20"/> -->
-                            <Ellipse Name="GlowingEllipse" Stretch="Uniform" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
-                                     Opacity="0">
-                                <Ellipse.Fill>
-                                    <RadialGradientBrush>
-                                        <GradientStop Color="White" Offset="0"/>
-                                        <GradientStop Color="Transparent" Offset="1"/>
-                                    </RadialGradientBrush>
-                                </Ellipse.Fill>
-                            </Ellipse>
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20"/>
                         </Grid>
-                        <ControlTemplate.Triggers>
-                            <EventTrigger RoutedEvent="MouseEnter">
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="GlowingEllipse" Storyboard.TargetProperty="Opacity"
-                                                         To="1" Duration="0:0:0:1"/>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </EventTrigger>
-                            <EventTrigger RoutedEvent="MouseLeave">
-                                <BeginStoryboard>
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="GlowingEllipse" Storyboard.TargetProperty="Opacity"
-                                                         To="0" Duration="0:0:0:1"/>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </EventTrigger>
-                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -77,35 +56,75 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="450"/>
-            <ColumnDefinition Width="100"/>
-            <ColumnDefinition Width="100"/>
-            <ColumnDefinition Width="625"/>
-            <ColumnDefinition Width="100"/>
-            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="294*"/>
+            <ColumnDefinition Width="401*"/>
+            <ColumnDefinition Width="260*"/>
         </Grid.ColumnDefinitions>
-        <Grid Grid.Column="2" Grid.ColumnSpan="3"  Grid.RowSpan="6">
+
+        <Grid Grid.Column="1"  Grid.RowSpan="6">
+            <Border
+	            BorderBrush="White"
+	            BorderThickness="3"
+	            HorizontalAlignment="Stretch"
+	            VerticalAlignment="Stretch"/>
             <Grid.Background>
                 <SolidColorBrush Color="#44AFAF" Opacity="0.25"/>
             </Grid.Background>
         </Grid>
 
         <Label Content="{Binding ActiveUser.Name}" ContentStringFormat="Hello, {0}" 
-    		Grid.Row="0" Grid.Column="5" HorizontalAlignment="Right" Height="68" Margin="0,53,-147,59" Width="326" />
+    		Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" Height="68" Margin="0,75,83,37" Width="326" />
 
-        <Label Content="NEW EXAM" Grid.Column="3" Grid.Row="1" />
-        <Label Content="VIEW RESULTS" Grid.Column="3" Grid.Row="2"/>
-        <Label Content="HELP" Grid.Column="3" Grid.Row="3" />
-        <Label Content="LOGOUT" Grid.Column="3" Grid.Row="4"/>
-
-        <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="4" x:Name="LogoutButton" Click="LogoutButton_Click">
+        <Button Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="4" x:Name="LogoutButton" Click="LogoutButton_Click">
             <Image>
                 <Image.Style>
                     <Style TargetType="{x:Type Image}">
-                        <Setter Property="Source" Value="Images\logout_off.png"/>
+                        <Setter Property="Source" Value="Images\Buttons\logout_off.png"/>
                         <Style.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Source" Value="Images\logout_on.png"/>
+                                <Setter Property="Source" Value="Images\Buttons\logout_on.png"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
+        </Button>
+        <Button Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="3" x:Name="HelpButton">
+            <Image>
+                <Image.Style>
+                    <Style TargetType="{x:Type Image}">
+                        <Setter Property="Source" Value="Images\Buttons\help_off.png"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Source" Value="Images\Buttons\help_on.png"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
+        </Button>
+        <Button Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="2" x:Name="ViewResultsButton" Click="ViewResultsButton_Click">
+            <Image>
+                <Image.Style>
+                    <Style TargetType="{x:Type Image}">
+                        <Setter Property="Source" Value="Images\Buttons\results_off.png"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Source" Value="Images\Buttons\results_on.png"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
+        </Button>
+        <Button Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="1" x:Name="NewExamButton" Click="NewExamButton_Click">
+            <Image>
+                <Image.Style>
+                    <Style TargetType="{x:Type Image}">
+                        <Setter Property="Source" Value="Images\Buttons\exam_off.png"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Source" Value="Images\Buttons\exam_on.png"/>
                             </Trigger>
                         </Style.Triggers>
                     </Style>
@@ -113,50 +132,8 @@
             </Image>
         </Button>
 
-        <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="3" x:Name="HelpButton">
-            <Image>
-                <Image.Style>
-                    <Style TargetType="{x:Type Image}">
-                        <Setter Property="Source" Value="Images\help_off.png"/>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Source" Value="Images\help_on.png"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Image.Style>
-            </Image>
-        </Button>
-        <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="2" x:Name="ViewResultsButton" Click="ViewResultsButton_Click">
-            <Image>
-                <Image.Style>
-                    <Style TargetType="{x:Type Image}">
-                        <Setter Property="Source" Value="Images\results_off.png"/>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Source" Value="Images\results_on.png"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Image.Style>
-            </Image>
-        </Button>
-        <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="1" x:Name="NewExamButton" Click="NewExamButton_Click">
-            <Image>
-                <Image.Style>
-                    <Style TargetType="{x:Type Image}">
-                        <Setter Property="Source" Value="Images\exam_off.png"/>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Source" Value="Images\exam_on.png"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Image.Style>
-            </Image>
-        </Button>
 
-        <Image Grid.ColumnSpan="5" Grid.Column="1" HorizontalAlignment="Left" Source="Images\home_title.png" Margin="24,-44,0,143" Width="977" Grid.RowSpan="2" />
+        <Image HorizontalAlignment="Left" Source="Images\home_title.png" Margin="517,-48,0,121" Width="942" Grid.RowSpan="2" Grid.ColumnSpan="3" />
 
     </Grid>
 </updrs:MyUserControl>

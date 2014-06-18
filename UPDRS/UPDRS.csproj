@@ -286,31 +286,24 @@
     <Resource Include="Images\sentor_button_on.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Images\button_exit.png" />
-    <Resource Include="Images\button_help.png" />
-    <Resource Include="Images\button_logout.png" />
-    <Resource Include="Images\button_new_exam.png" />
-    <Resource Include="Images\button_view_results.png" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Images\SitStandLeft.png" />
     <Resource Include="Images\SitStandRight.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\leap_tremor_left.png" />
     <Resource Include="Images\leap_tremor_right.png" />
-    <Resource Include="Images\goOff.png" />
     <Resource Include="Images\login-bg.jpg" />
-    <Resource Include="Images\goOn.png" />
-    <Resource Include="Images\help_off.png" />
-    <Resource Include="Images\help_on.png" />
-    <Resource Include="Images\results_on.png" />
-    <Resource Include="Images\results_off.png" />
-    <Resource Include="Images\exam_off.png" />
-    <Resource Include="Images\exam_on.png" />
     <Resource Include="Images\home_title.png" />
-    <Resource Include="Images\logout_on.png" />
-    <Resource Include="Images\logout_off.png" />
+    <Resource Include="Images\go-off.png" />
+    <Resource Include="Images\go-on.png" />
+    <Resource Include="Images\Buttons\exam_off.png" />
+    <Resource Include="Images\Buttons\exam_on.png" />
+    <Resource Include="Images\Buttons\help_off.png" />
+    <Resource Include="Images\Buttons\help_on.png" />
+    <Resource Include="Images\Buttons\logout_off.png" />
+    <Resource Include="Images\Buttons\logout_on.png" />
+    <Resource Include="Images\Buttons\results_off.png" />
+    <Resource Include="Images\Buttons\results_on.png" />
     <Content Include="Leap.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

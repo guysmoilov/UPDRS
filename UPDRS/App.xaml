@@ -11,13 +11,13 @@
         <BitmapImage x:Key="Img_GreenCheckMark" UriSource="Images\green_checkmark.png"/>
         <BitmapImage x:Key="Img_SentorButtonOff" UriSource="Images\sentor_button_off.png"/>
         <BitmapImage x:Key="Img_SentorButtonOn" UriSource="Images\sentor_button_on.png"/>
-        <BitmapImage x:Key="Img_NewExam" UriSource="Images\button_new_exam.png"/>
-        <BitmapImage x:Key="Img_ViewResults" UriSource="Images\button_view_results.png"/>
-        <BitmapImage x:Key="Img_Help" UriSource="Images\button_help.png"/>
-        <BitmapImage x:Key="Img_Logout" UriSource="Images\button_logout.png"/>
+        <BitmapImage x:Key="Img_NewExam" UriSource="Images\exam_off.png"/>
+        <BitmapImage x:Key="Img_ViewResults" UriSource="Images\results_off.png"/>
+        <BitmapImage x:Key="Img_Help" UriSource="Images\help_off.png"/>
+        <BitmapImage x:Key="Img_Logout" UriSource="Images\logout_off.png"/>
         <BitmapImage x:Key="Img_Exit" UriSource="Images\button_exit.png"/>
 
-        <SolidColorBrush x:Key="Color_DefaultForeground" Color="#FF3D3D3E"/>
+        <SolidColorBrush x:Key="Color_DefaultForeground" Color="White"/>
 
         <Style x:Key="WindowStyle" TargetType="{x:Type Window}">
             <Setter Property="FontFamily" Value="./Fonts/AvenirLTStd-Roman.otf#Avenir LT Std 55 Roman"/>

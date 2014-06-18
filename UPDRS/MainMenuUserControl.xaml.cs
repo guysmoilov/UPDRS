@@ -30,17 +30,16 @@ namespace UPDRS
                 NewExamButton,
                 ViewResultsButton,
                 HelpButton,
-                LogoutButton,
-                ExitButton
+                LogoutButton
             };
         }
 
-        protected void ExitButton_Click(object sender, RoutedEventArgs e)
-        {
-            CallAction(ExitClicked);
-        }
+        //protected void ExitButton_Click(object sender, RoutedEventArgs e)
+        //{
+        //    CallAction(ExitClicked);
+        //}
 
-        public event Action ExitClicked;
+        //public event Action ExitClicked;
 
         protected void LogoutButton_Click(object sender, RoutedEventArgs e)
         {

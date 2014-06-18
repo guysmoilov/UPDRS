@@ -66,23 +66,13 @@
             </Grid.ColumnDefinitions>
 
             <TextBox Template="{StaticResource TextBoxBaseControlTemplate}" Name="UserNameBox" Grid.Row="1" Grid.Column="1" 
-                     FontFamily="./Fonts/#AvenirLTStd" FontSize="19" Foreground="Gray"
+                     FontFamily="./Fonts/#AvenirLTStd" FontSize="15" Foreground="Gray" VerticalContentAlignment="Center" 
                      Text="{Binding Path=SelectedUser.Name}"/>
 
             <TextBox Template="{StaticResource TextBoxBaseControlTemplate}" Name="UserAgeBox" Grid.Row="3" Grid.Column="1" 
-                     FontFamily="./Fonts/#AvenirLTStd" FontSize="19" Foreground="Gray"
+                     FontFamily="./Fonts/#AvenirLTStd" FontSize="15" Foreground="Gray" VerticalContentAlignment="Center" 
                      Text="{Binding Path=SelectedUser.Age}"/>
-
-            <!--<xctk:DateTimePicker Name="UserDateBox" Grid.Row="3"  Grid.Column="1"
-                                 Value="{Binding Path=SelectedUser.BirthDate}" TimeFormat="Custom" 
-                                 FontFamily="./Fonts/#AvenirLTStd" FontSize="18"
-                                 TimeFormatString="dd-MM-yyyy" Format="ShortDate"/>-->
-
         </Grid>
-
-        <!--<ListView Grid.Row="2" Grid.RowSpan="2" Margin="37,40,232,31"
-                  ItemsSource="{Binding Path=AllUsers}" SelectionChanged="User_Selected" />-->
-
         <Button Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="1" VerticalAlignment="Top" Margin="20"
                 Click="Login_Button_Click" Cursor="Hand" 
                 BorderThickness="0" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">

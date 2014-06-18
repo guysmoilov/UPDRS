@@ -302,6 +302,15 @@
     <Resource Include="Images\goOff.png" />
     <Resource Include="Images\login-bg.jpg" />
     <Resource Include="Images\goOn.png" />
+    <Resource Include="Images\help_off.png" />
+    <Resource Include="Images\help_on.png" />
+    <Resource Include="Images\results_on.png" />
+    <Resource Include="Images\results_off.png" />
+    <Resource Include="Images\exam_off.png" />
+    <Resource Include="Images\exam_on.png" />
+    <Resource Include="Images\home_title.png" />
+    <Resource Include="Images\logout_on.png" />
+    <Resource Include="Images\logout_off.png" />
     <Content Include="Leap.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

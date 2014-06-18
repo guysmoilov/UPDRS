@@ -279,10 +279,10 @@ namespace UPDRS
                 this.Close();
             };
 
-            mainMenu.ExitClicked += delegate()
-            {
-                this.Close();
-            };
+            //mainMenu.ExitClicked += delegate()
+            //{
+            //    this.Close();
+            //};
 
             selected = null;
             HoverButtons = mainMenu.HoverButtons;

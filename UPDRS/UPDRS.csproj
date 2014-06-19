@@ -304,6 +304,11 @@
     <Resource Include="Images\Buttons\logout_on.png" />
     <Resource Include="Images\Buttons\results_off.png" />
     <Resource Include="Images\Buttons\results_on.png" />
+    <Resource Include="Images\Buttons\go.gif" />
+    <Resource Include="Images\Buttons\go-animated.gif" />
+    <Resource Include="Images\blue-mask.png" />
+    <Resource Include="Images\Backgrounds\main-background.jpg" />
+    <Resource Include="Images\Backgrounds\main-background.png" />
     <Content Include="Leap.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

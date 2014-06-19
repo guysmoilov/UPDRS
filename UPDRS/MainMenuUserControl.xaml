@@ -7,7 +7,6 @@
              mc:Ignorable="d" 
              d:DesignHeight="1080" d:DesignWidth="1920">
     <UserControl.Resources>
-        <BlurEffect x:Key="Effect_Blur" Radius="0"/>
 
         <Style TargetType="Label">
             <Setter Property="HorizontalAlignment" Value="Left"/>
@@ -17,7 +16,6 @@
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Margin" Value="5"/>
             <Setter Property="Grid.Column" Value="3"/>
-            <Setter Property="Effect" Value="{StaticResource Effect_Blur}"/>
             <Setter Property="Foreground" Value="{StaticResource Color_DefaultForeground}"/>
             <Setter Property="FontFamily" Value="./Fonts/AvenirLTStd-Roman.otf#Avenir LT Std 55 Roman"/>
             <Style.Triggers>
@@ -28,7 +26,8 @@
         </Style>
 
         <Style TargetType="Button">
-            <Setter Property="Width" Value="925"/>
+            <Setter Property="Width" Value="873"/>
+            <Setter Property="Height" Value="158"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Grid.Column" Value="2"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
@@ -47,93 +46,75 @@
     </UserControl.Resources>
 
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="294*"/>
-            <ColumnDefinition Width="401*"/>
-            <ColumnDefinition Width="260*"/>
-        </Grid.ColumnDefinitions>
+        <Grid.Background>
+            <ImageBrush ImageSource="Images\Backgrounds\main-background.png"/>
+        </Grid.Background>
 
-        <Grid Grid.Column="1"  Grid.RowSpan="6">
-            <Border
-	            BorderBrush="White"
-	            BorderThickness="3"
-	            HorizontalAlignment="Stretch"
-	            VerticalAlignment="Stretch"/>
-            <Grid.Background>
-                <SolidColorBrush Color="#44AFAF" Opacity="0.25"/>
-            </Grid.Background>
-        </Grid>
+        <StackPanel>
+            <Canvas Height="900" Width="900" Margin="510,0">
+                <Button x:Name="ViewResultsButton" Click="ViewResultsButton_Click" Canvas.Top="385" Height="158" Width="873" Canvas.Left="-11">
+                    <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="148" Width="758">
+                        <Image.Style>
+                            <Style TargetType="{x:Type Image}">
+                                <Setter Property="Source" Value="Images\Buttons\results_off.png"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Source" Value="Images\Buttons\results_on.png"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Image.Style>
+                    </Image>
+                </Button>
+                <Button x:Name="LogoutButton" Click="LogoutButton_Click" Canvas.Top="667" Canvas.Left="-11" Height="158" Width="873">
+                    <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="148" Width="758">
+                        <Image.Style>
+                            <Style TargetType="{x:Type Image}">
+                                <Setter Property="Source" Value="Images\Buttons\logout_off.png"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Source" Value="Images\Buttons\logout_on.png"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Image.Style>
+                    </Image>
+                </Button>
+                <Button x:Name="HelpButton" Canvas.Top="527" Canvas.Left="-11" Height="158" Width="873">
+                    <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="148" Width="758">
+                        <Image.Style>
+                            <Style TargetType="{x:Type Image}">
+                                <Setter Property="Source" Value="Images\Buttons\help_off.png"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Source" Value="Images\Buttons\help_on.png"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Image.Style>
+                    </Image>
+                </Button>
+                <Button x:Name="NewExamButton" Click="NewExamButton_Click" Canvas.Top="246" Canvas.Left="-11" Height="158" Width="873">
+                    <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="148" Width="758">
+                        <Image.Style>
+                            <Style TargetType="{x:Type Image}">
+                                <Setter Property="Source" Value="Images\Buttons\exam_off.png"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Source" Value="Images\Buttons\exam_on.png"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Image.Style>
+                    </Image>
+                </Button>
+            </Canvas>
+        </StackPanel>
 
         <Label Content="{Binding ActiveUser.Name}" ContentStringFormat="Hello, {0}" 
-    		Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" Height="68" Margin="0,75,83,37" Width="326" />
+    		Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" Height="68" Margin="0,54,1414,958" Width="422" />
 
-        <Button Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="4" x:Name="LogoutButton" Click="LogoutButton_Click">
-            <Image>
-                <Image.Style>
-                    <Style TargetType="{x:Type Image}">
-                        <Setter Property="Source" Value="Images\Buttons\logout_off.png"/>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Source" Value="Images\Buttons\logout_on.png"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Image.Style>
-            </Image>
-        </Button>
-        <Button Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="3" x:Name="HelpButton">
-            <Image>
-                <Image.Style>
-                    <Style TargetType="{x:Type Image}">
-                        <Setter Property="Source" Value="Images\Buttons\help_off.png"/>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Source" Value="Images\Buttons\help_on.png"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Image.Style>
-            </Image>
-        </Button>
-        <Button Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="2" x:Name="ViewResultsButton" Click="ViewResultsButton_Click">
-            <Image>
-                <Image.Style>
-                    <Style TargetType="{x:Type Image}">
-                        <Setter Property="Source" Value="Images\Buttons\results_off.png"/>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Source" Value="Images\Buttons\results_on.png"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Image.Style>
-            </Image>
-        </Button>
-        <Button Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="1" x:Name="NewExamButton" Click="NewExamButton_Click">
-            <Image>
-                <Image.Style>
-                    <Style TargetType="{x:Type Image}">
-                        <Setter Property="Source" Value="Images\Buttons\exam_off.png"/>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Source" Value="Images\Buttons\exam_on.png"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Image.Style>
-            </Image>
-        </Button>
-
-
-        <Image HorizontalAlignment="Left" Source="Images\home_title.png" Margin="517,-48,0,121" Width="942" Grid.RowSpan="2" Grid.ColumnSpan="3" />
+        <!--<Image HorizontalAlignment="Left" Source="Images\home_title.png" Margin="517,-48,0,121" Width="942" Grid.RowSpan="2" Grid.ColumnSpan="3" />-->
 
     </Grid>
 </updrs:MyUserControl>

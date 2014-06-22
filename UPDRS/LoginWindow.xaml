@@ -34,8 +34,8 @@
         </DataTemplate>
 
         <ImageBrush x:Key="Brush_LoginBackground" ImageSource="Images\login-bg.jpg"/>
-        <ImageBrush x:Key="Brush_LoginButton" ImageSource="Images\goOn.png"/>
-        <BitmapImage x:Key="Img_LoginButton" UriSource="Images\goOn.png"/>
+        <ImageBrush x:Key="Brush_LoginButton" ImageSource="Images\go-on.png"/>
+        <BitmapImage x:Key="Img_LoginButton" UriSource="Images\go-off.png"/>
 
     </Window.Resources>
 

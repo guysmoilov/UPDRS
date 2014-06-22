@@ -6,60 +6,106 @@
              xmlns:updrs="clr-namespace:UPDRS"
              mc:Ignorable="d" 
              d:DesignHeight="1080" d:DesignWidth="1920">
-    
+
     <UserControl.Resources>
-        <Style TargetType="Button" BasedOn="{StaticResource Style_RoundButton}">
-            
+        <!--    <Style TargetType="Button" BasedOn="{StaticResource Style_RoundButton}">
+        </Style>-->
+        <Style TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Grid.Column" Value="2"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
     </UserControl.Resources>
-    
+
+
     <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="Images\Backgrounds\new-exam-background.png"/>
+        </Grid.Background>
         <Grid.RowDefinitions>
             <RowDefinition Height="3*"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="3*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="623*"/>
+            <ColumnDefinition Width="695*"/>
+            <ColumnDefinition Width="602*"/>
         </Grid.ColumnDefinitions>
 
-        <Button Name="HomeButton" Grid.Column="0" Grid.Row="1" Content="Home" Click="HomeButton_Click"/>
-        <Button Name="StartButton" Grid.Column="2" Grid.Row="1" Content="Start" Click="StartButton_Click"/>
-
         <Grid Grid.Column="1" Grid.RowSpan="3">
-            <Grid.Background>
-                <SolidColorBrush Color="#FF337EA0" Opacity="0.25"/>
-            </Grid.Background>
-
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="2*"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="2*"/>
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition Height="168*"/>
+                <RowDefinition Height="80*"/>
+                <RowDefinition Height="80*"/>
+                <RowDefinition Height="63*"/>
+                <RowDefinition Height="400*"/>
+                <RowDefinition Height="63*"/>
+                <RowDefinition Height="80*"/>
+                <RowDefinition Height="155*"/>
             </Grid.RowDefinitions>
 
-            <Button Content="Up" Grid.Row="0" Grid.Column="1" Style="{x:Null}"
-                    Name="UpArrowButton" Click="UpArrowButton_Click">
-                <Button.Template>
-                    <ControlTemplate>
-                        <Polygon Fill="{StaticResource Color_DefaultForeground}" Stretch="Uniform">
-                            <Polygon.Points>
-                                <Point X="0" Y="30"/>
-                                <Point X="50" Y="30"/>
-                                <Point X="25" Y="10"/>
-                            </Polygon.Points>
-                        </Polygon>
-                    </ControlTemplate>
-                </Button.Template>
+            <Button Grid.Column="0" Grid.Row="1"  HorizontalAlignment="Right" x:Name="HomeButton" Click="HomeButton_Click" Width="80">
+                <Image OpacityMask="{DynamicResource Color_DefaultForeground}" >
+                    <Image.Style>
+                        <Style TargetType="{x:Type Image}">
+                            <Setter Property="Source" Value="Images\Buttons\arrow-left-off.png"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Source" Value="Images\Buttons\arrow-left-on.png"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+            </Button>
+            <Button Grid.Column="2" Grid.Row="1"  HorizontalAlignment="Left" x:Name="StartButton" Click="StartButton_Click" Width="80">
+                <Image OpacityMask="{DynamicResource Color_DefaultForeground}" >
+                    <Image.Style>
+                        <Style TargetType="{x:Type Image}">
+                            <Setter Property="Source" Value="Images\Buttons\arrow-right-off.png"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Source" Value="Images\Buttons\arrow-right-on.png"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
             </Button>
 
-            <Button Grid.Row="1" Grid.ColumnSpan="3" DataContext="{Binding RelativeSource={RelativeSource AncestorType=updrs:NewExamSetUserControl}}"
+            <Button Grid.Row="2" Grid.Column="1"  x:Name="UpArrowButton" Click="UpArrowButton_Click" Width="100" Margin="20,0,19,1" >
+                <Image OpacityMask="{DynamicResource Color_DefaultForeground}" >
+                    <Image.Style>
+                        <Style TargetType="{x:Type Image}">
+                            <Setter Property="Source" Value="Images\Buttons\arrow-up-off.png"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Source" Value="Images\Buttons\arrow-up-on.png"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+            </Button>
+
+
+            <Button Grid.Row="4" Grid.ColumnSpan="3" DataContext="{Binding RelativeSource={RelativeSource AncestorType=updrs:NewExamSetUserControl}}"
                     Name="DisplayedExamButton" Click="DisplayedExamButton_Click" Style="{x:Null}">
                 <Button.Template>
                     <ControlTemplate>
@@ -73,14 +119,10 @@
                                 <RowDefinition Height="0.5*"/>
                                 <RowDefinition Height="5*"/>
                             </Grid.RowDefinitions>
-                            <StackPanel Name="ExamHedaerStackPanel" Orientation="Horizontal" Grid.ColumnSpan="2">
-                                <StackPanel.Background>
-                                    <SolidColorBrush Color="White" Opacity="0.5"/>
-                                </StackPanel.Background>
-                                <Image Name="CheckMark" Source="{StaticResource Img_GreenCheckMark}" Stretch="Uniform" Margin="5"/>
-                                <TextBlock TextAlignment="Left" FontWeight="SemiBold" FontSize="24" FontFamily="Trebuchet MS" VerticalAlignment="Center"
-                                    Foreground="{StaticResource Color_DefaultForeground}" Text="{Binding Path=DislpayExamHeader, FallbackValue=Exam Header}" />
-                            </StackPanel>
+
+                            <Image Grid.Row="3" Grid.Column="0"  Name="CheckMark" Width="120" Source="Images\Buttons\selected-on.png" Margin="-500,-115,19,0" />
+                            <Image Grid.Row="3" Grid.Column="0"  Name="CheckMarkOff" Width="120" Source="Images\Buttons\selected-off.png" Margin="-500,-115,19,0" />
+
                             <Grid Grid.Column="1" Grid.Row="0">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="0.5*"/>
@@ -92,35 +134,40 @@
                                 <Image Grid.Row="1" Stretch="Uniform" Source="{StaticResource Img_LeapLogo}" 
                                    Name="LeapLogo" Visibility="{Binding Path=LeapLogoVisibility, FallbackValue=Hidden}"/>
                             </Grid>
-                            <TextBlock HorizontalAlignment="Stretch" Grid.Row="2" Grid.ColumnSpan="2"
-                                       TextAlignment="Center" TextWrapping="Wrap" FontFamily="Trebuchet MS" FontSize="16" LineHeight="30" 
-                                       Foreground="{StaticResource Color_DefaultForeground}"
-                                       Text="{Binding Path=DisplayExamDescription, FallbackValue=Exam description. text should overflow}"/>
+                            <TextBlock Grid.Row="2" TextAlignment="Left" FontWeight="SemiBold" FontSize="31" FontFamily="./Fonts/#AvenirLTStd" VerticalAlignment="Center"
+                                    Text="{Binding Path=DislpayExamHeader, FallbackValue=Exam Header}" Height="123" Margin="115,44,0,138" />
+                            <TextBlock TextAlignment="Left" Grid.Row="2" 
+                                       TextWrapping="Wrap" FontFamily="./Fonts/#AvenirLTStd" FontSize="26" LineHeight="30" 
+                                       Text="{Binding Path=DisplayExamDescription, FallbackValue=Exam description. Text should overflow}" Margin="115,89,0,76"
+                                       />
                         </Grid>
+
                         <ControlTemplate.Triggers>
                             <DataTrigger Binding="{Binding Path=IsExamSelected, FallbackValue=false}" Value="false">
                                 <Setter TargetName="CheckMark" Property="Visibility" Value="Hidden"/>
+                                <Setter TargetName="CheckMarkOff" Property="Visibility" Value="Visible"/>
+
                             </DataTrigger>
                         </ControlTemplate.Triggers>
+
                     </ControlTemplate>
                 </Button.Template>
             </Button>
 
-            <Button Content="Down" Grid.Row="2" Grid.Column="1" Style="{x:Null}"
-                    Name="DownArrowButton" Click="DownArrowButton_Click">
-                <Button.Template>
-                    <ControlTemplate>
-                        <Polygon Fill="{StaticResource Color_DefaultForeground}" Stretch="Uniform">
-                            <Polygon.Points>
-                                <Point X="0" Y="10"/>
-                                <Point X="50" Y="10"/>
-                                <Point X="25" Y="30"/>
-                            </Polygon.Points>
-                        </Polygon>
-                    </ControlTemplate>
-                </Button.Template>
+            <Button Grid.Row="6" Grid.Column="1"  x:Name="DownArrowButton" Click="DownArrowButton_Click" Width="100" Margin="20,0,19,0">
+                <Image OpacityMask="{DynamicResource Color_DefaultForeground}" RenderTransformOrigin="0.607,1.803" >
+                    <Image.Style>
+                        <Style TargetType="{x:Type Image}">
+                            <Setter Property="Source" Value="Images\Buttons\arrow-down-off.png"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Source" Value="Images\Buttons\arrow-down-on.png"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
             </Button>
-
         </Grid>
     </Grid>
 </updrs:MyUserControl>

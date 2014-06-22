@@ -9,6 +9,9 @@
              d:DesignHeight="450" d:DesignWidth="800"
              DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="Images\Backgrounds\view-results-backround.png"/>
+        </Grid.Background>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>        
         </Grid.RowDefinitions>
@@ -23,9 +26,7 @@
         <Button Name="BackButton" Grid.Column="1" Style="{StaticResource Style_RoundButton}" Content="Back" Click="BackButton_Click"/>
 
         <Grid Grid.Column="2">
-            <Grid.Background>
-                <SolidColorBrush Color="#FF337EA0" Opacity="0.25"/>
-            </Grid.Background>
+
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>

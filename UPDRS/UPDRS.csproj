@@ -307,8 +307,19 @@
     <Resource Include="Images\Buttons\go.gif" />
     <Resource Include="Images\Buttons\go-animated.gif" />
     <Resource Include="Images\blue-mask.png" />
-    <Resource Include="Images\Backgrounds\main-background.jpg" />
     <Resource Include="Images\Backgrounds\main-background.png" />
+    <Resource Include="Images\Backgrounds\view-results-backround.png" />
+    <Resource Include="Images\Buttons\arrow-up-off.png" />
+    <Resource Include="Images\Buttons\arrow-up-on.png" />
+    <Resource Include="Images\Buttons\arrow-down-off.png" />
+    <Resource Include="Images\Buttons\arrow-down-on.png" />
+    <Resource Include="Images\Backgrounds\new-exam-background.png" />
+    <Resource Include="Images\Buttons\arrow-left-off.png" />
+    <Resource Include="Images\Buttons\arrow-left-on.png" />
+    <Resource Include="Images\Buttons\arrow-right-off.png" />
+    <Resource Include="Images\Buttons\arrow-right-on.png" />
+    <Resource Include="Images\Buttons\selected-off.png" />
+    <Resource Include="Images\Buttons\selected-on.png" />
     <Content Include="Leap.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

@@ -169,6 +169,9 @@
     </Compile>
     <Compile Include="ViewModel\AllUsersViewModel.cs" />
     <Compile Include="ViewModel\UserViewModel.cs" />
+    <Compile Include="ViewResultsUserControl2.xaml.cs">
+      <DependentUpon>ViewResultsUserControl2.xaml</DependentUpon>
+    </Compile>
     <Compile Include="ViewResultsUserControl.xaml.cs">
       <DependentUpon>ViewResultsUserControl.xaml</DependentUpon>
     </Compile>
@@ -214,6 +217,10 @@
     <Page Include="NewExamSetUserControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ViewResultsUserControl2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="ViewResultsUserControl.xaml">
       <SubType>Designer</SubType>
@@ -332,6 +339,8 @@
     <Resource Include="Images\Buttons\select-left-on.png" />
     <Resource Include="Images\Backgrounds\RisingFromChair.png" />
     <Resource Include="Images\Backgrounds\TremorAtRest.png" />
+    <Resource Include="Images\Backgrounds\ViewResults.png" />
+    <Resource Include="Images\Backgrounds\Excersises.png" />
     <Content Include="Leap.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

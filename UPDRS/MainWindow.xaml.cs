@@ -292,17 +292,33 @@ namespace UPDRS
             results.Back += () => ActivePage = PrepareMainMenu();
             results.View += () =>
                 {
-                    var examTypes = from exam in results.SelectedExams select exam.ExamType;
-                    var fromDate = results.FromDate;
-                    var toDate = results.ToDate;
-
-                    ActivePage = PrepareHistoryGraphUserControl(fromDate, toDate, examTypes);
+                    ActivePage = PrepareViewResultsUserControl2();
                 };
 
             selected = null;
             HoverButtons = results.HoverButtons;
 
             return results;
+        }
+
+        protected UIElement PrepareViewResultsUserControl2()
+        {
+            var results2 = new ViewResultsUserControl2();
+
+            results2.Back += () => ActivePage = PrepareViewResultsUserControl();
+            results2.View += () =>
+                {
+                    var examTypes = from exam in results2.SelectedExams select exam.ExamType;
+                    var fromDate = results2.FromDate;
+                    var toDate = results2.ToDate;
+
+                    ActivePage = PrepareHistoryGraphUserControl(fromDate, toDate, examTypes);
+                };
+
+            selected = null;
+            HoverButtons = results2.HoverButtons;
+
+            return results2;
         }
 
         protected UIElement PrepareHistoryGraphUserControl(DateTime fromDate, DateTime toDate, IEnumerable<UPDRS.Model.ExamType> examTypes)

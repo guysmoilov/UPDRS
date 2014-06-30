@@ -49,7 +49,7 @@
     
     <Grid>
         <Grid.Background>
-            <ImageBrush ImageSource="Images\Backgrounds\results-background.png"/>
+            <ImageBrush ImageSource="Images\Backgrounds\ViewResults.png"/>
         </Grid.Background>
         <Grid.RowDefinitions>
             <RowDefinition Height="497*"/>
@@ -140,36 +140,6 @@
             </Button>
 
         </Grid>
-
-        <StackPanel>
-            <Canvas Height="900" Width="900" Margin="510,0,-787,0" RenderTransformOrigin="0.503,0.419">
-                <Button x:Name="SelectAllButton" Click="SelectAllButton_Click" Canvas.Top="202" Height="158" Width="873" Canvas.Left="-610">
-                    <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="132" Width="656">
-                        <Image.Style>
-                            <Style TargetType="{x:Type Image}">
-                                <Setter Property="Source" Value="Images\Buttons\select-left-off.png"/>
-                                <Style.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Source" Value="Images\Buttons\select-left-on.png"/>
-                                    </Trigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Image.Style>
-                    </Image>
-                </Button>
-            </Canvas>
-        </StackPanel>
-
-        <Label Grid.Row="1" Grid.Column="0" Content="From:" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Height="32" Width="70" Margin="276,25,277,20" />
-        <xctk:DateTimePicker Name="FromDateBox" Grid.Row="1" Grid.Column="1"
-                                 Value="{Binding Path=FromDate, FallbackValue=01/01/2001}" TimeFormat="Custom" CultureInfo="en-US"
-                                 TimeFormatString="dd-MM-yyyy" Format="Custom" FormatString="dd-MMM-yyyy" />
-
-        <Label Grid.Row="3" Grid.Column="0" Content="To:" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Height="32" Width="42" Margin="290,19,291,19" />
-        <xctk:DateTimePicker Name="ToDateBox" Grid.Row="3" Grid.Column="1"
-                                 Value="{Binding Path=ToDate, FallbackValue=01/01/2001}" TimeFormat="Custom" CultureInfo="en-US"
-                                 TimeFormatString="dd-MM-yyyy" Format="Custom" FormatString="dd-MMM-yyyy" />
-
     </Grid>
     
 </updrs:MyUserControl>

@@ -6,69 +6,230 @@
              xmlns:updrs="clr-namespace:UPDRS"
              xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800"
+             d:DesignHeight="1080" d:DesignWidth="1920"
              DataContext="{Binding RelativeSource={RelativeSource Self}}">
+    <UserControl.Resources>
+
+        <Style TargetType="Label">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Width" Value="725"/>
+            <Setter Property="FontSize" Value="32"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Grid.Column" Value="3"/>
+            <Setter Property="Foreground" Value="{StaticResource Color_DefaultForeground}"/>
+            <Setter Property="FontFamily" Value="./Fonts/AvenirLTStd-Roman.otf#Avenir LT Std 55 Roman"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Width" Value="873"/>
+            <Setter Property="Height" Value="158"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Grid.Column" Value="2"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+    
     <Grid>
         <Grid.Background>
-            <ImageBrush ImageSource="Images\Backgrounds\view-results-backround.png"/>
+            <ImageBrush ImageSource="Images\Backgrounds\results-background.png"/>
         </Grid.Background>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>        
+            <RowDefinition Height="497*"/>
+            <RowDefinition Height="77*"/>
+            <RowDefinition Height="90*"/>
+            <RowDefinition Height="70*"/>
+            <RowDefinition Height="346*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="5*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="623*"/>
+            <ColumnDefinition Width="695*"/>
+            <ColumnDefinition Width="602*"/>
         </Grid.ColumnDefinitions>
-        
-        <Button Name="BackButton" Grid.Column="1" Style="{StaticResource Style_RoundButton}" Content="Back" Click="BackButton_Click"/>
 
-        <Grid Grid.Column="2">
-
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="10*"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
+        <Grid Grid.Column="1" Grid.RowSpan="5">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="87*"/>
+                <ColumnDefinition Width="240*"/>
+                <ColumnDefinition Width="44*"/>
+                <ColumnDefinition Width="324*"/>
             </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="33*"/>
+                <RowDefinition Height="133*"/>
+                <RowDefinition Height="159*"/>
+                <RowDefinition Height="62*"/>
+                <RowDefinition Height="397*"/>
+                <RowDefinition Height="63*"/>
+                <RowDefinition Height="79*"/>
+                <RowDefinition Height="154*"/>
+            </Grid.RowDefinitions>
 
-            <Button Name="SelectAllButton" Grid.Column="1" Grid.Row="1" Content="Select All" Click="SelectAllButton_Click"/>
-            <Button Name="SelectNoneButton" Grid.Column="3" Grid.Row="1" Content="Select None" Click="SelectNoneButton_Click"/>
-            <xctk:CheckListBox Name="ExamTypesChecklist" Grid.ColumnSpan="4" Grid.Row="2"
+            <Button Grid.Column="1" Grid.Row="1"  HorizontalAlignment="Center" x:Name="HelpButton" Click="BackButton_Click" Width="120" Grid.RowSpan="2" Height="Auto" Margin="17,0,103,0">
+                <Image OpacityMask="{DynamicResource Color_DefaultForeground}" >
+                    <Image.Style>
+                        <Style TargetType="{x:Type Image}">
+                            <Setter Property="Source" Value="Images\Buttons\help-off.png"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Source" Value="Images\Buttons\help-on.png"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+            </Button>
+            <Button Grid.Column="1" Grid.Row="1"  HorizontalAlignment="Right" x:Name="BackButton" Click="BackButton_Click" Width="120" Height="Auto"  Grid.RowSpan="2">
+                <Image OpacityMask="{DynamicResource Color_DefaultForeground}" >
+                    <Image.Style>
+                        <Style TargetType="{x:Type Image}">
+                            <Setter Property="Source" Value="Images\Buttons\arrow-left-off.png"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Source" Value="Images\Buttons\arrow-left-on.png"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+            </Button>
+            <Button Grid.Column="3" Grid.Row="1"  HorizontalAlignment="Left" x:Name="ViewButton" Click="ViewButton_Click" Width="120" Height="Auto" Grid.RowSpan="2">
+                <Image OpacityMask="{DynamicResource Color_DefaultForeground}" >
+                    <Image.Style>
+                        <Style TargetType="{x:Type Image}">
+                            <Setter Property="Source" Value="Images\Buttons\arrow-right-off.png"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Source" Value="Images\Buttons\arrow-right-on.png"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+            </Button>
+            <Button Grid.Column="3" Grid.Row="1"  HorizontalAlignment="Center" x:Name="Home2Button" Click="BackButton_Click" Width="120" Height="Auto" Grid.RowSpan="2" Margin="102,0">
+                <Image OpacityMask="{DynamicResource Color_DefaultForeground}" >
+                    <Image.Style>
+                        <Style TargetType="{x:Type Image}">
+                            <Setter Property="Source" Value="Images\Buttons\home-off.png"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Source" Value="Images\Buttons\home-on.png"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+            </Button>
+
+        </Grid>
+
+        <StackPanel>
+            <Canvas Height="900" Width="900" Margin="510,0,-787,0" RenderTransformOrigin="0.503,0.419">
+                <Button x:Name="SelectAllButton" Click="SelectAllButton_Click" Canvas.Top="202" Height="158" Width="873" Canvas.Left="-610">
+                    <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="132" Width="656">
+                        <Image.Style>
+                            <Style TargetType="{x:Type Image}">
+                                <Setter Property="Source" Value="Images\Buttons\select-left-off.png"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Source" Value="Images\Buttons\select-left-on.png"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Image.Style>
+                    </Image>
+                </Button>
+            </Canvas>
+        </StackPanel>
+
+        <Label Grid.Row="1" Grid.Column="0" Content="From:" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Height="32" Width="70" Margin="276,25,277,20" />
+        <xctk:DateTimePicker Name="FromDateBox" Grid.Row="1" Grid.Column="1"
+                                 Value="{Binding Path=FromDate, FallbackValue=01/01/2001}" TimeFormat="Custom" CultureInfo="en-US"
+                                 TimeFormatString="dd-MM-yyyy" Format="Custom" FormatString="dd-MMM-yyyy" />
+
+        <Label Grid.Row="3" Grid.Column="0" Content="To:" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Height="32" Width="42" Margin="290,19,291,19" />
+        <xctk:DateTimePicker Name="ToDateBox" Grid.Row="3" Grid.Column="1"
+                                 Value="{Binding Path=ToDate, FallbackValue=01/01/2001}" TimeFormat="Custom" CultureInfo="en-US"
+                                 TimeFormatString="dd-MM-yyyy" Format="Custom" FormatString="dd-MMM-yyyy" />
+
+    </Grid>
+    
+</updrs:MyUserControl>
+
+
+<!--<Grid.RowDefinitions>
+    <RowDefinition Height="*"/>
+</Grid.RowDefinitions>
+<Grid.ColumnDefinitions>
+    <ColumnDefinition Width="*"/>
+    <ColumnDefinition Width="*"/>
+    <ColumnDefinition Width="3*"/>
+    <ColumnDefinition Width="*"/>
+    <ColumnDefinition Width="*"/>
+</Grid.ColumnDefinitions>
+
+<Button Name="BackButton" Grid.Column="1" Style="{StaticResource Style_RoundButton}" Content="Back" Click="BackButton_Click"/>
+
+<Grid Grid.Column="2">
+
+    <Grid.RowDefinitions>
+        <RowDefinition Height="58*"/>
+        <RowDefinition Height="22*"/>
+        <RowDefinition Height="305*"/>
+        <RowDefinition Height="32*"/>
+        <RowDefinition Height="33*"/>
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <Button Name="SelectAllButton" Grid.Column="1" Grid.Row="1" Content="Select All" Click="SelectAllButton_Click"/>
+    <Button Name="SelectNoneButton" Grid.Column="3" Grid.Row="1" Content="Select None" Click="SelectNoneButton_Click"/>
+    <xctk:CheckListBox Name="ExamTypesChecklist" Grid.ColumnSpan="4" Grid.Row="2"
                                ItemsSource="{Binding Path=ExamTypes}" SelectedItemsOverride="{Binding Path=SelectedExams}"
                                DisplayMemberPath="Header"
                                BorderThickness="0" Background="Transparent">
-                <xctk:CheckListBox.ItemContainerStyle>
-                    <Style TargetType="xctk:SelectorItem">
-                        <Setter Property="Background" Value="Transparent"/>
-                        <Setter Property="FontSize" Value="24"/>
-                        <Setter Property="Padding" Value="2"/>
-                    </Style>
-                </xctk:CheckListBox.ItemContainerStyle>
-            </xctk:CheckListBox>
+        <xctk:CheckListBox.ItemContainerStyle>
+            <Style TargetType="xctk:SelectorItem">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="FontSize" Value="24"/>
+                <Setter Property="Padding" Value="2"/>
+            </Style>
+        </xctk:CheckListBox.ItemContainerStyle>
+    </xctk:CheckListBox>
 
-            <Label Grid.Row="3" Grid.Column="0" Content="From:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="24"/>
-            <xctk:DateTimePicker Name="FromDateBox" Grid.Row="3" Grid.Column="1"
+    <Label Grid.Row="3" Grid.Column="0" Content="From:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="24" Height="32" Width="70"/>
+    <xctk:DateTimePicker Name="FromDateBox" Grid.Row="3" Grid.Column="1"
                                  Value="{Binding Path=FromDate, FallbackValue=01/01/2001}" TimeFormat="Custom" CultureInfo="en-US"
                                  TimeFormatString="dd-MM-yyyy" Format="Custom" FormatString="dd-MMM-yyyy"/>
 
-            <Label Grid.Row="3" Grid.Column="2" Content="To:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="24"/>
-            <xctk:DateTimePicker Name="ToDateBox" Grid.Row="3" Grid.Column="3"
+    <Label Grid.Row="3" Grid.Column="2" Content="To:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="24" Height="32" Width="42"/>
+    <xctk:DateTimePicker Name="ToDateBox" Grid.Row="3" Grid.Column="3"
                                  Value="{Binding Path=ToDate, FallbackValue=01/01/2001}" TimeFormat="Custom" CultureInfo="en-US"
                                  TimeFormatString="dd-MM-yyyy" Format="Custom" FormatString="dd-MMM-yyyy"/>
 
-        </Grid>
-        
-        <Button Name="ViewButton" Grid.Column="3" Style="{StaticResource Style_RoundButton}" Content="View" Click="ViewButton_Click"/>
-    </Grid>
-</updrs:MyUserControl>
+</Grid>
+
+<Button Name="ViewButton" Grid.Column="3" Style="{StaticResource Style_RoundButton}" Content="View" Click="ViewButton_Click"/>-->

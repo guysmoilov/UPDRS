@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:model="clr-namespace:UPDRS.Model"
         xmlns:system="clr-namespace:System;assembly=mscorlib"
+        xmlns:gif="http://wpfanimatedgif.codeplex.com"
         xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
         Title="Sentor - Login" Height="450" Width="800" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
         DataContext="{Binding RelativeSource={RelativeSource Self}}"
@@ -75,19 +76,32 @@
         </Grid>
         <Button Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="1" VerticalAlignment="Top" Margin="20" 
                 Click="Login_Button_Click" Cursor="Hand" 
-                BorderThickness="0" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Image Height="65" Width="65">
-                <Image.Style>
-                    <Style TargetType="{x:Type Image}">
-                        <Setter Property="Source" Value="Images\Buttons\go.gif"/>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Source" Value="Images\Buttons\go-animated.gif"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Image.Style>
-            </Image>
+                BorderThickness="0">
+            <Button.Template>
+                <ControlTemplate>
+                    <Grid>
+                        <Image Height="65" Width="65" Name="RegularImage" Source="Images\Buttons\go.gif"/>
+                        <Image Height="65" Width="65" Name="AnimatedImage" gif:ImageBehavior.AnimatedSource="Images\Buttons\go-animated.gif" Visibility="Hidden">
+                        <!--<Image.Style>
+                            <Style TargetType="{x:Type Image}">
+                                <Setter Property="Source" Value="Images\Buttons\go.gif"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Source" Value="Images\Buttons\go-animated.gif"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Image.Style>-->
+                        </Image>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="RegularImage" Property="Visibility" Value="Hidden"/>
+                            <Setter TargetName="AnimatedImage" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Button.Template>
         </Button>
 
     </Grid>

@@ -51,11 +51,7 @@ namespace UPDRS.Exams
             LeftHandVisible = System.Windows.Visibility.Collapsed;
             RightHandVisible = System.Windows.Visibility.Collapsed;
 
-            leapService.OnLeapFrame += leapService_OnLeapFrame;
-
             InitializeComponent();
-
-            this.Loaded += (s, e) => StartExam();
         }
 
         void leapService_OnLeapFrame(Controller controller)
@@ -181,6 +177,13 @@ namespace UPDRS.Exams
             }, Application.Current.Dispatcher);
 
             _timer.Start();
+        }
+
+        private void GoButton_Click(object sender, RoutedEventArgs e)
+        {
+            PreviewFinished(PreviewControl, ExamControl);
+            LeapService.OnLeapFrame += leapService_OnLeapFrame;
+            StartExam();
         }
     }
 

@@ -8,23 +8,46 @@
              d:DesignHeight="1080" d:DesignWidth="1920"
              DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Grid>
-        <TextBox x:Name="tbTime" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="20"
+        <Grid Name="PreviewControl">
+            <Grid.Background>
+                <ImageBrush ImageSource="..\..\Images\Backgrounds\TremorAtRest.png"/>
+            </Grid.Background>
+            <Button Grid.ColumnSpan="1" VerticalAlignment="Top" Margin="1212,514,530,0" 
+                Cursor="Hand" Click="GoButton_Click"
+                BorderThickness="0" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" Height="147" Width="178">
+                <Image>
+                    <Image.Style>
+                        <Style TargetType="{x:Type Image}">
+                            <Setter Property="Source" Value="..\..\Images\Buttons\go.gif"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Source" Value="..\..\Images\Buttons\go-animated.gif"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+            </Button>
+        </Grid>
+        <Grid Name="ExamControl" Visibility="Hidden">
+            <TextBox x:Name="tbTime" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="20"
                  Background="Transparent" BorderThickness="0" FontSize="32" FontWeight="Bold" Foreground="Red"/>
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="1.5*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <Image Name="ImgInfographic_Left" Grid.Column="0" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicLeft}"/>
-            <Image Name="ImgInfographic_Right" Grid.Column="2" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicRight}"/>
-            
-            <Canvas Name="HandCanvas" Grid.Column="1">
-                <Image Name="LeftHand" Source="{StaticResource Img_LeftHand}" Visibility="{Binding Path=LeftHandVisible}" Width="50" Height="50"
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="1.5*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Image Name="ImgInfographic_Left" Grid.Column="0" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicLeft}"/>
+                <Image Name="ImgInfographic_Right" Grid.Column="2" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicRight}"/>
+
+                <Canvas Name="HandCanvas" Grid.Column="1">
+                    <Image Name="LeftHand" Source="{StaticResource Img_LeftHand}" Visibility="{Binding Path=LeftHandVisible}" Width="50" Height="50"
                    Canvas.Top="{Binding Path=LeftHandTop, FallbackValue=100}" Canvas.Left="{Binding Path=LeftHandLeft, FallbackValue=100}"/>
-                <Image Name="RightHand" Source="{StaticResource Img_RightHand}" Visibility="{Binding Path=RightHandVisible}" Width="50" Height="50"
+                    <Image Name="RightHand" Source="{StaticResource Img_RightHand}" Visibility="{Binding Path=RightHandVisible}" Width="50" Height="50"
                    Canvas.Top="{Binding Path=RightHandTop, FallbackValue=100}" Canvas.Left="{Binding Path=RightHandLeft, FallbackValue=500}"/>
-            </Canvas>
+                </Canvas>
+            </Grid>
         </Grid>
     </Grid>
 </updrs_exams:ExamUserControl>

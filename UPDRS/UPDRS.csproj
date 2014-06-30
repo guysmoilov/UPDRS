@@ -103,6 +103,9 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="WpfAnimatedGif">
+      <HintPath>..\packages\WpfAnimatedGif.1.4.4\lib\net\WpfAnimatedGif.dll</HintPath>
+    </Reference>
     <Reference Include="Xceed.Wpf.AvalonDock">
       <HintPath>..\packages\Extended.Wpf.Toolkit.2.1.0\lib\net40\Xceed.Wpf.AvalonDock.dll</HintPath>
     </Reference>
@@ -320,6 +323,15 @@
     <Resource Include="Images\Buttons\arrow-right-on.png" />
     <Resource Include="Images\Buttons\selected-off.png" />
     <Resource Include="Images\Buttons\selected-on.png" />
+    <Resource Include="Images\Buttons\help-on.png" />
+    <Resource Include="Images\Buttons\home-off.png" />
+    <Resource Include="Images\Buttons\home-on.png" />
+    <Resource Include="Images\Buttons\help-off.png" />
+    <Resource Include="Images\Backgrounds\results-background.png" />
+    <Resource Include="Images\Buttons\select-left-off.png" />
+    <Resource Include="Images\Buttons\select-left-on.png" />
+    <Resource Include="Images\Backgrounds\RisingFromChair.png" />
+    <Resource Include="Images\Backgrounds\TremorAtRest.png" />
     <Content Include="Leap.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

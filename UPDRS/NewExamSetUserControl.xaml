@@ -60,6 +60,21 @@
                 <RowDefinition Height="155*"/>
             </Grid.RowDefinitions>
 
+            <Button Grid.Column="0" Grid.Row="1"  HorizontalAlignment="Center" x:Name="HelpButton" Click="HomeButton_Click" Width="80">
+                <Image OpacityMask="{DynamicResource Color_DefaultForeground}" >
+                    <Image.Style>
+                        <Style TargetType="{x:Type Image}">
+                            <Setter Property="Source" Value="Images\Buttons\help-off.png"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Source" Value="Images\Buttons\help-on.png"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+            </Button>
+            
             <Button Grid.Column="0" Grid.Row="1"  HorizontalAlignment="Right" x:Name="HomeButton" Click="HomeButton_Click" Width="80">
                 <Image OpacityMask="{DynamicResource Color_DefaultForeground}" >
                     <Image.Style>
@@ -82,6 +97,21 @@
                             <Style.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter Property="Source" Value="Images\Buttons\arrow-right-on.png"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+            </Button>
+
+            <Button Grid.Column="2" Grid.Row="1"  HorizontalAlignment="Center" x:Name="Home2Button" Click="HomeButton_Click" Width="80">
+                <Image OpacityMask="{DynamicResource Color_DefaultForeground}" >
+                    <Image.Style>
+                        <Style TargetType="{x:Type Image}">
+                            <Setter Property="Source" Value="Images\Buttons\home-off.png"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Source" Value="Images\Buttons\home-on.png"/>
                                 </Trigger>
                             </Style.Triggers>
                         </Style>

@@ -115,11 +115,8 @@ namespace UPDRS.Exams
             this.Exam = exam;
             this.FrameSkeletons = service.FrameSkeletons;
             this.PrimarySkeletonId = -1;
-            KinectService.SkeletonFrameReady += Kinect_SkeletonFrameReady;
 
             InitializeComponent();
-
-            this.Loaded += (s, e) => StartExam();
         }
 
         #region Exam
@@ -183,5 +180,12 @@ namespace UPDRS.Exams
         }
 
         #endregion
+
+        private void GoButton_Click(object sender, RoutedEventArgs e)
+        {
+            PreviewFinished(PreviewControl, ExamControl);
+            KinectService.SkeletonFrameReady += Kinect_SkeletonFrameReady;
+            StartExam();
+        }
     }
 }

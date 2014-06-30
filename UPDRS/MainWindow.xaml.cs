@@ -268,11 +268,6 @@ namespace UPDRS
                 ActivePage = PrepareViewResultsUserControl();
             };
 
-            mainMenu.ViewResultsClicked += delegate()
-            {
-                //TODO: Switch to view results user control
-            };
-
             mainMenu.LogoutClicked += delegate()
             {
                 new LoginWindow().Show();

@@ -341,6 +341,7 @@
     <Resource Include="Images\Backgrounds\TremorAtRest.png" />
     <Resource Include="Images\Backgrounds\ViewResults.png" />
     <Resource Include="Images\Backgrounds\Excersises.png" />
+    <Resource Include="Images\Backgrounds\Home.png" />
     <Content Include="Leap.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

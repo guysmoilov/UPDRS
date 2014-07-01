@@ -47,12 +47,12 @@
 
     <Grid>
         <Grid.Background>
-            <ImageBrush ImageSource="Images\Backgrounds\main-background.png"/>
+            <ImageBrush ImageSource="Images\Backgrounds\Home.png"/>
         </Grid.Background>
 
         <StackPanel>
             <Canvas Height="900" Width="900" Margin="510,0">
-                <Button x:Name="ViewResultsButton" Click="ViewResultsButton_Click" Canvas.Top="385" Height="158" Width="873" Canvas.Left="-11">
+                <Button x:Name="ViewResultsButton" Click="ViewResultsButton_Click" Canvas.Top="380" Height="158" Width="873" Canvas.Left="-10">
                     <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="148" Width="758">
                         <Image.Style>
                             <Style TargetType="{x:Type Image}">
@@ -66,7 +66,7 @@
                         </Image.Style>
                     </Image>
                 </Button>
-                <Button x:Name="LogoutButton" Click="LogoutButton_Click" Canvas.Top="667" Canvas.Left="-11" Height="158" Width="873">
+                <Button x:Name="LogoutButton" Click="LogoutButton_Click" Canvas.Top="662" Canvas.Left="-10" Height="158" Width="873">
                     <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="148" Width="758">
                         <Image.Style>
                             <Style TargetType="{x:Type Image}">
@@ -80,7 +80,7 @@
                         </Image.Style>
                     </Image>
                 </Button>
-                <Button x:Name="HelpButton" Canvas.Top="527" Canvas.Left="-11" Height="158" Width="873">
+                <Button x:Name="HelpButton" Canvas.Top="520" Canvas.Left="-10" Height="158" Width="873">
                     <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="148" Width="758">
                         <Image.Style>
                             <Style TargetType="{x:Type Image}">
@@ -94,7 +94,7 @@
                         </Image.Style>
                     </Image>
                 </Button>
-                <Button x:Name="NewExamButton" Click="NewExamButton_Click" Canvas.Top="246" Canvas.Left="-11" Height="158" Width="873">
+                <Button x:Name="NewExamButton" Click="NewExamButton_Click" Canvas.Top="240" Canvas.Left="-10" Height="158" Width="873">
                     <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="148" Width="758">
                         <Image.Style>
                             <Style TargetType="{x:Type Image}">

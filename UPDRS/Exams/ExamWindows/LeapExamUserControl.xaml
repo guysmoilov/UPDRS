@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:gif="http://wpfanimatedgif.codeplex.com"
              xmlns:updrs_exams="clr-namespace:UPDRS.Exams"
              mc:Ignorable="d" 
              d:DesignHeight="1080" d:DesignWidth="1920"
@@ -12,21 +13,23 @@
             <Grid.Background>
                 <ImageBrush ImageSource="..\..\Images\Backgrounds\TremorAtRest.png"/>
             </Grid.Background>
-            <Button Grid.ColumnSpan="1" VerticalAlignment="Top" Margin="1212,514,530,0" 
+            <Button Grid.ColumnSpan="1" VerticalAlignment="Top" Margin="1216,513,526,0" 
                 Cursor="Hand" Click="GoButton_Click"
                 BorderThickness="0" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" Height="147" Width="178">
-                <Image>
-                    <Image.Style>
-                        <Style TargetType="{x:Type Image}">
-                            <Setter Property="Source" Value="..\..\Images\Buttons\go.gif"/>
-                            <Style.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Source" Value="..\..\Images\Buttons\go-animated.gif"/>
-                                </Trigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Image.Style>
-                </Image>
+                <Button.Template>
+                    <ControlTemplate>
+                        <Grid>
+                            <Image Name="RegularImage" Source="..\..\Images\Buttons\go.gif"/>
+                            <Image Name="AnimatedImage" gif:ImageBehavior.AnimatedSource="..\..\Images\Buttons\go-animated.gif" Visibility="Hidden"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="RegularImage" Property="Visibility" Value="Hidden"/>
+                                <Setter TargetName="AnimatedImage" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
             </Button>
         </Grid>
         <Grid Name="ExamControl" Visibility="Hidden">

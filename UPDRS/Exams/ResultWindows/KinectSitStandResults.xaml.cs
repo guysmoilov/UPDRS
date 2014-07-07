@@ -103,10 +103,9 @@ namespace UPDRS.Exams.ResultWindows
             CompositeDataSource compositeExpectedSource = new CompositeDataSource(xEnumSrc, yEnumExpectedSrc);
 
             //draw the graph
-            Plotter.AddLineGraph(compositeSource,Brushes.Blue.Color, 3, "Recorded body movement");
-            Plotter.AddLineGraph(compositeExpectedSource, Brushes.Green.Color, 3, "Expected body movement");
-            Plotter.AddLineGraph(compositeThresholdSource, Brushes.Red.Color, 3, "Threshold");
-
+            Plotter.AddLineGraph(compositeSource,Color.FromArgb(255, 80, 192, 217), 3, "Recorded body movement");
+            Plotter.AddLineGraph(compositeExpectedSource, Color.FromArgb(255, 180, 229, 57), 3, "Expected body movement");
+            Plotter.AddLineGraph(compositeThresholdSource, Brushes.White.Color, 3, "Threshold");
         }
 
         #endregion

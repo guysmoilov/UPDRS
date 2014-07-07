@@ -47,12 +47,12 @@
 
     <Grid>
         <Grid.Background>
-            <ImageBrush ImageSource="Images\Backgrounds\Home.png"/>
+            <ImageBrush ImageSource="Images\Backgrounds\main-background.png"/>
         </Grid.Background>
 
         <StackPanel>
             <Canvas Height="900" Width="900" Margin="510,0">
-                <Button x:Name="ViewResultsButton" Click="ViewResultsButton_Click" Canvas.Top="380" Height="158" Width="873" Canvas.Left="-10">
+                <Button x:Name="ViewResultsButton" Click="ViewResultsButton_Click" Canvas.Top="382" Height="158" Width="873" Canvas.Left="-7">
                     <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="148" Width="758">
                         <Image.Style>
                             <Style TargetType="{x:Type Image}">
@@ -66,7 +66,7 @@
                         </Image.Style>
                     </Image>
                 </Button>
-                <Button x:Name="LogoutButton" Click="LogoutButton_Click" Canvas.Top="662" Canvas.Left="-10" Height="158" Width="873">
+                <Button x:Name="LogoutButton" Click="LogoutButton_Click" Canvas.Top="665" Canvas.Left="-7" Height="158" Width="873">
                     <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="148" Width="758">
                         <Image.Style>
                             <Style TargetType="{x:Type Image}">
@@ -80,7 +80,7 @@
                         </Image.Style>
                     </Image>
                 </Button>
-                <Button x:Name="HelpButton" Canvas.Top="520" Canvas.Left="-10" Height="158" Width="873">
+                <Button x:Name="HelpButton" Canvas.Top="522" Canvas.Left="-7" Height="158" Width="873">
                     <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="148" Width="758">
                         <Image.Style>
                             <Style TargetType="{x:Type Image}">
@@ -94,7 +94,7 @@
                         </Image.Style>
                     </Image>
                 </Button>
-                <Button x:Name="NewExamButton" Click="NewExamButton_Click" Canvas.Top="240" Canvas.Left="-10" Height="158" Width="873">
+                <Button x:Name="NewExamButton" Click="NewExamButton_Click" Canvas.Top="240" Canvas.Left="-7" Height="158" Width="873">
                     <Image OpacityMask="{DynamicResource Color_DefaultForeground}" Height="148" Width="758">
                         <Image.Style>
                             <Style TargetType="{x:Type Image}">
@@ -113,8 +113,6 @@
 
         <Label Content="{Binding ActiveUser.Name}" ContentStringFormat="Hello, {0}" 
     		Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" Height="68" Margin="0,54,1414,958" Width="422" />
-
-        <!--<Image HorizontalAlignment="Left" Source="Images\home_title.png" Margin="517,-48,0,121" Width="942" Grid.RowSpan="2" Grid.ColumnSpan="3" />-->
 
     </Grid>
 </updrs:MyUserControl>

@@ -5,10 +5,14 @@
         xmlns:system="clr-namespace:System;assembly=mscorlib"
         xmlns:gif="http://wpfanimatedgif.codeplex.com"
         xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
-        Title="Sentor - Login" Height="450" Width="800" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        mc:Ignorable="d" 
+        Title="Sentor - Login" ResizeMode="NoResize" d:DesignHeight="1080" d:DesignWidth="1920"
+        WindowState="Maximized" WindowStyle="None" 
         DataContext="{Binding RelativeSource={RelativeSource Self}}"
-        Style="{StaticResource WindowStyle}"
-        >
+        Style="{StaticResource WindowStyle}">
+
 
     <Window.Resources>
         <ControlTemplate x:Key="TextBoxBaseControlTemplate" TargetType="{x:Type TextBoxBase}">
@@ -34,31 +38,36 @@
             <TextBlock Name="UserItem" Text="{Binding Path=Name}" Cursor="Hand"/>
         </DataTemplate>
 
-        <ImageBrush x:Key="Brush_LoginBackground" ImageSource="Images\login-bg.jpg"/>
+        <ImageBrush x:Key="Brush_LoginBackground" ImageSource="Images\Backgrounds\loginScreenOne.png"/>
         <ImageBrush x:Key="Brush_LoginButton" ImageSource="Images\go-on.png"/>
         <BitmapImage x:Key="Img_LoginButton" UriSource="Images\go-off.png"/>
 
     </Window.Resources>
 
-    <Grid Background="{StaticResource Brush_LoginBackground}">
+
+    <Grid Name="MainGrid">
+        <Grid.Background>
+            <ImageBrush ImageSource="Images\Backgrounds\loginScreenOne.png"/>
+        </Grid.Background>
+        
         <Grid.RowDefinitions>
-            <RowDefinition Height="80"/>
-            <RowDefinition Height="90"/>
-            <RowDefinition Height="90"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="163"/>
+            <RowDefinition Height="262"/>
+            <RowDefinition Height="303"/>
+            <RowDefinition/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="190"/>
-            <ColumnDefinition Width="250"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="345"/>
+            <ColumnDefinition Width="263"/>
         </Grid.ColumnDefinitions>
 
-        <Grid Grid.Row="2" Grid.Column="2">
+        <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2">
             <Grid.RowDefinitions>
-                <RowDefinition Height="0"/>
-                <RowDefinition Height="25"/>
-                <RowDefinition Height="10"/>
-                <RowDefinition Height="25"/>
+                <RowDefinition Height="13"/>
+                <RowDefinition Height="67"/>
+                <RowDefinition Height="33"/>
+                <RowDefinition Height="190"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -66,33 +75,22 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <TextBox Template="{StaticResource TextBoxBaseControlTemplate}" Name="UserNameBox" Grid.Row="1" Grid.Column="1" 
-                     FontFamily="./Fonts/#AvenirLTStd" FontSize="15" Foreground="Gray" VerticalContentAlignment="Center" 
-                     Text="{Binding Path=SelectedUser.Name}"/>
+            <TextBox Template="{StaticResource TextBoxBaseControlTemplate}" Name="UserNameBox" Grid.Row="1" 
+                     FontFamily="./Fonts/#AvenirLTStd" FontSize="35" Foreground="Gray" VerticalContentAlignment="Center" 
+                     Text="{Binding Path=SelectedUser.Name}" Grid.ColumnSpan="3" Margin="39,0,46,0" Height="67" VerticalAlignment="Top"/>
 
-            <TextBox Template="{StaticResource TextBoxBaseControlTemplate}" Name="UserAgeBox" Grid.Row="3" Grid.Column="1" 
-                     FontFamily="./Fonts/#AvenirLTStd" FontSize="15" Foreground="Gray" VerticalContentAlignment="Center" 
-                     Text="{Binding Path=SelectedUser.Age}"/>
+            <TextBox Template="{StaticResource TextBoxBaseControlTemplate}" Name="UserAgeBox" Grid.Row="3" 
+                     FontFamily="./Fonts/#AvenirLTStd" FontSize="35" Foreground="Gray" VerticalContentAlignment="Center" 
+                     Text="{Binding Path=SelectedUser.Age}" Margin="39,0,46,123" Grid.ColumnSpan="3"/>
         </Grid>
-        <Button Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="1" VerticalAlignment="Top" Margin="20" 
+        <Button Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" VerticalAlignment="Top" Margin="35,287,43,0" 
                 Click="Login_Button_Click" Cursor="Hand" 
-                BorderThickness="0">
+                BorderThickness="0" Height="202" Grid.RowSpan="2">
             <Button.Template>
                 <ControlTemplate>
                     <Grid>
-                        <Image Height="65" Width="65" Name="RegularImage" Source="Images\Buttons\go.gif"/>
-                        <Image Height="65" Width="65" Name="AnimatedImage" gif:ImageBehavior.AnimatedSource="Images\Buttons\go-animated.gif" Visibility="Hidden">
-                        <!--<Image.Style>
-                            <Style TargetType="{x:Type Image}">
-                                <Setter Property="Source" Value="Images\Buttons\go.gif"/>
-                                <Style.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Source" Value="Images\Buttons\go-animated.gif"/>
-                                    </Trigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Image.Style>-->
-                        </Image>
+                        <Image Height="150" Width="150" Name="RegularImage" Source="Images\Buttons\go.gif"/>
+                        <Image Height="150" Width="150" Name="AnimatedImage" gif:ImageBehavior.AnimatedSource="Images\Buttons\go-animated.gif" Visibility="Hidden"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">

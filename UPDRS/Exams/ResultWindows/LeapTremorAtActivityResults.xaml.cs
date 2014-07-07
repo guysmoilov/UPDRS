@@ -176,8 +176,8 @@ namespace UPDRS.Exams.ResultWindows
             CompositeDataSource rightCompositeSource = new CompositeDataSource(xEnumSrc, rightEnumSrc);
 
             //draw the graph
-            Plotter.AddLineGraph(leftCompositeSource, Brushes.Blue.Color, 3, "Left Hand - Pitch");
-            Plotter.AddLineGraph(rightCompositeSource, Brushes.Green.Color, 3, "Right Hand - Pitch");
+            Plotter.AddLineGraph(leftCompositeSource, Color.FromArgb(255,80,192,217), 3, "Left Hand - Pitch");
+            Plotter.AddLineGraph(rightCompositeSource, Color.FromArgb(255, 180, 229, 57), 3, "Right Hand - Pitch");
         }
 
         #endregion

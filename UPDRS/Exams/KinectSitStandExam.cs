@@ -16,8 +16,8 @@ namespace UPDRS.Exams
         public KinectSitStandExam() : base()
         {
             ExamType = Model.ExamType.KinectSitStand;
-            Header = "Stand up from seat";
-            Description = "From a seated position on a chair, stand up then sit back down X times.";
+            Header = "Arising from Chair";
+            Description = "Starts sitting out on a chair in front of the Kinect, crosses on shoulders and tries to stand.";
             
             // Load infographics
             InfographicLeft = LoadImage("SitStandLeft.png");

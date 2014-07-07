@@ -11,8 +11,8 @@ namespace UPDRS.Exams
         public LeapTremorAtActivityExam()
         {
             ExamType = Model.ExamType.LeapTremorAtActivity;
-            Header = "Hand tremor at activity";
-            Description = "Place your hands in the air above the Leap Motion Sensor and try not to move them for the duration of the test.";
+            Header = "Tremor At Activity";
+            Description = "Put your hands halfway in the air and check your hands instability.";
             DataFolder += "TremorAtActivityExam\\";
 
             InfographicLeft = LoadImage("leap_tremor_left.png");

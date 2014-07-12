@@ -17,6 +17,7 @@ using UPDRS.Exams;
 using UPDRS.Kinect;
 using UPDRS.DAL;
 using UPDRS.Exams.ResultWindows;
+using System.Runtime.InteropServices;
 
 namespace UPDRS
 {
@@ -35,6 +36,9 @@ namespace UPDRS
         #endregion
 
         #region HoverButton
+
+        [DllImport("User32.dll")]
+        private static extern bool SetCursorPos(int X, int Y);
 
         public float handX { get; set; }
         public float handY { get; set; }
@@ -70,6 +74,13 @@ namespace UPDRS
             }
         }
 
+        // move mouse to the position
+
+        private void SetPosition(int a, int b)
+        {
+            SetCursorPos(a, b);
+        }
+
         //track and display hand
         private void TrackHand(Joint hand)
         {
@@ -99,6 +110,8 @@ namespace UPDRS
                     (kinectButton.ActualHeight / 2.0));
                 Canvas.SetLeft(kinectButton, handX);
                 Canvas.SetTop(kinectButton, handY);
+
+                SetPosition((int)handX, (int)handY);
 
                 if (isHandOver(kinectButton, HoverButtons))
                 {

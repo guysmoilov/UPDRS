@@ -41,6 +41,32 @@ namespace UPDRS
             }
 
             InitializeComponent();
+
+            System.Windows.Threading.DispatcherTimer dispatcherTimer = new System.Windows.Threading.DispatcherTimer();
+            dispatcherTimer.Tick += new EventHandler(dispatcherTimer_Tick);
+            dispatcherTimer.Interval = new TimeSpan(0, 0, 3);
+            dispatcherTimer.Start();
+
+        }
+
+        private void dispatcherTimer_Tick(object sender, EventArgs e)
+        {
+            Random random = new Random();
+            int randomNumber = random.Next(1, 4);
+            ImageBrush imgBrush = new ImageBrush();
+            switch (randomNumber)
+            {
+                case 1:
+                    imgBrush.ImageSource = new BitmapImage(new Uri(@"Images/loginScreenOne.png", UriKind.RelativeOrAbsolute));
+                    break;
+                case 2:
+                    imgBrush.ImageSource = new BitmapImage(new Uri(@"Images/loginScreenTwo.png", UriKind.RelativeOrAbsolute));
+                    break;
+                case 3:
+                    imgBrush.ImageSource = new BitmapImage(new Uri(@"Images/loginScreenTree.png", UriKind.RelativeOrAbsolute));
+                    break;
+            }
+            MainGrid.Background = imgBrush;
         }
 
         private void Login_Button_Click(object sender, RoutedEventArgs e)

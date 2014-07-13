@@ -350,7 +350,7 @@
     <Resource Include="Images\Buttons\newExam-center-on1.png" />
     <Resource Include="Images\Backgrounds\new-exam-background1.png" />
     <Resource Include="Images\Buttons\newExam-center-off.png" />
-    <Resource Include="Images\Backgrounds\loginScreenTwo.png" />
+    <Resource Include="Images\loginScreenTwo.png" />
     <Resource Include="Images\Backgrounds\loginScreenTree.png" />
     <Resource Include="Images\Backgrounds\loginScreenOne.png" />
     <Resource Include="Images\Backgrounds\loginScreenAll.png" />

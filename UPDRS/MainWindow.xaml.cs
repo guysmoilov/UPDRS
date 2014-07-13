@@ -169,7 +169,6 @@ namespace UPDRS
                                             leaveArgs.RoutedEvent = Button.MouseLeaveEvent;
                                             selected.RaiseEvent(leaveArgs);
                                         }
-
                                         var enterArgs = new MouseEventArgs(Mouse.PrimaryDevice, 0);
                                         enterArgs.RoutedEvent = Button.MouseEnterEvent;
                                         target.RaiseEvent(enterArgs);

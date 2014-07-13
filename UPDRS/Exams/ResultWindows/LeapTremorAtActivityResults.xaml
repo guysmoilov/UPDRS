@@ -105,7 +105,7 @@
         </Button>
 
         <d3:ChartPlotter Name="Plotter" Background="Transparent" 
-                         LegendVisible="False" Grid.Column="1" Grid.Row="2">
+                         LegendVisible="False" Grid.Row="2" Margin="102,42,365,38" Grid.ColumnSpan="2">
             <d3:HorizontalLine Stroke="Red" Value="{Binding Path=LeftHandAverage}" Name="LeftHandAvgGraph"/>
             <d3:HorizontalLine Stroke="Purple" Value="{Binding Path=RightHandAverage}" Name="RightHandAvgGraph"/>
         </d3:ChartPlotter>

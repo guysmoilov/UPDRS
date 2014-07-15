@@ -8,9 +8,7 @@
              mc:Ignorable="d" 
              d:DesignHeight="1080" d:DesignWidth="1920"
              DataContext="{Binding RelativeSource={RelativeSource Self}}">
-    <UserControl.Resources>
-        <!--<BitmapImage x:Key="SitStandLeft" UriSource="Images\SitStandLeft.png"/>-->
-    </UserControl.Resources>
+
     <Grid>
         <Grid Name="PreviewControl">
             <Grid.Background>

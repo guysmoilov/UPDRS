@@ -111,7 +111,7 @@ namespace UPDRS
                 Canvas.SetLeft(kinectButton, handX);
                 Canvas.SetTop(kinectButton, handY);
 
-                SetPosition((int)handX, (int)handY);
+               // SetPosition((int)handX, (int)handY);
 
                 if (isHandOver(kinectButton, HoverButtons))
                 {

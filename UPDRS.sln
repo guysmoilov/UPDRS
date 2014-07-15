@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2013
-VisualStudioVersion = 12.0.30324.0
+VisualStudioVersion = 12.0.30501.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UPDRS", "UPDRS\UPDRS.csproj", "{421C0275-74CD-4647-9AA6-8E66DE811AD7}"
 EndProject
@@ -20,8 +20,8 @@ Global
 		{421C0275-74CD-4647-9AA6-8E66DE811AD7}.Debug|x64.ActiveCfg = Debug|x64
 		{421C0275-74CD-4647-9AA6-8E66DE811AD7}.Debug|x64.Build.0 = Debug|x64
 		{421C0275-74CD-4647-9AA6-8E66DE811AD7}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{421C0275-74CD-4647-9AA6-8E66DE811AD7}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{421C0275-74CD-4647-9AA6-8E66DE811AD7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{421C0275-74CD-4647-9AA6-8E66DE811AD7}.Release|Any CPU.ActiveCfg = Release|x64
+		{421C0275-74CD-4647-9AA6-8E66DE811AD7}.Release|Any CPU.Build.0 = Release|x64
 		{421C0275-74CD-4647-9AA6-8E66DE811AD7}.Release|x64.ActiveCfg = Release|x64
 		{421C0275-74CD-4647-9AA6-8E66DE811AD7}.Release|x64.Build.0 = Release|x64
 		{421C0275-74CD-4647-9AA6-8E66DE811AD7}.Release|x86.ActiveCfg = Release|Any CPU

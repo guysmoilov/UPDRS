@@ -13,7 +13,6 @@
         DataContext="{Binding RelativeSource={RelativeSource Self}}"
         Style="{StaticResource WindowStyle}">
 
-
     <Window.Resources>
         <ControlTemplate x:Key="TextBoxBaseControlTemplate" TargetType="{x:Type TextBoxBase}">
             <Border Background="{TemplateBinding Background}" 
@@ -34,14 +33,14 @@
                 </Trigger>
             </ControlTemplate.Triggers>
         </ControlTemplate>
-        <DataTemplate DataType="{x:Type model:User}">
+        <!--<DataTemplate DataType="{x:Type model:User}">
             <TextBlock Name="UserItem" Text="{Binding Path=Name}" Cursor="Hand"/>
-        </DataTemplate>
+        </DataTemplate>-->
 
         <ImageBrush x:Key="Brush_LoginBackground" ImageSource="Images\Backgrounds\loginScreenOne.png"/>
         <ImageBrush x:Key="Brush_LoginButton" ImageSource="Images\go-on.png"/>
         <BitmapImage x:Key="Img_LoginButton" UriSource="Images\go-off.png"/>
-
+        
     </Window.Resources>
 
 
@@ -75,11 +74,11 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <TextBox Template="{StaticResource TextBoxBaseControlTemplate}" Name="UserNameBox" Grid.Row="1" 
+            <xctk:WatermarkTextBox Watermark="Username" Name="UserNameBox" Grid.Row="1" 
                      FontFamily="./Fonts/#AvenirLTStd" FontSize="35" Foreground="Gray" VerticalContentAlignment="Center" 
-                     Text="{Binding Path=SelectedUser.Name}" Grid.ColumnSpan="3" Margin="39,0,46,0" Height="67" VerticalAlignment="Top"/>
+                     Text="{Binding Path=SelectedUser.Name}"  Grid.ColumnSpan="3" Margin="39,0,46,0" Height="67" VerticalAlignment="Top"/>
 
-            <TextBox Template="{StaticResource TextBoxBaseControlTemplate}" Name="UserAgeBox" Grid.Row="3" 
+            <xctk:WatermarkTextBox Watermark="Age" Name="UserAgeBox" Grid.Row="3" 
                      FontFamily="./Fonts/#AvenirLTStd" FontSize="35" Foreground="Gray" VerticalContentAlignment="Center" 
                      Text="{Binding Path=SelectedUser.Age}" Margin="39,0,46,123" Grid.ColumnSpan="3"/>
         </Grid>

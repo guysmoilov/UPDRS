@@ -12,7 +12,7 @@ namespace UPDRS.Model
         //[DataType(DataType.Date)]
         //[DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         //public DateTime BirthDate { get; set; }
-        public int Age { get; set; }
+        public string Age { get; set; }
 
         #region Navigation
 

@@ -14,7 +14,7 @@ namespace UPDRS.ViewModel
 
         public virtual string Name { get; set; }
         //public virtual DateTime BirthDate { get; set; }
-        public virtual int Age { get; set; }
+        public virtual string Age { get; set; }
         public UserViewModel(UpdrsContext con)
         {
             UserContext = con;

@@ -33,9 +33,10 @@ namespace UPDRS
             {
                 context.Users.Load();
                 AllUsers = context.Users.Local;
-                SelectedUser = new Model.User() { 
-                    Name = "Username",
-                    Age = 0
+                SelectedUser = new Model.User()
+                {
+                    Name = null,
+                    Age = null
                     //BirthDate = DateTime.Today 
                 };
             }

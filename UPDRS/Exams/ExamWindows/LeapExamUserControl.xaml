@@ -36,13 +36,16 @@
             <TextBox x:Name="tbTime" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="20"
                  Background="Transparent" BorderThickness="0" FontSize="32" FontWeight="Bold" Foreground="Red"/>
             <Grid>
+                <Grid.Background>
+                    <ImageBrush ImageSource="..\..\Images\inExamTremor.png"/>
+                </Grid.Background>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="1.5*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Image Name="ImgInfographic_Left" Grid.Column="0" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicLeft}"/>
-                <Image Name="ImgInfographic_Right" Grid.Column="2" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicRight}"/>
+                <!--<Image Name="ImgInfographic_Left" Grid.Column="0" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicLeft}"/>
+                <Image Name="ImgInfographic_Right" Grid.Column="2" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicRight}"/>-->
 
                 <Canvas Name="HandCanvas" Grid.Column="1">
                     <Image Name="LeftHand" Source="{StaticResource Img_LeftHand}" Visibility="{Binding Path=LeftHandVisible}" Width="50" Height="50"

@@ -39,13 +39,16 @@
                  Background="Transparent" BorderThickness="0" FontSize="32" FontWeight="Bold" Foreground="Red"/>
             <Canvas x:Name="SkeletonCanvas" Background="Transparent"/>
             <Grid>
+                <Grid.Background>
+                    <ImageBrush ImageSource="..\..\Images\inExamArisingFromChair.png"/>
+                </Grid.Background>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="1.5*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Image Name="ImgInfographic_Left" Grid.Column="0" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicLeft}"/>
-                <Image Name="ImgInfographic_Right" Grid.Column="2" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicRight}"/>
+                <!--<Image Name="ImgInfographic_Left" Grid.Column="0" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicLeft}"/> 
+                <Image Name="ImgInfographic_Right" Grid.Column="2" Stretch="Uniform" VerticalAlignment="Center" Source="{Binding Path=Exam.InfographicRight}"/>-->
             </Grid>
         </Grid>
     </Grid>

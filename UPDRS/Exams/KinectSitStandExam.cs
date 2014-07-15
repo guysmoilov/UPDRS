@@ -22,6 +22,7 @@ namespace UPDRS.Exams
             // Load infographics
             InfographicLeft = LoadImage("SitStandLeft.png");
             InfographicRight = LoadImage("SitStandRight.png");
+            
 
             JointFilter = new HashSet<JointType>() { JointType.ShoulderCenter };
 

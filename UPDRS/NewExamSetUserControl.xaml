@@ -137,12 +137,13 @@
 
             <Button Grid.Row="4" Grid.ColumnSpan="3" DataContext="{Binding RelativeSource={RelativeSource AncestorType=updrs:NewExamSetUserControl}}"
                     Name="DisplayedExamButton" Click="DisplayedExamButton_Click" Style="{x:Null}" Margin="0,0,0,6">
+
                 <Button.Template>
                     <ControlTemplate>
-                        <Grid Name="ExamGrid">
-                            <Grid.Background>
+                        <Grid Name="ExamGrid" Background="White">
+                            <!--<Grid.Background>
                                 <ImageBrush ImageSource="Images\Buttons\newExam-center-off.png"/>
-                            </Grid.Background>
+                            </Grid.Background>-->
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="3*"/>
                                 <ColumnDefinition Width="*"/>
@@ -155,17 +156,6 @@
 
                             <Image Grid.Row="0" Grid.Column="0"  Name="CheckMark" Width="124" Source="Images\Buttons\selected-on.png" Margin="-65,-20,459,-6" HorizontalAlignment="Right" Grid.RowSpan="3" />
 
-                            <!--<Grid Grid.Column="1" Grid.Row="0">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="0.5*"/>
-                                    <RowDefinition Height="*"/>
-                                    <RowDefinition Height="0.5*"/>
-                                </Grid.RowDefinitions>
-                                <Image Grid.Row="1" Stretch="Uniform" Source="{StaticResource Img_KinectLogo}" 
-                                   Name="KinectLogo" Visibility="{Binding Path=KinectLogoVisibility, FallbackValue=Visible}"/>
-                                <Image Grid.Row="1" Stretch="Uniform" Source="{StaticResource Img_LeapLogo}" 
-                                   Name="LeapLogo" Visibility="{Binding Path=LeapLogoVisibility, FallbackValue=Hidden}"/>
-                            </Grid>-->
                             <TextBlock Grid.Row="1" Name="ExamHeader"  
                                     Foreground="Gray"
                                     TextAlignment="Left" FontSize="45" FontFamily="./Fonts/#AvenirLTStd" VerticalAlignment="Center"
@@ -182,7 +172,7 @@
                                 <Setter TargetName="CheckMark" Property="Source" Value="Images\Buttons\selected-off.png"/>
                                 <Setter TargetName="ExamHeader" Property="Foreground" Value="White"/>
                                 <Setter TargetName="ExamDescription" Property="Foreground" Value="White"/>
-                                <!--<Setter TargetName="ExamGrid" Property="Grid.Background" ImageSource="Images\Buttons\newExam-center-on.png"/>-->
+                                <Setter TargetName="ExamGrid" Property="Grid.Background" Value="#CDEAE9"/>
                             </DataTrigger>
 
                         </ControlTemplate.Triggers>

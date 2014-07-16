@@ -5,8 +5,9 @@
         KinectSitStand = 0,
         //LeapPinchFingers = 1,
         LeapTremorAtActivity = 2,
-        //KinectWalking,
         //Questionnaire,
-        //LeapRotateHands
+        //LeapRotateHands,
+        KinectWalking = 3,
+        LeapTremorAtRest = 4
     }
 }

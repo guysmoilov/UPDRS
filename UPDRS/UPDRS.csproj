@@ -146,9 +146,11 @@
       <DependentUpon>LeapExamUserControl.xaml</DependentUpon>
     </Compile>
     <Compile Include="Exams\KinectSitStandExam.cs" />
+    <Compile Include="Exams\KinectWalkingExam.cs" />
     <Compile Include="Exams\LeapMotionExam.cs" />
     <Compile Include="Exams\KinectExam.cs" />
     <Compile Include="Exams\LeapTremorAtActivity.cs" />
+    <Compile Include="Exams\LeapTremorAtRest.cs" />
     <Compile Include="Exams\ResultWindows\KinectSitStandResults.xaml.cs">
       <DependentUpon>KinectSitStandResults.xaml</DependentUpon>
     </Compile>
@@ -353,7 +355,7 @@
     <Resource Include="Images\Backgrounds\new-exam-test.png" />
     <Resource Include="Images\Backgrounds\new-exam-background-on.png" />
     <Resource Include="Images\Backgrounds\new-exam-background-off.png" />
-    <Resource Include="Images\Buttons\newExam-center-on1.png" />
+    <Resource Include="Images\Buttons\newExam-center-on.png" />
     <Resource Include="Images\Backgrounds\new-exam-background1.png" />
     <Resource Include="Images\Buttons\newExam-center-off.png" />
     <Resource Include="Images\loginScreenTwo.png" />

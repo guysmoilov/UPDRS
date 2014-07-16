@@ -33,8 +33,14 @@ namespace UPDRS.Exams
                 case Model.ExamType.LeapTremorAtActivity:
                     exam = new LeapTremorAtActivityExam();
                     break;
+                case Model.ExamType.LeapTremorAtRest:
+                    exam = new LeapTremorAtRestExam();
+                    break;
                 case UPDRS.Model.ExamType.KinectSitStand:
                     exam = new KinectSitStandExam();
+                    break;
+                case UPDRS.Model.ExamType.KinectWalking:
+                    exam = new KinectWalkingExam();
                     break;
                 default:
                     throw new ArgumentException("Unrecognized exam type: " + type);

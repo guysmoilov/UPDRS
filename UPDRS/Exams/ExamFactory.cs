@@ -36,6 +36,9 @@ namespace UPDRS.Exams
                 case UPDRS.Model.ExamType.KinectSitStand:
                     exam = new KinectSitStandExam();
                     break;
+                case UPDRS.Model.ExamType.LeapPinchFingers:
+                    exam = new LeapPinchFingersExam();
+                    break;
                 default:
                     throw new ArgumentException("Unrecognized exam type: " + type);
             }

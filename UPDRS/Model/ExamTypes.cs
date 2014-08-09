@@ -3,7 +3,7 @@
     public enum ExamType
     {
         KinectSitStand = 0,
-        //LeapPinchFingers = 1,
+        LeapPinchFingers = 1,
         LeapTremorAtActivity = 2,
         //KinectWalking,
         //Questionnaire,

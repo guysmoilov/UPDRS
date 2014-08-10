@@ -8,6 +8,14 @@ namespace UPDRS.Exams
 {
     public class LeapPinchFingersExam : LeapMotionExam
     {
+        public double AveragePinchTimeLeft { get; set; }
+        public double AveragePinchTimeRight { get; set; }
+        public List<TimeSpan> PinchTimesLeft { get; set; }
+        public List<TimeSpan> PinchTimesRight { get; set; }
+        public List<double> PinchDurationsLeft { get; set; }
+        public List<double> PinchDurationsRight { get; set; }
+
+
         public LeapPinchFingersExam()
         {
             ExamType = Model.ExamType.LeapPinchFingers;
@@ -24,14 +32,14 @@ namespace UPDRS.Exams
 
         public override double CalculateGrade()
         {
-            var leftPinchTimes = new List<TimeSpan>();
-            var rightPinchTimes = new List<TimeSpan>();
+            PinchTimesLeft = new List<TimeSpan>();
+            PinchTimesRight = new List<TimeSpan>();
             bool isLeftPinched = false;
             bool isRightPinched = false;
             double leftHandGrade = 0;
             double rightHandGrade = 0;
 
-            for (int i = 1; i < ExamData.Count; i++)
+            for (int i = 0; i < ExamData.Count; i++)
             {
                 var data = ExamData.ElementAt(i);
                 // Check left hand
@@ -43,12 +51,12 @@ namespace UPDRS.Exams
                         if (leftHand.FingersData == null || leftHand.FingersData.Count < 2)
                         {
                             isLeftPinched = true;
-                            leftPinchTimes.Add(data.ElapsedTime);
+                            PinchTimesLeft.Add(data.ElapsedTime);
                         }
                     }
                     else
                     {
-                        if (leftHand.FingersData != null && leftHand.FingersData.Count > 2)
+                        if (leftHand.FingersData != null && leftHand.FingersData.Count >= 2)
                         {
                             isLeftPinched = false;
                         }
@@ -60,15 +68,15 @@ namespace UPDRS.Exams
                         var rightHand = data.HandsData[1];
                         if (!isRightPinched)
                         {
-                            if (rightHand.FingersData != null && rightHand.FingersData.Count < 2)
+                            if (rightHand.FingersData == null || rightHand.FingersData.Count < 2)
                             {
                                 isRightPinched = true;
-                                rightPinchTimes.Add(data.ElapsedTime); 
+                                PinchTimesRight.Add(data.ElapsedTime); 
                             }
                         }
                         else
                         {
-                            if (rightHand.FingersData != null && rightHand.FingersData.Count > 2)
+                            if (rightHand.FingersData != null && rightHand.FingersData.Count >= 2)
                             {
                                 isRightPinched = false;
                             }
@@ -78,23 +86,32 @@ namespace UPDRS.Exams
             }
 
             // Turn pinch times to pinch motion duration
-            leftHandGrade = CalculatePinchTimes(leftPinchTimes);
-            rightHandGrade = CalculatePinchTimes(rightPinchTimes);
+            PinchDurationsLeft = CalculatePinchDurations(PinchTimesLeft);
+            PinchDurationsRight = CalculatePinchDurations(PinchTimesRight);
+            leftHandGrade = CalculateHandGrade(PinchDurationsLeft);
+            rightHandGrade = CalculateHandGrade(PinchDurationsRight);
 
             return leftHandGrade + rightHandGrade;
         }
 
-        private double CalculatePinchTimes(List<TimeSpan> pinchTimes)
+        private List<double> CalculatePinchDurations(List<TimeSpan> pinchTimes)
         {
+            var durations = new List<double>();
+            durations.Add(pinchTimes[0].TotalMilliseconds);
             for (int i = 1; i < pinchTimes.Count; i++)
             {
-                pinchTimes[i] -= pinchTimes[i - 1];
+                durations.Add((pinchTimes[i] - pinchTimes[i - 1]).TotalMilliseconds);
             }
 
-            double avg = pinchTimes.Average(t => t.TotalMilliseconds);
+            return durations;
+        }
+
+        private double CalculateHandGrade(List<double> pinchDurations)
+        {
+            double avg = pinchDurations.Average();
 
             double grade = 0;
-            pinchTimes.ForEach(t => grade += Math.Abs(t.TotalMilliseconds - avg));
+            pinchDurations.ForEach(t => grade += Math.Abs(t - avg));
 
             return grade;
         }

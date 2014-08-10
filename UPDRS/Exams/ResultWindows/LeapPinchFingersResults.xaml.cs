@@ -25,14 +25,14 @@ namespace UPDRS.Exams.ResultWindows
     {
 
         public LeapPinchFingersExam Exam { get; set; }
-
+        
         private double _leftHandAverage;
 
         public double LeftHandAverage
         {
             get { return _leftHandAverage; }
-            set 
-            { 
+            set
+            {
                 _leftHandAverage = value;
                 NotifyPropertyChanged();
             }
@@ -43,8 +43,8 @@ namespace UPDRS.Exams.ResultWindows
         public double RightHandAverage
         {
             get { return _rightHandAverage; }
-            set 
-            { 
+            set
+            {
                 _rightHandAverage = value;
                 NotifyPropertyChanged();
             }
@@ -62,11 +62,7 @@ namespace UPDRS.Exams.ResultWindows
         public override void Show()
         {
             Grade = Exam.CalculateGrade();
-            var defaultFrameData = new LeapFrameData() { HandsData = new List<LeapHandData>() { new LeapHandData() { Pitch = 0 }, new LeapHandData() { Pitch = 0 } } };
-            LeftHandAverage = Exam.ExamData.DefaultIfEmpty(defaultFrameData).Where(r => r.HandsData != null && r.HandsData.Count > 0).DefaultIfEmpty(defaultFrameData).Average(r => r.HandsData[0].Pitch);
-            RightHandAverage = Exam.ExamData.DefaultIfEmpty(defaultFrameData).Where(r => r.HandsData != null && r.HandsData.Count > 1).DefaultIfEmpty(defaultFrameData).Average(r => r.HandsData[1].Pitch);
-
-            ShowChart(Exam.ExamData);
+            ShowChart();
             CallAction(CalculationFinished);
         }
 
@@ -131,39 +127,39 @@ namespace UPDRS.Exams.ResultWindows
             public event EventHandler Changed;
         }
 
-        protected void ShowChart(ICollection<LeapFrameData> filteredExamData)
+        protected void ShowChart()
         {
             ClearLines();
 
-           ViewportAxesRangeRestriction restr = new ViewportAxesRangeRestriction();
+           //ViewportAxesRangeRestriction restr = new ViewportAxesRangeRestriction();
 
-           restr.YRange = new DisplayRange(-1, 1);
+           //restr.YRange = new DisplayRange(-1, 1);
 
-            Plotter.Viewport.Restrictions.Add(restr);
+            //Plotter.Viewport.Restrictions.Add(restr);
 
             List<int> xAxisSource = new List<int>();
-            List<double> leftHandPitch = new List<double>();
-            List<double> rightHandPitch = new List<double>();
+            List<double> leftHandPinchDurations = Exam.PinchDurationsLeft;
+            List<double> rightHandPinchDurations = Exam.PinchDurationsRight;
+            LeftHandAverage = leftHandPinchDurations.Average();
+            RightHandAverage = rightHandPinchDurations.Average();
 
-            int i = 0;
-
-            foreach (LeapFrameData frameData in filteredExamData)
+            for (int i = 0; i < leftHandPinchDurations.Count || i < rightHandPinchDurations.Count; i++)
             {
                 xAxisSource.Add(i);
-                if (frameData.HandsData != null && frameData.HandsData.Count > 0)
-                {
-                    leftHandPitch.Add(frameData.HandsData[0].Pitch);
-                    if (frameData.HandsData.Count > 1)
-                    {
-                        rightHandPitch.Add(frameData.HandsData[1].Pitch);  
-                    }
-                }
-                i++;
+            }
+
+            // Pad shorter array
+            var min = leftHandPinchDurations.Count < rightHandPinchDurations.Count ? leftHandPinchDurations : rightHandPinchDurations;
+            var max = leftHandPinchDurations.Count <= rightHandPinchDurations.Count ? rightHandPinchDurations : leftHandPinchDurations;
+
+            for (int i = min.Count; i < max.Count; i++)
+            {
+                min.Add(0);
             }
 
             var xEnumSrc = new EnumerableDataSource<int>(xAxisSource);
-            var leftEnumSrc = new EnumerableDataSource<double>(leftHandPitch);
-            var rightEnumSrc = new EnumerableDataSource<double>(rightHandPitch);
+            var leftEnumSrc = new EnumerableDataSource<double>(leftHandPinchDurations);
+            var rightEnumSrc = new EnumerableDataSource<double>(rightHandPinchDurations);
 
             //set the mappings
             xEnumSrc.SetXMapping(x => x);
@@ -175,8 +171,8 @@ namespace UPDRS.Exams.ResultWindows
             CompositeDataSource rightCompositeSource = new CompositeDataSource(xEnumSrc, rightEnumSrc);
 
             //draw the graph
-            Plotter.AddLineGraph(leftCompositeSource, Brushes.Blue.Color, 3, "Left Hand - Pitch");
-            Plotter.AddLineGraph(rightCompositeSource, Brushes.Green.Color, 3, "Right Hand - Pitch");
+            Plotter.AddLineGraph(leftCompositeSource, Brushes.Blue.Color, 3, "Left Hand - Pinch motion duration");
+            Plotter.AddLineGraph(rightCompositeSource, Brushes.Green.Color, 3, "Right Hand - Pinch motion duration");
         }
 
         #endregion

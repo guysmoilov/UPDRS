@@ -75,6 +75,9 @@ namespace UPDRS.Exams
                 case UPDRS.Model.ExamType.KinectSitStand:
                     return new KinectSitStandResults((KinectSitStandExam)exam);
                     break;
+                case Model.ExamType.LeapPinchFingers:
+                    return new LeapPinchFingersResults((LeapPinchFingersExam)exam);
+                    break;
                 default:
                     throw new ArgumentException("Unkown sensor type: " + exam.Sensor);                    
                     break;

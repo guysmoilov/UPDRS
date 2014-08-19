@@ -38,7 +38,7 @@ namespace UPDRS
                 context.Exams.Load();
 
                 ExamSets = context.ExamSets.Local.Where(s => s.UserID == user.ID && s.ExamTime >= fromDate && s.ExamTime <= toDate).OrderBy(s => s.ExamTime);
-                Exams = context.Exams.Local.Where(e => examTypes.Contains(e.ExamType) && ExamSets.Contains(e.ExamSet)).ToLookup(e => e.ExamSet.ExamTime.Date);
+                Exams = context.Exams.Local.Where(e => examTypes.Contains(e.ExamType) && ExamSets.Contains(e.ExamSet)).OrderBy(e => e.ExamSet.ExamTime).ToLookup(e => e.ExamSet.ExamTime.Date);
             }
 
             InitializeComponent();

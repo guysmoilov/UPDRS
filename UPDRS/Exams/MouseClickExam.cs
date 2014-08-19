@@ -9,6 +9,8 @@ namespace UPDRS.Exams
 {
     public class MouseClickExam : ExamBase
     {
+        public double AverageClickDuration { get; set; }
+        public List<double> ClickDurations { get; set; }
         public List<TimeSpan> ExamData { get; set; }
 
         public MouseClickExam ()
@@ -76,7 +78,20 @@ namespace UPDRS.Exams
 
         public override double CalculateGrade()
         {
-            throw new NotImplementedException();
+            ClickDurations = new List<double>();
+
+            for (int i = 1; i < ExamData.Count; i++)
+            {
+                ClickDurations.Add((ExamData[i] - ExamData[i - 1]).TotalMilliseconds);
+            }
+
+            AverageClickDuration = ClickDurations.Average();
+
+            double grade = 0;
+
+            ClickDurations.ForEach(dur => grade += Math.Abs(dur - AverageClickDuration));
+
+            return grade;
         }
     }
 }

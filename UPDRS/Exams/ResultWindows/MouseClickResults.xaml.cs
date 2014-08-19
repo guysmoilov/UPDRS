@@ -26,6 +26,18 @@ namespace UPDRS.Exams.ResultWindows
 
         public MouseClickExam Exam { get; set; }
 
+        private double clickTimeAverage;
+        public double ClickTimeAverage
+        {
+            get { return clickTimeAverage; }
+            set 
+            { 
+                clickTimeAverage = value;
+                NotifyPropertyChanged();
+            }
+        }
+        
+
         public MouseClickResults(MouseClickExam exam)
         {
             Exam = exam;
@@ -107,11 +119,30 @@ namespace UPDRS.Exams.ResultWindows
         {
             ClearLines();
 
-            //ViewportAxesRangeRestriction restr = new ViewportAxesRangeRestriction();
+            ViewportAxesRangeRestriction restr = new ViewportAxesRangeRestriction();
 
-            //restr.YRange = new DisplayRange(-1, 1);
+            restr.YRange = new DisplayRange(0, 3000);
 
-            //Plotter.Viewport.Restrictions.Add(restr);
+            Plotter.Viewport.Restrictions.Add(restr);
+
+            ClickTimeAverage = Exam.AverageClickDuration;
+
+            List<int> xAxisSource = new List<int>();
+            for (int i = 0; i < Exam.ClickDurations.Count; i++)
+            {
+                xAxisSource.Add(i);
+            }
+
+            var xEnumSrc = new EnumerableDataSource<int>(xAxisSource);
+            var yEnumSrc = new EnumerableDataSource<double>(Exam.ClickDurations);
+
+            //set the mappings
+            xEnumSrc.SetXMapping(x => x);
+            yEnumSrc.SetYMapping(y => y);
+
+            var compositeSource = new CompositeDataSource(xEnumSrc, yEnumSrc);
+
+            Plotter.AddLineGraph(compositeSource, Brushes.Blue.Color, 3, "Click motion duration");
         }
 
         #endregion

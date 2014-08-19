@@ -107,6 +107,7 @@ namespace UPDRS.Exams
         private void TargetButton_Click(object sender, RoutedEventArgs e)
         {
             ClickCounter++;
+            Exam.RecordData(sw.Elapsed);
         }
     }
 

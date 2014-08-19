@@ -10,6 +10,7 @@ namespace UPDRS.Exams
     {
         None,
         Kinect,
-        LeapMotion
+        LeapMotion,
+        Mouse
     }
 }

@@ -39,6 +39,9 @@ namespace UPDRS.Exams
                 case UPDRS.Model.ExamType.LeapPinchFingers:
                     exam = new LeapPinchFingersExam();
                     break;
+                case UPDRS.Model.ExamType.MouseClicks:
+                    exam = new MouseClickExam();
+                    break;
                 default:
                     throw new ArgumentException("Unrecognized exam type: " + type);
             }
@@ -59,6 +62,9 @@ namespace UPDRS.Exams
                 case Sensor.LeapMotion:
                     return new LeapExamUserControl(exam as LeapMotionExam, LeapMotionService.Instance);
                     break;
+                case Sensor.Mouse:
+                    return new MouseExamUserControl(exam as MouseClickExam);
+                    break;
                 default:
                     throw new ArgumentException("Unkown sensor type: " + exam.Sensor);
                     break;
@@ -77,6 +83,9 @@ namespace UPDRS.Exams
                     break;
                 case Model.ExamType.LeapPinchFingers:
                     return new LeapPinchFingersResults((LeapPinchFingersExam)exam);
+                    break;
+                case Model.ExamType.MouseClicks:
+                    return new MouseClickResults((MouseClickExam)exam);
                     break;
                 default:
                     throw new ArgumentException("Unkown sensor type: " + exam.Sensor);                    

@@ -127,6 +127,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Exams\ExamWindows\MouseExamUserControl.xaml.cs">
+      <DependentUpon>MouseExamUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Exams\MouseClickExam.cs" />
     <Compile Include="Exams\ExamBase.cs" />
     <Compile Include="Exams\ExamFactory.cs" />
     <Compile Include="Exams\ExamWindows\ExamUserControl.cs" />
@@ -145,6 +149,9 @@
       <DependentUpon>KinectSitStandResults.xaml</DependentUpon>
     </Compile>
     <Compile Include="Exams\ResultWindows\ExamResultsUserControl.cs" />
+    <Compile Include="Exams\ResultWindows\MouseClickResults.xaml.cs">
+      <DependentUpon>MouseClickResults.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Exams\ResultWindows\LeapPinchFingersResults.xaml.cs">
       <DependentUpon>LeapPinchFingersResults.xaml</DependentUpon>
     </Compile>
@@ -177,6 +184,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Exams\ExamWindows\MouseExamUserControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Exams\ExamWindows\LeapExamUserControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -184,6 +195,9 @@
     <Page Include="Exams\ResultWindows\KinectSitStandResults.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Exams\ResultWindows\MouseClickResults.xaml">
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Exams\ResultWindows\LeapPinchFingersResults.xaml">
       <SubType>Designer</SubType>
@@ -306,6 +320,7 @@
   <ItemGroup>
     <Resource Include="Images\leap_tremor_left.png" />
     <Resource Include="Images\leap_tremor_right.png" />
+    <Resource Include="Images\mouse_logo.png" />
     <Content Include="Leap.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

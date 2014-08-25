@@ -4,9 +4,7 @@ This README would normally document whatever steps are necessary to get your app
 
 ### What is this repository for? ###
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+UPDRS exam project: automation of UPDRS exam for Parkinson examination using different sensors
 
 ### How do I get set up? ###
 

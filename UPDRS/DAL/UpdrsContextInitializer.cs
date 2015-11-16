@@ -43,6 +43,27 @@ namespace UPDRS.DAL
             };
 
             context.Users.AddRange(users);
+
+            var sasi = users[0];
+            var examSets = new List<ExamSet>()
+            {
+                new ExamSet() {User=sasi, ExamTime=new DateTime(2014, 6, 6)},
+                new ExamSet() {User=sasi, ExamTime=new DateTime(2014, 7, 6)},
+                new ExamSet() {User=sasi, ExamTime=new DateTime(2014, 8, 6)}
+            };
+            context.ExamSets.AddRange(examSets);
+
+            var exams = new List<Exam>()
+            {
+                new Exam() {Grade=60, ExamSet=examSets[0], ExamType=ExamType.KinectSitStand, ExamDataFileName="N/A" },
+                new Exam() {Grade=75, ExamSet=examSets[1], ExamType=ExamType.KinectSitStand, ExamDataFileName="N/A" },
+                new Exam() {Grade=85, ExamSet=examSets[2], ExamType=ExamType.KinectSitStand, ExamDataFileName="N/A" },
+
+                new Exam() {Grade=30, ExamSet=examSets[0], ExamType=ExamType.LeapTremorAtActivity, ExamDataFileName="N/A" },
+                new Exam() {Grade=20, ExamSet=examSets[2], ExamType=ExamType.LeapTremorAtActivity, ExamDataFileName="N/A" },
+            };
+            context.Exams.AddRange(exams);
+
             context.SaveChanges();
         }
     }
